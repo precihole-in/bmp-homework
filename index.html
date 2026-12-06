@@ -127,6 +127,18 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
 .dlg .vlist input{width:auto;margin:0}
 #admtools{margin-top:12px}
 .wbl{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+@media (max-width:640px){
+.wrap{padding:14px 12px 40px}
+.ix{gap:10px;margin-top:14px}
+.ix li{grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:14px}
+.ix li::before{grid-row:1;align-self:center;width:28px;height:28px;font-size:13px}
+.ix .t{order:1;font-size:16px}
+.ix .a{order:2;grid-column:1/-1}
+.ix .who{order:3;grid-column:1/-1}
+.ix .go{order:4;grid-row:auto;grid-column:1/-1;justify-content:flex-start;margin-top:8px}
+.ix .go a.btn{flex:1;text-align:center;padding:8px 12px;font-size:14px}
+.ix .go button.btn{padding:8px 14px;font-size:14px}
+}
 </style>
 </head>
 <body>

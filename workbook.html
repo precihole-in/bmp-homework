@@ -59,6 +59,21 @@ main{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
   .fw-t{font-size:10px}.fw-t td,.fw-t th{padding:4px 6px}
   .fw-t tr,.fw-kpi,.fw-ins,.fw-hc-row,.fw-step{break-inside:avoid}
 }
+@media (max-width:640px){
+.top{padding:10px 14px}
+main{padding:12px 10px 40px}
+:root{--cds-pad-lg:14px;--cds-gap-lg:14px}
+main .fw-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:8px 10px}
+main .fw-tabs::-webkit-scrollbar{display:none}
+main .fw-tabs > *{flex:none}
+main .fw-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+main .fw-card > .fw-h2{padding-right:0}
+main .fw-print{position:static;margin:0 0 8px}
+main .fw-t{font-size:12.5px}
+main .fw-t th,main .fw-t td{padding:6px 8px}
+main .fw-t td:first-child,main .fw-t th:first-child{min-width:0;width:44vw;max-width:180px;white-space:normal;line-height:1.3}
+}
+}
 </style>
 </head>
 <body>
