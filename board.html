@@ -123,7 +123,7 @@ function shim(docs, can){
   "var db={collection:function(c){return{onSnapshot:function(cb){(subs[c]=subs[c]||[]).push(cb);setTimeout(function(){cb(snap(c))},0);return function(){}}}}," +
   "doc:function(p){return{set:function(data,opt){return rpc('set',{path:p,data:data,merge:!!(opt&&opt.merge)})},update:function(data){return rpc('set',{path:p,data:data,merge:true})}}}};" +
   "window.claude={use:function(n){return Promise.resolve(n==='user'?{can:function(){return Promise.resolve(" + (can ? "true" : "false") + ")}}:n==='db'?db:null)}};" +
-  "})()<\/script><style>#live{display:none!important}</style>";
+  "})()<\/script><style>#live{display:none!important}html body .find{max-width:62ch;text-wrap:balance}html body .sect h2{display:flex;align-items:center;gap:10px}html body .sect h2 svg{flex:none}html body .sect .note{margin-left:auto;text-align:right}@media(max-width:640px){html body .sect .note{margin-left:0;text-align:left}}</style>";
 }
 
 async function start(){
