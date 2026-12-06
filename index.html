@@ -89,6 +89,7 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
 [hidden]{display:none!important}
 @media (max-width:520px){.co-top{flex-direction:column;align-items:flex-start}.dlg .two{grid-template-columns:1fr}}
 @media print{.gate,.tools,.btn,.foot,select{display:none!important}body{background:#fff}}
+.cochk{display:flex;gap:12px;padding:8px 0}.cochk input{width:auto;margin:0 4px 0 0}
 </style>
 </head>
 <body>
@@ -133,7 +134,7 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
   </div>
   <div id="index"></div>
 
-  <p class="foot">Live workbooks open in Claude and need your Claude sign-in. To refresh the digest before the evening run, ask Claude: "refresh the homework hub digest". Built for the Precihole BMP team; the data stays in Precihole's Google account and only listed people can sign in.</p>
+  <p class="foot">The Financial Workbooks open right here and refresh every evening with the digest. To refresh the digest before the evening run, ask Claude: "refresh the homework hub digest". Built for the Precihole BMP team; the data stays in Precihole's Google account and only listed people can sign in.</p>
 </main>
 
 <dialog id="dlg-item"><form class="dlg" method="dialog" id="f-item">
@@ -160,12 +161,13 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
 
 <dialog id="dlg-people"><div class="dlg">
   <h3>People</h3>
-  <p class="sub">Only these Google accounts can sign in. Admins can add and edit homework and people.</p>
+  <p class="sub">Only these Google accounts can sign in. Admins can add and edit homework and people, and see both companies. Viewers see only the companies ticked for them. Anyone new must also be added as a test user in Google Cloud (ask Claude).</p>
   <div class="ulist" id="ulist"></div>
   <form class="two" id="f-user">
     <label>Email<input name="email" type="email" required></label>
     <label>Name<input name="name"></label>
     <label>Role<select name="role"><option value="viewer">Viewer</option><option value="admin">Admin</option></select></label>
+    <label>Companies<span class="cochk"><span><input type="checkbox" name="co_PMT" checked> PMT</span> <span><input type="checkbox" name="co_PSPL" checked> PSPL</span></span></label>
     <label>&nbsp;<button class="btn small">Add or update</button></label>
   </form>
   <div class="acts"><span></span><button class="btn small ghost" id="p-close">Close</button></div>
@@ -289,7 +291,7 @@ function renderDigest(){
     const info = el("div"); info.append(el("h3", "", c.name || c.code), el("div", "nm", (c.health && c.health.sections ? c.health.sections.map((s) => s.name + " " + Math.round(s.score)).join(" · ") : "")));
     const sp = spark(hp(c.code), c.code === "PMT" ? "#1f3a8a" : "#1f7a5a");
     if (sp) { const tr = el("div", "trend"); tr.append(sp); info.append(tr); }
-    if (c.link) { const a = el("a", "more", "Open the live workbook ›"); a.href = c.link; a.target = "_blank"; a.rel = "noopener"; info.append(a); }
+    { const a = el("a", "more", "Open the Financial Workbook ›"); a.href = "workbook.html?co=" + encodeURIComponent(c.code); info.append(a); }
     top.append(info); card.append(top);
     const ks = el("div", "kpis");
     (c.kpis || []).forEach((k) => {
@@ -356,7 +358,7 @@ function renderIndex(){
       c.append(meta);
       if (r.notes) c.append(el("p", "notes", r.notes));
       const row = el("div", "row");
-      if (r.link) { const a = el("a", "btn small", "Open"); a.href = r.link; a.target = "_blank"; a.rel = "noopener"; row.append(a); }
+      if (r.link) { const a = el("a", "btn small", "Open"); const wbl = /claude\.ai\/artifact\//.test(r.link) && /financial workbook/i.test(r.title) && (r.company === "PMT" || r.company === "PSPL"); a.href = wbl ? "workbook.html?co=" + r.company : r.link; if (!wbl) { a.target = "_blank"; a.rel = "noopener"; } row.append(a); }
       else row.append(el("span", "dmeta", "No link yet"));
       if (me.role === "admin") { const e = el("button", "btn small ghost", "Edit"); e.onclick = () => openItem(r); row.append(e); }
       c.append(row); g.append(c);
@@ -394,11 +396,12 @@ async function openPeople(){
 }
 function drawUsers(us){
   const l = $("ulist"); l.replaceChildren();
-  us.forEach((u) => { const r = el("div", "urow"); r.append(el("span", "", (u.name ? u.name + " · " : "") + u.email), el("span", "pill " + (u.role === "admin" ? "st-Done" : "st-Not"), u.active ? u.role : "off")); l.append(r); });
+  us.forEach((u) => { const r = el("div", "urow"); r.append(el("span", "", (u.name ? u.name + " · " : "") + u.email + " · " + (u.role === "admin" || !u.companies || !u.companies.length ? "PMT, PSPL" : u.companies.join(", "))), el("span", "pill " + (u.role === "admin" ? "st-Done" : "st-Not"), u.active ? u.role : "off")); r.style.cursor = "pointer"; r.onclick = () => { const f = $("f-user"); f.elements.email.value = u.email; f.elements.name.value = u.name || ""; f.elements.role.value = u.role; ["PMT", "PSPL"].forEach((c) => { f.elements["co_" + c].checked = !u.companies || !u.companies.length || u.companies.indexOf(c) >= 0; }); }; l.append(r); });
 }
 async function saveUser(ev){
   ev.preventDefault();
-  const f = $("f-user"); const user = { email: f.elements.email.value.trim(), name: f.elements.name.value.trim(), role: f.elements.role.value };
+  const f = $("f-user"); const user = { email: f.elements.email.value.trim(), name: f.elements.name.value.trim(), role: f.elements.role.value, companies: ["PMT", "PSPL"].filter((c) => f.elements["co_" + c].checked) };
+  if (!user.companies.length) { toast("Tick at least one company."); return; }
   try { const j = await api("saveUser", { user }); drawUsers(j.users); f.reset(); toast("Saved."); }
   catch (e) { toast("Not saved (" + e.code + ")."); }
 }

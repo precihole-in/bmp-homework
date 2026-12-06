@@ -1,0 +1,203 @@
+<style>
+.fw{--royal:#1f3a8a;--gold:#c9a227;--plum:#6b2d5c;--emerald:#1f7a5a;--crimson:#a4243b;--slate:#5b6b8c;--navy:#14213d;font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.fw-eyebrow{font-size:var(--cds-font-size-caption);letter-spacing:.06em;text-transform:uppercase;color:var(--royal);font-weight:var(--cds-font-weight-medium)}
+.fw-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);line-height:1.08;margin:6px 0 8px;color:var(--royal)}
+.fw-title em{font-style:normal;color:var(--gold)}
+.fw-lede{margin:0;font-size:var(--cds-font-size-heading);line-height:1.5;max-width:70ch}
+.fw-lede b{font-variant-numeric:tabular-nums}
+.fw-tabs{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:4;background:var(--color-bg);padding:8px 0;border-bottom:2px solid var(--royal)}
+.fw-tabs button{font:inherit;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);padding:7px 12px;border-radius:999px;cursor:pointer}
+.fw-tabs button:hover{border-color:var(--royal)}
+.fw-tabs button.on{background:var(--royal);border-color:var(--royal);color:#fff}
+.fw-tabs .n{display:inline-block;min-width:18px;margin-right:6px;color:var(--gold);font-weight:700}
+.fw-tabs button.on .n{color:#f3d36b}
+.fw-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-top:4px solid var(--royal);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.fw-h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 4px;color:var(--royal)}
+.fw-h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-md) 0 6px;color:var(--royal)}
+.fw-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);margin:0 0 var(--cds-gap-md);max-width:78ch;line-height:1.5}
+.fw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
+.fw-kpi{border:1px solid var(--color-border-line);border-left:6px solid var(--k,var(--royal));border-radius:var(--cds-radius);padding:var(--cds-pad-md);background:color-mix(in srgb,var(--k,#1f3a8a) 6%,var(--color-bg))}
+.fw-kpi .k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.fw-kpi .v{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin-top:4px}
+.fw-wrap{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.fw-t{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums;background:var(--color-bg)}
+.fw-t th{background:var(--royal);color:#fff;font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption);padding:8px 10px;text-align:right;white-space:nowrap;position:sticky;top:0}
+.fw-t th:first-child,.fw-t td:first-child{text-align:left;position:sticky;left:0;z-index:1}
+.fw-t th:first-child{z-index:2}
+.fw-t td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.fw-t td:first-child{background:var(--color-bg);min-width:210px}
+.fw-t th.q{background:var(--navy)}
+.fw-t th.y{background:var(--gold);color:#1a1a1a}
+.fw-t td.q{background:color-mix(in srgb,#14213d 6%,var(--color-bg))}
+.fw-t td.y{background:color-mix(in srgb,#c9a227 12%,var(--color-bg));font-weight:var(--cds-font-weight-medium)}
+.fw-t tr.sec td{background:color-mix(in srgb,#1f3a8a 12%,var(--color-bg));color:var(--royal);font-weight:var(--cds-font-weight-medium);text-transform:uppercase;letter-spacing:.04em;font-size:var(--cds-font-size-caption)}
+.fw-t tr.tot td{font-weight:var(--cds-font-weight-medium);border-top:2px solid var(--royal)}
+.fw-t tr.pct td{color:var(--color-fg-muted);font-style:italic}
+.fw-t td.neg{color:var(--crimson)}
+.fw-t td.good{background:color-mix(in srgb,#1f7a5a 16%,var(--color-bg))}
+.fw-t td.bad{background:color-mix(in srgb,#a4243b 14%,var(--color-bg))}
+.fw-t td.warn{background:color-mix(in srgb,#c9a227 18%,var(--color-bg))}
+.fw-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:var(--cds-gap-md)}
+.fw-row label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:flex;flex-direction:column;gap:4px}
+.fw-row input{font:inherit;padding:6px 8px;border:1px solid var(--color-border-line);border-radius:8px;background:var(--color-bg);color:var(--color-fg);width:120px}
+.fw-btn{font:inherit;border:0;background:var(--royal);color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer}
+.fw-btn:hover{background:var(--navy)}
+.fw-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.fw-chart{position:relative;min-height:220px;width:100%;margin-top:var(--cds-gap-md)}
+.fw-chart svg{display:block;width:100%}
+.fw-chart .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.fw-chart .axis path,.fw-chart .axis line{stroke:var(--cds-chart-axis)}
+.fw-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:10px;padding:8px 10px;font-size:var(--cds-font-size-caption);line-height:1.5;z-index:5}
+.fw-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:var(--cds-gap-md) 0}
+.fw-step{flex:1 1 130px;border-radius:12px;padding:12px;border:1px solid var(--color-border-line);border-top:4px solid var(--s,var(--royal));background:color-mix(in srgb,var(--s,#1f3a8a) 6%,var(--color-bg))}
+.fw-step .n{font-size:var(--cds-font-size-caption);color:var(--s,var(--royal));font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.fw-step .t{font-weight:var(--cds-font-weight-medium);margin:4px 0}
+.fw-step .f{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.fw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-lg)}
+.fw-err{color:var(--crimson)}
+.fw-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:var(--cds-font-size-caption);background:color-mix(in srgb,#1f3a8a 12%,transparent);color:var(--royal)}
+.fw-chip.vc{background:color-mix(in srgb,#6b2d5c 14%,transparent);color:var(--plum)}
+.fw-saved{font-size:var(--cds-font-size-caption);color:var(--emerald)}
+@media (prefers-color-scheme: dark){.fw-title,.fw-h2,.fw-h3,.fw-eyebrow{color:#8fa8e8}}
+@media print{.fw-tabs{display:none}}
+</style>
+
+<div class="fw">
+  <header id="top">
+    <div class="fw-eyebrow">Precihole Machine Tools · BMP financial worksheets · FY 2026-27 · refreshed every evening from ERPNext</div>
+    <h1 class="fw-title">Financial <em>Workbook</em></h1>
+    <p class="fw-lede">Every financial sheet of the BMP workbook, filled from PMT's books for <b data-draw="period" class="dash-skeleton" data-source="ytd" data-field="period" data-row="0"></b>: sales of <b data-draw="l_rev" class="dash-skeleton" data-source="ytd" data-field="revenue_l" data-row="0"></b>, net profit of <b data-draw="l_np" class="dash-skeleton" data-source="ytd" data-field="np_l" data-row="0"></b> before interest, and ROCE of <b data-draw="l_roce" class="dash-skeleton" data-source="ytd" data-field="roce_pct" data-row="0"></b>. Amounts in ₹ lakh unless marked.</p>
+  </header>
+
+  <nav class="fw-tabs" aria-label="Sheets">
+    <button data-tab="fs"><span class="n">1</span>Financial Summary</button>
+    <button data-tab="acc"><span class="n">2</span>Accrued Accounts</button>
+    <button data-tab="cf"><span class="n">3</span>Cash Flow</button>
+    <button data-tab="afv"><span class="n">4</span>Accrued FC &amp; VC</button>
+    <button data-tab="cfv"><span class="n">5</span>Cash FC &amp; VC</button>
+    <button data-tab="rec"><span class="n">6</span>Receivables</button>
+    <button data-tab="bud"><span class="n">7</span>Budgeting</button>
+    <button data-tab="cut"><span class="n">8</span>Cost Cutting</button>
+    <button data-tab="gp"><span class="n">9</span>G.P. Sheet</button>
+    <button data-tab="bep"><span class="n">10</span>Break-even</button>
+    <button data-tab="roce"><span class="n">11</span>ROCE</button>
+  </nav>
+
+  <section id="fs" class="fw-card" hidden>
+    <h2 class="fw-h2">1 · Financial Summary</h2>
+    <p class="fw-sub">The monthly summary sheet: opening money, accrued P&amp;L, working capital, actual cash in and out, and closing money. Quarter columns in navy, year to date in gold. Benchmarks are the BMP sheet's ratios as a share of revenue.</p>
+    <div class="fw-kpis">
+      <div class="fw-kpi" style="--k:#1f3a8a"><div class="k">Revenue, year to date</div><div class="v" data-draw="k_rev" data-source="ytd" data-field="revenue_l" data-row="0"></div></div>
+      <div class="fw-kpi" style="--k:#1f7a5a"><div class="k">Gross profit %</div><div class="v" data-draw="k_gpp" data-source="ytd" data-field="gp_pct" data-row="0"></div></div>
+      <div class="fw-kpi" style="--k:#c9a227"><div class="k">Break-even per month</div><div class="v" data-draw="k_bep" data-source="ytd" data-field="bep_month_l" data-row="0"></div></div>
+      <div class="fw-kpi" style="--k:#6b2d5c"><div class="k">Working capital, latest</div><div class="v" data-draw="k_wc" data-source="ytd" data-field="wc_l" data-row="0"></div></div>
+      <div class="fw-kpi" style="--k:#a4243b"><div class="k">Net cash flow, year to date</div><div class="v" data-draw="k_ncf" data-source="ytd" data-field="ncf_l" data-row="0"></div></div>
+    </div>
+    <div class="fw-wrap"><table class="fw-t" data-source="fs" data-row-key="line"><thead><tr data-draw="fs_head"></tr></thead><tbody data-draw="fs_body"></tbody></table></div>
+    <p class="fw-note">Money = cash in hand, bank accounts (including the flexi FD) and cash-credit / overdraft accounts. CC limits are not stored in ERPNext, so only the amount used is shown.</p>
+  </section>
+
+  <section id="acc" class="fw-card" hidden>
+    <h2 class="fw-h2">2 · Accrued Accounts</h2>
+    <p class="fw-sub">One month at a time, plan against actual, with the actual split into weeks (days 1 to 7, 8 to 14, 15 to 21, 22 to month end). Admins type plans in below; everyone with access sees them.</p>
+    <div class="fw-row"><label>Month<select class="dash-select" data-draw="acc_month" aria-label="Month"></select></label></div>
+    <div class="fw-wrap"><table class="fw-t" data-source="acc" data-row-key="line"><thead><tr><th data-field="label">Accrued accounts</th><th data-field="plan">Plan</th><th data-field="actual">Actual</th><th data-field="var">Actual vs plan</th><th data-field="w1">Week 1</th><th data-field="w2">Week 2</th><th data-field="w3">Week 3</th><th data-field="w4">Week 4</th></tr></thead><tbody data-draw="acc_body"></tbody></table></div>
+    <h3 class="fw-h3">Plan for the selected month (₹ lakh)</h3>
+    <div class="fw-row" data-draw="acc_plan"></div>
+  </section>
+
+  <section id="cf" class="fw-card" hidden>
+    <h2 class="fw-h2">3 · Cash Flow</h2>
+    <p class="fw-sub">Actual money in and out of cash, bank and CC/OD accounts, sorted by what the other side of each voucher was. Weekly split as in the sheet; plan totals are typed in below.</p>
+    <div class="fw-row"><label>Month<select class="dash-select" data-draw="cf_month" aria-label="Month"></select></label></div>
+    <div class="fw-wrap"><table class="fw-t" data-source="cfm" data-row-key="line"><thead><tr><th data-field="label">Cash flow</th><th data-field="plan">Plan</th><th data-field="actual">Actual</th><th data-field="w1">Week 1</th><th data-field="w2">Week 2</th><th data-field="w3">Week 3</th><th data-field="w4">Week 4</th></tr></thead><tbody data-draw="cf_body"></tbody></table></div>
+    <h3 class="fw-h3">Cash plan for the selected month (₹ lakh)</h3>
+    <div class="fw-row" data-draw="cf_plan"></div>
+    <div class="fw-chart" data-draw="cf_chart" data-source="mon" role="img" aria-label="Cash in and out by month"></div>
+  </section>
+
+  <section id="afv" class="fw-card" hidden>
+    <h2 class="fw-h2">4 · Accrued Fixed Cost &amp; Variable Cost</h2>
+    <p class="fw-sub">Every cost head by month, as booked. The split follows the Financial Summary Sheet: 5-series accounts (material, labour, factory overheads and factory salaries) are variable; S, G &amp; A accounts and depreciation are fixed; interest is shown apart.</p>
+    <div class="fw-wrap"><table class="fw-t" data-source="afv" data-row-key="line"><thead><tr data-draw="afv_head"></tr></thead><tbody data-draw="afv_body"></tbody></table></div>
+  </section>
+
+  <section id="cfv" class="fw-card" hidden>
+    <h2 class="fw-h2">5 · Cash Fixed Cost &amp; Variable Cost</h2>
+    <p class="fw-sub">The same idea on a cash basis: what actually left the bank each month, by kind of payment, tagged fixed or variable. Supplier payments are treated as variable cost; salaries, statutory dues and direct expense payments as fixed.</p>
+    <div class="fw-wrap"><table class="fw-t" data-source="cfv" data-row-key="line"><thead><tr data-draw="cfv_head"></tr></thead><tbody data-draw="cfv_body"></tbody></table></div>
+  </section>
+
+  <section id="rec" class="fw-card" hidden>
+    <h2 class="fw-h2">6 · Receivables</h2>
+    <p class="fw-sub">Unpaid sales invoices today, aged from the invoice date. Disputed accounts are not marked in ERPNext, so that row is left for you.</p>
+    <div class="fw-kpis" data-draw="rec_kpis" data-source="recb"></div>
+    <div class="fw-wrap"><table class="fw-t" data-source="recb" data-row-key="bucket"><thead><tr><th data-field="bucket">Age</th><th data-field="accounts">No. of accounts</th><th data-field="invoices">Invoices</th><th data-field="amount_l">Receivables</th><th data-field="share_pct">Share</th><th data-field="group_l">Of which group companies</th></tr></thead><tbody data-draw="rec_body"></tbody></table></div>
+    <h3 class="fw-h3">Top 15 customers by amount due</h3>
+    <div class="fw-wrap"><table class="fw-t" data-source="rect" data-row-key="customer"><thead><tr><th data-field="customer">Customer</th><th data-field="total_l">Total due</th><th data-field="b30">Under 30 days</th><th data-field="b60">30 to 60</th><th data-field="b90">60 to 90</th><th data-field="b90p">Over 90</th><th data-field="oldest">Oldest invoice</th></tr></thead><tbody data-draw="rect_body"></tbody></table></div>
+  </section>
+
+  <section id="bud" class="fw-card" hidden>
+    <h2 class="fw-h2">7 · Budgeting</h2>
+    <p class="fw-sub">Each fixed-cost head against its benchmark, the monthly average so far this year. Green is at least 10% under benchmark, red at least 10% over.</p>
+    <div class="fw-wrap"><table class="fw-t" data-source="bud" data-row-key="line"><thead><tr data-draw="bud_head"></tr></thead><tbody data-draw="bud_body"></tbody></table></div>
+  </section>
+
+  <section id="cut" class="fw-card" hidden>
+    <h2 class="fw-h2">8 · Cost Cutting</h2>
+    <p class="fw-sub">Each fixed-cost head with its monthly average over the last six closed months. Open a head to see the ledger accounts inside it, then set a target reduction, the person accountable, a due date and progress on the specific ledgers you want to cut, and press Save on that row. Head rows add up the savings of their ledgers. Admins can save; everyone with access sees what is saved.</p>
+    <div class="fw-row" data-draw="cut_tools"></div>
+    <div class="fw-wrap"><table class="fw-t" data-source="cuts" data-row-key="line"><thead><tr><th data-field="label">Fixed cost</th><th data-field="avg6_l">Past 6 months average</th><th data-field="target_pct">Target reduction %</th><th data-field="saving_l">Monthly saving</th><th data-field="owner">Person accountable</th><th data-field="due">Due date</th><th data-field="progress">Progress</th><th>Save</th></tr></thead><tbody data-draw="cut_body"></tbody></table></div>
+    <p class="fw-note" data-draw="cut_note"></p>
+  </section>
+
+  <section id="gp" class="fw-card" hidden>
+    <h2 class="fw-h2">9 · G.P. Sheet</h2>
+    <p class="fw-sub">Gross profit by product line (ERPNext business property), for the closed months. Variable cost here is what each line carries directly; untagged factory cost stays out and is handled as overhead in the Break-even tab.</p>
+    <div class="fw-wrap"><table class="fw-t" data-source="gpp" data-row-key="line"><thead><tr><th data-field="label">Product line</th><th data-field="rev_l">Revenue</th><th data-field="rev_share">% of total revenue</th><th data-field="vc_l">Variable cost</th><th data-field="vc_pct">% V.C.</th><th data-field="gp_pct">% G.P.</th><th data-field="gp_l">Total G.P.</th><th data-field="gp_share">% of total G.P.</th></tr></thead><tbody data-draw="gp_body"></tbody></table></div>
+    <h3 class="fw-h3">By client type (customer group)</h3>
+    <div class="fw-wrap"><table class="fw-t" data-source="gpc" data-row-key="label"><thead><tr><th data-field="label">Client type</th><th data-field="rev_l">Invoiced sales</th><th data-field="rev_share">% of invoiced sales</th><th data-field="invoices">Invoices</th></tr></thead><tbody data-draw="gpc_body"></tbody></table></div>
+    <div class="fw-kpis" style="margin-top:var(--cds-gap-md)">
+      <div class="fw-kpi" style="--k:#c9a227"><div class="k">Inventory turns (revenue ÷ average inventory, a year)</div><div class="v" data-draw="k_turns" data-source="ytd" data-field="inv_turns" data-row="0"></div></div>
+      <div class="fw-kpi" style="--k:#6b2d5c"><div class="k">Inventory turns at material cost</div><div class="v" data-draw="k_turns_rm" data-source="ytd" data-field="inv_turns_rm" data-row="0"></div></div>
+      <div class="fw-kpi" style="--k:#1f3a8a"><div class="k">Average inventory</div><div class="v" data-draw="k_avginv" data-source="ytd" data-field="avg_inv_l" data-row="0"></div></div>
+    </div>
+  </section>
+
+  <section id="bep" class="fw-card" hidden>
+    <h2 class="fw-h2">10 · Break-even Point, product-wise and amount-wise</h2>
+    <p class="fw-sub">The six steps of the BEP and ROCE revision, worked on PMT's own numbers for the closed months.</p>
+    <div class="fw-steps">
+      <div class="fw-step" style="--s:#1f3a8a"><div class="n">Step 1</div><div class="t">Split costs</div><div class="f">Fixed or variable, as in the Financial Summary Sheet</div></div>
+      <div class="fw-step" style="--s:#1f7a5a"><div class="n">Step 2</div><div class="t">GP by line</div><div class="f">Contribution = sales − variable cost</div></div>
+      <div class="fw-step" style="--s:#6b2d5c"><div class="n">Step 3</div><div class="t">Share overheads</div><div class="f">Indirect cost allocated by share of sales</div></div>
+      <div class="fw-step" style="--s:#c9a227"><div class="n">Step 4</div><div class="t">BEP in amount</div><div class="f">Total fixed cost ÷ GP %</div></div>
+      <div class="fw-step" style="--s:#a4243b"><div class="n">Step 5</div><div class="t">BEP in quantity</div><div class="f">BEP sales ÷ average price per unit</div></div>
+      <div class="fw-step" style="--s:#14213d"><div class="n">Step 6</div><div class="t">Worked example</div><div class="f">Company, month by month</div></div>
+    </div>
+    <h3 class="fw-h3">Step 1 · Fixed and variable, year to date</h3>
+    <div class="fw-wrap"><table class="fw-t" data-source="split" data-row-key="line"><thead><tr><th data-field="label">Cost head</th><th data-field="amt_l">₹ lakh</th><th data-field="pct_sales">% of sales</th><th data-field="nature">Treated as</th></tr></thead><tbody data-draw="split_body"></tbody></table></div>
+    <h3 class="fw-h3">Steps 2 to 5 · By product line</h3>
+    <div class="fw-wrap"><table class="fw-t" data-source="bepl" data-row-key="line"><thead><tr><th data-field="label">Product line</th><th data-field="sales_l">Sales</th><th data-field="vc_pct">Variable cost %</th><th data-field="gp_pct">GP %</th><th data-field="direct_fc_l">Direct fixed</th><th data-field="oh_l">Share of overheads</th><th data-field="fc_l">Total fixed</th><th data-field="bep_l">BEP sales</th><th data-field="mos_pct">Margin of safety</th><th data-field="units">Units sold</th><th data-field="price_l">Avg price per unit</th><th data-field="bep_units">BEP units</th></tr></thead><tbody data-draw="bepl_body"></tbody></table></div>
+    <div class="fw-chart" data-draw="bep_chart" data-source="bepl" role="img" aria-label="Sales against break-even sales by product line"></div>
+    <h3 class="fw-h3">Step 6 · Worked example for the company</h3>
+    <div class="fw-wrap"><table class="fw-t" data-source="bepw" data-row-key="step"><thead><tr><th data-field="step">Step</th><th data-field="what">What we do</th><th data-field="value">Value</th></tr></thead><tbody data-draw="bepw_body"></tbody></table></div>
+  </section>
+
+  <section id="roce" class="fw-card" hidden>
+    <h2 class="fw-h2">11 · ROCE and Capital Employed</h2>
+    <p class="fw-sub">Capital employed two ways, giving the same number: what the business owns less what it owes suppliers and others, and how that is funded. ROCE = EBIT, scaled to a year, ÷ average capital employed.</p>
+    <div class="fw-kpis">
+      <div class="fw-kpi" style="--k:#1f3a8a"><div class="k">ROCE, annualised</div><div class="v" data-draw="k_roce" data-source="ytd" data-field="roce_pct" data-row="0"></div></div>
+      <div class="fw-kpi" style="--k:#1f7a5a"><div class="k">EBIT, year to date</div><div class="v" data-draw="k_ebit" data-source="ytd" data-field="ebit_l" data-row="0"></div></div>
+      <div class="fw-kpi" style="--k:#c9a227"><div class="k">Average capital employed</div><div class="v" data-draw="k_avgce" data-source="ytd" data-field="avg_ce_l" data-row="0"></div></div>
+      <div class="fw-kpi" style="--k:#6b2d5c"><div class="k">Closing capital employed</div><div class="v" data-draw="k_ce" data-source="ytd" data-field="ce_l" data-row="0"></div></div>
+    </div>
+    <div class="fw-two">
+      <div class="fw-wrap"><table class="fw-t" data-source="ce_assets" data-row-key="line"><thead><tr><th data-field="label">Asset side</th><th data-field="amt_l">₹ lakh</th></tr></thead><tbody data-draw="cea_body"></tbody></table></div>
+      <div class="fw-wrap"><table class="fw-t" data-source="ce_funds" data-row-key="line"><thead><tr><th data-field="label">Funding side</th><th data-field="amt_l">₹ lakh</th></tr></thead><tbody data-draw="cef_body"></tbody></table></div>
+    </div>
+    <h3 class="fw-h3">From sales down to EBIT, then ROCE</h3>
+    <div class="fw-wrap"><table class="fw-t" data-source="roce_is" data-row-key="line"><thead><tr><th data-field="label">Income statement and ROCE</th><th data-field="value">₹ lakh / %</th></tr></thead><tbody data-draw="roce_body"></tbody></table></div>
+  </section>
+</div>
