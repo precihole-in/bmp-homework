@@ -118,7 +118,10 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
 .ix .go{grid-row:span 2;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .ix .who{grid-column:2;font-size:12.5px;color:var(--mute)}
 .ix .who button{font-size:12.5px;border:0;background:none;color:var(--royal);text-decoration:underline;padding:0 0 0 6px}
-.acc{margin:6px 0 4px}.acch{font-weight:600;font-size:13px;margin-bottom:6px}
+.acc{margin:6px 0 4px}.acc.full{grid-column:1/-1}.acch{font-weight:600;font-size:13px;margin-bottom:6px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.dlg .acch label.all{display:inline-flex;flex-direction:row;gap:6px;align-items:center;font-weight:500;color:var(--royal);margin:0}
+.dlg .acch label.all input{width:auto;margin:0}
+.dlg .vlist.off{opacity:.5;pointer-events:none}
 .vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px;max-height:240px;overflow:auto;font-size:13.5px}
 .dlg .vlist label{display:flex;flex-direction:row;gap:8px;align-items:center;font-weight:400;margin:0;font-size:13.5px;color:var(--fg)}
 .dlg .vlist input{width:auto;margin:0}
@@ -173,7 +176,7 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
   <label>What it is<input name="about" maxlength="600"></label>
   <label>Link<input name="link" placeholder="https://"></label>
   <label>Order (smaller shows first)<input name="order" type="number" step="1"></label>
-  <div class="acc"><div class="acch">Who can view <span class="sub">(admins always can)</span></div><div id="f-viewers" class="vlist">Loading people…</div></div>
+  <div class="acc"><div class="acch">Who can view <span class="sub">(admins always can)</span> <label class="all"><input type="checkbox" id="f-all"> Select all</label></div><div id="f-viewers" class="vlist">Loading people…</div></div>
   <div class="acts"><button type="button" class="btn small danger" id="f-del">Delete</button><span><button type="button" class="btn small ghost" id="f-cancel">Cancel</button> <button class="btn small" id="f-save">Save</button></span></div>
 </form></dialog>
 
@@ -186,7 +189,8 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
     <label>Name<input name="name"></label>
     <label>Role<select name="role"><option value="viewer">Viewer</option><option value="admin">Admin</option></select></label>
     <label>Companies<span class="cochk"><span><input type="checkbox" name="co_PMT" checked> PMT</span> <span><input type="checkbox" name="co_PSPL" checked> PSPL</span></span></label>
-    <label>&nbsp;<button class="btn small">Add or update</button></label>
+    <div class="acc full"><div class="acch">Can view <label class="all"><input type="checkbox" id="u-all"> Select all</label></div><div id="u-items" class="vlist"></div></div>
+    <label>&nbsp;<button class="btn small">Save person and access</button></label>
   </form>
   <div class="acts"><span></span><button class="btn small ghost" id="p-close">Close</button></div>
 </div></dialog>
@@ -391,6 +395,7 @@ async function openItem(r, focusAccess){
     const list = us.filter((u) => u.active && u.role !== "admin");
     if (!list.length) vl.textContent = "No viewers on the People list yet. Add them under People first.";
     list.forEach((u) => { const l = el("label"); const c = el("input"); c.type = "checkbox"; c.value = u.email.toLowerCase(); c.checked = on.has(c.value); l.append(c, document.createTextNode((u.name || u.email) + (u.name ? " · " + u.email : ""))); vl.append(l); });
+    wireAll($("f-all"), vl);
     if (focusAccess) vl.scrollIntoView({ block: "nearest" });
   } catch (e) { vl.textContent = "People did not load."; }
 }
@@ -413,19 +418,43 @@ async function deleteItem(){
   catch (e) { toast("Not deleted (" + e.code + ")."); }
   finally { $("f-del").disabled = false; }
 }
+function wireAll(all, box){
+  const boxes = () => [...box.querySelectorAll("input[type=checkbox]")];
+  const sync = () => { const b = boxes(); all.checked = b.length > 0 && b.every((c) => c.checked); all.indeterminate = b.some((c) => c.checked) && !all.checked; };
+  all.onchange = () => { boxes().forEach((c) => { c.checked = all.checked; }); sync(); };
+  boxes().forEach((c) => { c.onchange = sync; });
+  sync();
+}
+function drawUserItems(email, role){
+  const box = $("u-items"); box.replaceChildren();
+  const em = String(email || "").trim().toLowerCase();
+  const adm = role === "admin";
+  if (!items.length) { box.textContent = "No items yet."; return; }
+  items.forEach((it) => { const l = el("label"); const c = el("input"); c.type = "checkbox"; c.value = it.id; c.checked = adm || (!!em && (it.viewers || []).includes(em)); l.append(c, document.createTextNode(it.title)); box.append(l); });
+  box.classList.toggle("off", adm);
+  $("u-all").disabled = adm;
+  wireAll($("u-all"), box);
+  if (adm) box.title = "Admins see every item";
+}
 async function openPeople(){
+  $("f-user").reset(); drawUserItems("", "viewer");
   $("dlg-people").showModal();
   try { const j = await api("users"); drawUsers(j.users); } catch (e) { toast("People did not load."); }
 }
 function drawUsers(us){
   const l = $("ulist"); l.replaceChildren();
-  us.forEach((u) => { const r = el("div", "urow"); r.append(el("span", "", (u.name ? u.name + " · " : "") + u.email + " · " + (u.role === "admin" || !u.companies || !u.companies.length ? "PMT, PSPL" : u.companies.join(", "))), el("span", "pill " + (u.role === "admin" ? "st-Done" : "st-Not"), u.active ? u.role : "off")); r.style.cursor = "pointer"; r.onclick = () => { const f = $("f-user"); f.elements.email.value = u.email; f.elements.name.value = u.name || ""; f.elements.role.value = u.role; ["PMT", "PSPL"].forEach((c) => { f.elements["co_" + c].checked = !u.companies || !u.companies.length || u.companies.indexOf(c) >= 0; }); }; l.append(r); });
+  us.forEach((u) => { const r = el("div", "urow"); r.append(el("span", "", (u.name ? u.name + " · " : "") + u.email + " · " + (u.role === "admin" || !u.companies || !u.companies.length ? "PMT, PSPL" : u.companies.join(", ")) + " · " + (u.role === "admin" ? "all items" : items.filter((it) => (it.viewers || []).includes(u.email.toLowerCase())).length + " of " + items.length + " items")), el("span", "pill " + (u.role === "admin" ? "st-Done" : "st-Not"), u.active ? u.role : "off")); r.style.cursor = "pointer"; r.onclick = () => { const f = $("f-user"); f.elements.email.value = u.email; f.elements.name.value = u.name || ""; f.elements.role.value = u.role; drawUserItems(u.email, u.role); ["PMT", "PSPL"].forEach((c) => { f.elements["co_" + c].checked = !u.companies || !u.companies.length || u.companies.indexOf(c) >= 0; }); }; l.append(r); });
 }
 async function saveUser(ev){
   ev.preventDefault();
   const f = $("f-user"); const user = { email: f.elements.email.value.trim(), name: f.elements.name.value.trim(), role: f.elements.role.value, companies: ["PMT", "PSPL"].filter((c) => f.elements["co_" + c].checked) };
   if (!user.companies.length) { toast("Tick at least one company."); return; }
-  try { const j = await api("saveUser", { user }); people = j.users; drawUsers(j.users); f.reset(); toast("Saved."); }
+  const ids = [...$("u-items").querySelectorAll("input[type=checkbox]")].filter((c) => c.checked).map((c) => c.value);
+  try {
+    const j = await api("saveUser", { user }); people = j.users;
+    if (user.role !== "admin") { const a = await api("setAccess", { email: user.email, ids }); items = a.items || items; }
+    drawUsers(j.users); renderIndex(); f.reset(); drawUserItems("", "viewer"); toast("Saved.");
+  }
   catch (e) { toast("Not saved (" + e.code + ")."); }
 }
 
@@ -459,6 +488,7 @@ $("f-item").addEventListener("submit", saveItem);
 $("f-cancel").onclick = () => $("dlg-item").close();
 $("f-del").onclick = deleteItem;
 $("f-user").addEventListener("submit", saveUser);
+$("f-user").elements.role.onchange = (e) => { const adm = e.target.value === "admin"; $("u-items").classList.toggle("off", adm); $("u-all").disabled = adm; };
 $("dpick").onchange = (e) => showDigest(e.target.value);
 
 (async function(){
