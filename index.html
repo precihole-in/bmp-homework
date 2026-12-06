@@ -68,7 +68,7 @@ select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8
 .hw .notes{font-size:13px;color:var(--mute);margin:0}
 .hw .row{display:flex;gap:6px;margin-top:auto;padding-top:6px;align-items:center}
 .co-PMT{--c:#1f3a8a} .co-PSPL{--c:#1f7a5a} .co-Group{--c:#6b2d5c}
-.st-Live{background:#d7f0d9;color:#1e6b2a} .st-Done{background:#dce5fd;color:#1f3a8a} .st-In{background:#fff6d6;color:#7a5b00} .st-Not{background:#f1f3f5;color:#5d6782} .st-Parked{background:#f1f3f5;color:#5d6782}
+.st-Live{background:#d7f0d9;color:#1e6b2a} .st-Done{background:#dce5fd;color:#1f3a8a} .st-In{background:#fff6d6;color:#7a5b00} .st-Not{background:#f1f3f5;color:#5d6782} .st-Parked{background:#f1f3f5;color:#5d6782} .st-Running{background:#d7f0d9;color:#1e6b2a} .st-Slipping{background:#fff6d6;color:#7a5b00} .st-Stopped{background:#f1f3f5;color:#5d6782}
 /* dialogs */
 dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(20,33,61,.3)}
 dialog::backdrop{background:rgba(20,33,61,.35)}
@@ -109,6 +109,7 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
 .hwt .lnk{font:inherit;font-size:12px;border:0;background:none;color:#1f3a8a;cursor:pointer;padding:2px 6px;text-decoration:underline}
 .hwt td .pill.st-over{margin-left:6px}
 .hwt td:nth-child(7){white-space:nowrap}
+.hwt tr.grp a.notes{font-weight:500;font-size:12px;color:#1f3a8a;margin-left:10px}
 .wbl{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
 </style>
 </head>
@@ -145,8 +146,8 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
     <div class="cos" id="cos"></div>
   </div>
 
-  <h2>Homework</h2>
-  <p class="sub">One row per homework, grouped by BMP class. Open goes to the finished work. Tasks you only track get a person and a due date instead of a link; the row turns red when overdue. <span id="counts"></span></p>
+  <h2>Homework: documents</h2>
+  <p class="sub">Homework from RJ Sir's class notes that ends in a document you can put online, one row each, grouped by the class it was first set in. Open goes to the finished document; class notes opens the notes it came from. The row turns red when the due date has passed. <span id="counts"></span></p>
   <div class="tools">
     <input id="q" type="search" placeholder="Search homework" aria-label="Search homework">
     <span id="cofilter"></span>
@@ -156,6 +157,10 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
     <button class="btn small ghost" id="people" hidden>People</button>
   </div>
   <div id="index"></div>
+
+  <h2>Habits</h2>
+  <p class="sub">Routines from the classes to keep running, not documents. Each has a person and a start-by date; mark it Running once it is a habit, Slipping when it drops. <span id="hcounts"></span></p>
+  <div id="habits"></div>
 
   <p class="foot">The Financial Workbooks open right here and refresh every evening at 7:15 pm from ERPNext. To refresh earlier, ask Claude: "refresh the homework hub". Built for the Precihole BMP team; the data stays in Precihole's Google account and only listed people can sign in.</p>
 </main>
@@ -168,10 +173,10 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
     <label>Company<select name="company"><option>PMT</option><option>PSPL</option><option>PAPL</option><option>Group</option></select></label>
   </div>
   <div class="two">
-    <label>Type<input name="type" list="types" maxlength="60"></label>
-    <label>Status<select name="status"><option>To check</option><option>Not started</option><option>In progress</option><option>Live</option><option>Done</option><option>Parked</option></select></label>
+    <label>Kind<select name="type"><option>Document</option><option>Habit</option></select></label>
+    <label>Status<select name="status"><option>To check</option><option>Not started</option><option>In progress</option><option>Live</option><option>Done</option><option>Parked</option><option>Running</option><option>Slipping</option><option>Stopped</option></select></label>
   </div>
-  <label>Link<input name="link" placeholder="https:// (leave blank for tasks you only track)"></label>
+  <label>Link to the finished document<input name="link" placeholder="https:// (leave blank for habits)"></label>
   <div class="two">
     <label>Person doing it<input name="owner" maxlength="80"></label>
     <label>Due date<input name="due" type="date"></label>
@@ -181,7 +186,6 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
   <div class="acts"><button type="button" class="btn small danger" id="f-del">Delete</button><span><button type="button" class="btn small ghost" id="f-cancel">Cancel</button> <button class="btn small" id="f-save">Save</button></span></div>
 </form></dialog>
 <datalist id="mods"></datalist>
-<datalist id="types"><option>Live workbook</option><option>Sheet</option><option>FMS sheet</option><option>Web app</option><option>Deck</option><option>Doc</option><option>Charts</option><option>Video</option></datalist>
 
 <dialog id="dlg-people"><div class="dlg">
   <h3>People</h3>
@@ -358,65 +362,85 @@ async function showDigest(id){
 
 /* ---------- homework index ---------- */
 function statusCls(s){ return "pill st-" + String(s || "Not").split(" ")[0]; }
+const isHabit = (r) => /^habit$/i.test(String(r.type || "").trim());
+const DOC_ST = ["To check", "Not started", "In progress", "Live", "Done", "Parked"];
+const HAB_ST = ["To check", "Not started", "Running", "Slipping", "Stopped"];
 function renderIndex(){
-  const box = $("index"); box.replaceChildren();
   const cos = ["all", ...new Set(register.map((r) => r.company).filter(Boolean))];
   const cf = $("cofilter"); cf.replaceChildren();
   cos.forEach((c) => { const b = el("button", "chip" + (coF === c ? " on" : ""), c === "all" ? "All" : c); b.onclick = () => { coF = c; renderIndex(); }; cf.append(b); });
   const sf = $("stfilter"); sf.replaceChildren();
-  const done = (r) => /^(Done|Live)$/.test(r.status || "");
-  [["all", "Any status"], ["todo", "Still to do"], ["overdue", "Overdue"], ["done", "Done"], ["linked", "Done with link"]].forEach(([k, t]) => { const b = el("button", "chip" + (stF === k ? " on" : ""), t); b.onclick = () => { stF = k; renderIndex(); }; sf.append(b); });
-  const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
-  const late = (r) => !done(r) && r.due && String(r.due).slice(0, 10) < today;
-  const nDone = register.filter(done).length;
-  $("counts").textContent = nDone + " of " + register.length + " done, " + register.filter((r) => done(r) && r.link).length + " with links, " + register.filter(late).length + " overdue.";
-  const q = query.toLowerCase();
-  const stOk = (r) => stF === "all" || (stF === "todo" && !done(r)) || (stF === "overdue" && late(r)) || (stF === "done" && done(r)) || (stF === "linked" && done(r) && r.link);
+  [["all", "Any status"], ["todo", "Still to do"], ["overdue", "Overdue"], ["done", "Done or running"], ["linked", "Done with link"]].forEach(([k, t]) => { const b = el("button", "chip" + (stF === k ? " on" : ""), t); b.onclick = () => { stF = k; renderIndex(); }; sf.append(b); });
   const of = $("ofilter"), owners = [...new Set(register.map((r) => String(r.owner || "").trim()).filter(Boolean))].sort();
   of.replaceChildren(new Option("Everyone", ""), ...owners.map((o) => new Option(o, o))); of.value = owners.includes(ownF) ? ownF : ""; of.onchange = () => { ownF = of.value; renderIndex(); };
-  const rows = register.filter((r) => (!ownF || String(r.owner || "").trim() === ownF) && (coF === "all" || r.company === coF) && stOk(r) && (!q || [r.title, r.module, r.owner, r.notes, r.type].join(" ").toLowerCase().includes(q)));
   $("mods").replaceChildren(...[...new Set(register.map((r) => r.module))].map((m) => new Option(m)));
-  if (!rows.length) { box.append(el("div", "card empty", register.length ? "Nothing matches." : "No homework yet." + (me.role === "admin" ? " Add the first one." : ""))); return; }
-  const mods = [...new Set(rows.map((r) => r.module || "Other"))].sort();
+  const docs = register.filter((r) => !isHabit(r)), habits = register.filter(isHabit);
+  drawTable($("index"), docs, false, $("counts"));
+  drawTable($("habits"), habits, true, $("hcounts"));
+}
+function drawTable(box, all, hab, countEl){
+  box.replaceChildren();
+  const done = (r) => hab ? r.status === "Running" : /^(Done|Live)$/.test(r.status || "");
+  const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+  const late = (r) => !done(r) && r.due && String(r.due).slice(0, 10) < today;
+  countEl.textContent = hab
+    ? all.filter(done).length + " of " + all.length + " running, " + all.filter(late).length + " overdue to start."
+    : all.filter(done).length + " of " + all.length + " done, " + all.filter((r) => done(r) && r.link).length + " with links, " + all.filter(late).length + " overdue.";
+  const q = query.toLowerCase();
+  const stOk = (r) => stF === "all" || (stF === "todo" && !done(r)) || (stF === "overdue" && late(r)) || (stF === "done" && done(r)) || (stF === "linked" && !hab && done(r) && r.link);
+  const rows = all.filter((r) => (!ownF || String(r.owner || "").trim() === ownF) && (coF === "all" || r.company === coF) && stOk(r) && (!q || [r.title, r.module, r.owner, r.notes].join(" ").toLowerCase().includes(q)));
   const adm = me.role === "admin";
-  const wrap = el("div", "twrap"), t = el("table", "hwt");
-  const hr = el("tr"); ["#", "Homework", "Co.", "Person", "Due", "Status", "Work"].concat(adm ? [""] : []).forEach((h) => hr.append(el("th", "", h)));
+  if (!rows.length) { box.append(el("div", "card empty", all.length ? "Nothing matches." : (hab ? "No habits yet." : "No homework yet.") + (adm ? " Add the first one." : ""))); return; }
+  const mods = [...new Set(rows.map((r) => r.module || "Other"))].sort();
+  const heads = hab ? ["#", "Habit", "Co.", "Person", "Start by", "Status"] : ["#", "Document", "Co.", "Person", "Due", "Status", "Work"];
+  const ncol = heads.length + (adm ? 1 : 0);
+  const wrap = el("div", "twrap"), t = el("table", "hwt" + (hab ? " hab" : ""));
+  const hr = el("tr"); heads.concat(adm ? [""] : []).forEach((h) => hr.append(el("th", "", h)));
   const th = el("thead"); th.append(hr); t.append(th);
   const tb = el("tbody");
   const inp = (type, val, cls, save) => { const i = el("input", cls); i.type = type; i.value = val || ""; i.onchange = () => save(i.value.trim()); return i; };
   mods.forEach((m) => {
     const list = rows.filter((r) => (r.module || "Other") === m).sort((a, b) => (+a.order || 999) - (+b.order || 999) || String(a.title).localeCompare(b.title));
-    const g = el("tr", "grp"); const gc = el("td", "", m + "  ·  " + list.filter(done).length + " of " + list.length + " done"); gc.colSpan = adm ? 8 : 7; g.append(gc); tb.append(g);
+    const g = el("tr", "grp"); const gc = el("td", "", m + "  ·  " + list.filter(done).length + " of " + list.length + (hab ? " running" : " done"));
+    const srcUrl = (list.find((r) => r.source) || {}).source;
+    if (srcUrl) { const a = el("a", "notes", "class notes"); a.href = srcUrl; a.target = "_blank"; a.rel = "noopener"; gc.append(a); }
+    gc.colSpan = ncol; g.append(gc); tb.append(g);
     list.forEach((r, i) => {
       const tr = el("tr", late(r) ? "late" : done(r) ? "isdone" : "");
       tr.append(el("td", "n", String(i + 1)));
       const tt = el("td", "tt"); tt.append(el("div", "", r.title)); if (r.notes) tt.append(el("div", "nt", r.notes)); tr.append(tt);
       tr.append(el("td", "", r.company || ""));
       const who = el("td"), due = el("td"), st = el("td"), wk = el("td");
+      const opts = hab ? HAB_ST : DOC_ST;
       if (adm) {
-        who.append(inp("text", r.owner, "cin", (v) => quickSave(r, { owner: v, status: v && (!r.status || r.status === "To check" || r.status === "Not started") ? "In progress" : r.status })));
+        who.append(inp("text", r.owner, "cin", (v) => quickSave(r, { owner: v, status: v && (!r.status || r.status === "To check" || r.status === "Not started") ? (hab ? "Running" : "In progress") : r.status })));
         due.append(inp("date", r.due ? String(r.due).slice(0, 10) : "", "cin d", (v) => quickSave(r, { due: v })));
-        const s2 = el("select", "stsel " + statusCls(r.status).replace("pill ", "")); ["To check", "Not started", "In progress", "Live", "Done", "Parked"].forEach((x) => s2.append(new Option(x))); s2.value = r.status || "To check";
+        const s2 = el("select", "stsel " + statusCls(r.status).replace("pill ", "")); opts.forEach((x) => s2.append(new Option(x)));
+        if (r.status && !opts.includes(r.status)) s2.append(new Option(r.status));
+        s2.value = r.status || "To check";
         s2.onchange = () => quickSave(r, { status: s2.value }); st.append(s2);
       } else {
         who.textContent = r.owner || "";
         due.textContent = r.due ? String(r.due).slice(0, 10) : "";
         st.append(el("span", statusCls(r.status), r.status || "To check"));
       }
-      if (late(r)) due.append(el("span", "pill st-over", "Overdue"));
-      if (r.link) { const a2 = el("a", "btn small", "Open"); const wbl = /claude\.ai\/artifact\//.test(r.link) && /financial workbook/i.test(r.title) && (r.company === "PMT" || r.company === "PSPL"); a2.href = wbl ? "workbook.html?co=" + r.company : r.link; if (!wbl) { a2.target = "_blank"; a2.rel = "noopener"; } wk.append(a2); }
-      if (adm) {
-        const lk = el("button", "lnk", r.link ? "change" : "+ link");
-        lk.onclick = async () => {
-          const u = prompt("Link to the finished work (sheet, app, deck, folder). Leave blank for tasks you only track:", r.link || "");
-          if (u === null) return;
-          const v = u.trim();
-          if (v && !/^https?:\/\//i.test(v) && !/^workbook\.html/.test(v)) { toast("Paste a full link starting with https://"); return; }
-          await quickSave(r, { link: v });
-        };
-        wk.append(lk);
+      if (late(r)) due.append(el("span", "pill st-over", hab ? "Not started" : "Overdue"));
+      tr.append(who, due, st);
+      if (!hab) {
+        if (r.link) { const a2 = el("a", "btn small", "Open"); const wbl = /claude\.ai\/artifact\//.test(r.link) && /financial workbook/i.test(r.title) && (r.company === "PMT" || r.company === "PSPL"); a2.href = wbl ? "workbook.html?co=" + r.company : r.link; if (!wbl) { a2.target = "_blank"; a2.rel = "noopener"; } wk.append(a2); }
+        if (adm) {
+          const lk = el("button", "lnk", r.link ? "change" : "+ link");
+          lk.onclick = async () => {
+            const u = prompt("Link to the finished document (sheet, doc, deck, folder):", r.link || "");
+            if (u === null) return;
+            const v = u.trim();
+            if (v && !/^https?:\/\//i.test(v) && !/^workbook\.html/.test(v)) { toast("Paste a full link starting with https://"); return; }
+            await quickSave(r, { link: v });
+          };
+          wk.append(lk);
+        }
+        tr.append(wk);
       }
-      tr.append(who, due, st, wk);
       if (adm) { const e = el("td"); const eb = el("button", "lnk", "edit"); eb.onclick = () => openItem(r); e.append(eb); tr.append(e); }
       tb.append(tr);
     });
