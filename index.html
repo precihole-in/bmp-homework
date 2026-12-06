@@ -90,6 +90,10 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
 @media (max-width:520px){.co-top{flex-direction:column;align-items:flex-start}.dlg .two{grid-template-columns:1fr}}
 @media print{.gate,.tools,.btn,.foot,select{display:none!important}body{background:#fff}}
 .cochk{display:flex;gap:12px;padding:8px 0}.cochk input{width:auto;margin:0 4px 0 0}
+.stsel{font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg,#fff);color:inherit}
+#stfilter{display:inline-flex;gap:6px;flex-wrap:wrap}
+.st-over{background:#a4243b!important;color:#fff!important}
+.hw .row{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -109,14 +113,14 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
     <div>
       <div class="eyebrow">Precihole Group · Business Management Program</div>
       <h1>BMP Homework <em>Hub</em></h1>
-      <p class="lede">Every piece of BMP homework in one place, with the evening digest of how PMT and Precihole Sports are doing.</p>
+      <p class="lede">Every piece of BMP homework in one place. Each card links to the finished work: a sheet, an app, a deck or the Financial Workbook.</p>
     </div>
     <div class="me"><span id="me-name"></span><span class="pill" id="me-role"></span><button class="btn small ghost" id="signout">Sign out</button></div>
   </header>
 
-  <h2>Today's digest</h2>
-  <p class="sub">Worked out from ERPNext every evening at 7:15 pm, and whenever Azhar asks for a refresh. Changes are against the digest before it.</p>
-  <div class="card" id="digest">
+  <h2 hidden>Today's digest</h2>
+  <p class="sub" hidden>Worked out from ERPNext every evening at 7:15 pm, and whenever Azhar asks for a refresh. Changes are against the digest before it.</p>
+  <div class="card" id="digest" hidden>
     <div class="dhead">
       <div class="dmeta" id="dmeta">No digest yet.</div>
       <label class="dmeta">Show <select id="dpick" aria-label="Digest to show"></select></label>
@@ -125,16 +129,18 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
   </div>
 
   <h2>Homework</h2>
-  <p class="sub">Grouped by BMP module. Tap Open to go to the sheet, app or workbook.</p>
+  <p class="sub">Grouped by BMP class. Tap Open to go to the finished work. Homework that is a habit or a task gets a person and a due date instead of a link, and turns red when overdue. <span id="counts"></span></p>
   <div class="tools">
     <input id="q" type="search" placeholder="Search homework" aria-label="Search homework">
     <span id="cofilter"></span>
+    <span id="stfilter"></span>
+    <select id="ofilter" class="stsel" aria-label="Filter by person"></select>
     <button class="btn small" id="add" hidden>+ Add homework</button>
     <button class="btn small ghost" id="people" hidden>People</button>
   </div>
   <div id="index"></div>
 
-  <p class="foot">The Financial Workbooks open right here and refresh every evening with the digest. To refresh the digest before the evening run, ask Claude: "refresh the homework hub digest". Built for the Precihole BMP team; the data stays in Precihole's Google account and only listed people can sign in.</p>
+  <p class="foot">The Financial Workbooks open right here and refresh every evening at 7:15 pm from ERPNext. To refresh earlier, ask Claude: "refresh the homework hub". Built for the Precihole BMP team; the data stays in Precihole's Google account and only listed people can sign in.</p>
 </main>
 
 <dialog id="dlg-item"><form class="dlg" method="dialog" id="f-item">
@@ -148,11 +154,12 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
     <label>Type<input name="type" list="types" maxlength="60"></label>
     <label>Status<select name="status"><option>To check</option><option>Not started</option><option>In progress</option><option>Live</option><option>Done</option><option>Parked</option></select></label>
   </div>
-  <label>Link<input name="link" type="url" placeholder="https://"></label>
+  <label>Link<input name="link" placeholder="https:// (leave blank for tasks you only track)"></label>
   <div class="two">
-    <label>Owner<input name="owner" maxlength="80"></label>
-    <label>Order (smaller shows first)<input name="order" type="number" step="1"></label>
+    <label>Person doing it<input name="owner" maxlength="80"></label>
+    <label>Due date<input name="due" type="date"></label>
   </div>
+  <label>Order (smaller shows first)<input name="order" type="number" step="1"></label>
   <label>Notes<textarea name="notes" rows="2" maxlength="600"></textarea></label>
   <div class="acts"><button type="button" class="btn small danger" id="f-del">Delete</button><span><button type="button" class="btn small ghost" id="f-cancel">Cancel</button> <button class="btn small" id="f-save">Save</button></span></div>
 </form></dialog>
@@ -186,7 +193,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const LEVEL = { act: ["#a4243b", "Act now"], watch: ["#c9a227", "Watch"], good: ["#1f7a5a", "Going well"], idea: ["#2f6fb5", "Lever"] };
 const BAND = (s) => s >= 70 ? ["Healthy", "#1f7a5a"] : s >= 45 ? ["Needs attention", "#c9a227"] : ["At risk", "#a4243b"];
 let idToken = null, clientId = "", me = null, register = [], digest = null, history = [], shown = null, prevDigest = null;
-let coF = "all", query = "", transport = "fetch", retryAfterLogin = null;
+let coF = "all", stF = "all", ownF = "", query = "", transport = "fetch", retryAfterLogin = null;
 
 function toast(m){ const t = el("div", "toast", m); document.body.append(t); setTimeout(() => t.remove(), 3200); }
 function jwtExp(t){ try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000; } catch (e) { return 0; } }
@@ -339,8 +346,18 @@ function renderIndex(){
   const cos = ["all", ...new Set(register.map((r) => r.company).filter(Boolean))];
   const cf = $("cofilter"); cf.replaceChildren();
   cos.forEach((c) => { const b = el("button", "chip" + (coF === c ? " on" : ""), c === "all" ? "All" : c); b.onclick = () => { coF = c; renderIndex(); }; cf.append(b); });
+  const sf = $("stfilter"); sf.replaceChildren();
+  const done = (r) => /^(Done|Live)$/.test(r.status || "");
+  [["all", "Any status"], ["todo", "Still to do"], ["overdue", "Overdue"], ["done", "Done"], ["linked", "Done with link"]].forEach(([k, t]) => { const b = el("button", "chip" + (stF === k ? " on" : ""), t); b.onclick = () => { stF = k; renderIndex(); }; sf.append(b); });
+  const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+  const late = (r) => !done(r) && r.due && String(r.due).slice(0, 10) < today;
+  const nDone = register.filter(done).length;
+  $("counts").textContent = nDone + " of " + register.length + " done, " + register.filter((r) => done(r) && r.link).length + " with links, " + register.filter(late).length + " overdue.";
   const q = query.toLowerCase();
-  const rows = register.filter((r) => (coF === "all" || r.company === coF) && (!q || [r.title, r.module, r.owner, r.notes, r.type].join(" ").toLowerCase().includes(q)));
+  const stOk = (r) => stF === "all" || (stF === "todo" && !done(r)) || (stF === "overdue" && late(r)) || (stF === "done" && done(r)) || (stF === "linked" && done(r) && r.link);
+  const of = $("ofilter"), owners = [...new Set(register.map((r) => String(r.owner || "").trim()).filter(Boolean))].sort();
+  of.replaceChildren(new Option("Everyone", ""), ...owners.map((o) => new Option(o, o))); of.value = owners.includes(ownF) ? ownF : ""; of.onchange = () => { ownF = of.value; renderIndex(); };
+  const rows = register.filter((r) => (!ownF || String(r.owner || "").trim() === ownF) && (coF === "all" || r.company === coF) && stOk(r) && (!q || [r.title, r.module, r.owner, r.notes, r.type].join(" ").toLowerCase().includes(q)));
   $("mods").replaceChildren(...[...new Set(register.map((r) => r.module))].map((m) => new Option(m)));
   if (!rows.length) { box.append(el("div", "card empty", register.length ? "Nothing matches." : "No homework yet." + (me.role === "admin" ? " Add the first one." : ""))); return; }
   const mods = [...new Set(rows.map((r) => r.module || "Other"))].sort();
@@ -354,22 +371,52 @@ function renderIndex(){
       meta.append(el("span", "pill", r.company || ""), el("span", statusCls(r.status), r.status || "Not started"));
       if (r.type) meta.append(el("span", "", r.type));
       if (r.owner) meta.append(el("span", "", "· " + r.owner));
+      if (r.due) meta.append(el("span", late(r) ? "pill st-over" : "", (late(r) ? "Overdue · due " : "· due ") + String(r.due).slice(0, 10)));
       if (r.updated) meta.append(el("span", "", "· updated " + r.updated));
       c.append(meta);
       if (r.notes) c.append(el("p", "notes", r.notes));
       const row = el("div", "row");
       if (r.link) { const a = el("a", "btn small", "Open"); const wbl = /claude\.ai\/artifact\//.test(r.link) && /financial workbook/i.test(r.title) && (r.company === "PMT" || r.company === "PSPL"); a.href = wbl ? "workbook.html?co=" + r.company : r.link; if (!wbl) { a.target = "_blank"; a.rel = "noopener"; } row.append(a); }
-      else row.append(el("span", "dmeta", "No link yet"));
-      if (me.role === "admin") { const e = el("button", "btn small ghost", "Edit"); e.onclick = () => openItem(r); row.append(e); }
+      else if (me.role !== "admin") row.append(el("span", "dmeta", "No link yet"));
+      if (me.role === "admin") {
+        const lk = el("button", "btn small ghost", r.link ? "Change link" : "+ Link");
+        lk.onclick = async () => {
+          const u = prompt("Link to the finished work (sheet, app, deck, folder):", r.link || "");
+          if (u === null) return;
+          const v = u.trim();
+          if (v && !/^https?:\/\//i.test(v) && !/^workbook\.html/.test(v)) { toast("Paste a full link starting with https://"); return; }
+          await quickSave(r, { link: v });
+        };
+        row.append(lk);
+        const st = el("select", "stsel"); ["To check", "Not started", "In progress", "Live", "Done", "Parked"].forEach((x) => st.append(new Option(x))); st.value = r.status || "To check";
+        st.onchange = () => quickSave(r, { status: st.value });
+        row.append(st);
+        const as = el("button", "btn small ghost", r.owner ? "Reassign" : "Assign");
+        as.onclick = async () => {
+          const who = prompt("Who is doing this? (name)", r.owner || "");
+          if (who === null) return;
+          const due = prompt("Due date (YYYY-MM-DD), or leave blank:", r.due ? String(r.due).slice(0, 10) : "");
+          if (due === null) return;
+          if (due.trim() && !/^\d{4}-\d{2}-\d{2}$/.test(due.trim())) { toast("Use a date like 2026-12-20."); return; }
+          await quickSave(r, { owner: who.trim(), due: due.trim(), status: (!r.status || r.status === "To check" || r.status === "Not started") && who.trim() ? "In progress" : r.status });
+        };
+        row.append(as);
+        const e = el("button", "btn small ghost", "Edit"); e.onclick = () => openItem(r); row.append(e);
+      }
       c.append(row); g.append(c);
     });
     box.append(g);
   });
 }
+async function quickSave(r, change){
+  const item = Object.assign({}, r, change, { updated: "" });
+  try { await api("saveItem", { item }); Object.assign(r, change, { updated: new Date().toISOString().slice(0, 10) }); renderIndex(); toast("Saved."); }
+  catch (e) { toast("Not saved (" + e.code + ")."); }
+}
 function openItem(r){
   const f = $("f-item"); f.reset();
   $("f-title").textContent = r ? "Edit homework" : "Add homework";
-  ["title", "module", "company", "type", "status", "link", "owner", "order", "notes"].forEach((k) => { if (r && r[k] !== undefined) f.elements[k].value = r[k]; });
+  ["title", "module", "company", "type", "status", "link", "owner", "order", "notes", "due"].forEach((k) => { if (r && r[k] !== undefined) f.elements[k].value = k === "due" ? String(r[k]).slice(0, 10) : r[k]; });
   f.dataset.id = r ? r.id : "";
   $("f-del").hidden = !r;
   $("dlg-item").showModal();
@@ -377,7 +424,7 @@ function openItem(r){
 async function saveItem(ev){
   ev.preventDefault();
   const f = $("f-item"), item = { id: f.dataset.id || "" };
-  ["title", "module", "company", "type", "status", "link", "owner", "order", "notes"].forEach((k) => { item[k] = f.elements[k].value.trim(); });
+  ["title", "module", "company", "type", "status", "link", "owner", "order", "notes", "due"].forEach((k) => { item[k] = f.elements[k].value.trim(); });
   $("f-save").disabled = true;
   try { await api("saveItem", { item }); $("dlg-item").close(); await reload(); toast("Saved."); }
   catch (e) { toast(e.code === "unsure" ? "Not sure it saved. Reload to check before trying again." : "Not saved (" + e.code + ")."); }
@@ -424,8 +471,7 @@ async function start(){
   $("gate").hidden = true; $("app").hidden = false;
   $("me-name").textContent = me.name; $("me-role").textContent = me.role === "admin" ? "Admin" : "Viewer"; $("me-role").className = "pill " + (me.role === "admin" ? "st-Done" : "st-Not");
   $("add").hidden = $("people").hidden = me.role !== "admin";
-  fillPicker();
-  if (history.length) await showDigest(history[0].id); else { shown = digest; renderDigest(); }
+  /* The evening digest is no longer shown here; the Financial Workbooks carry the numbers. */
 }
 
 $("signout").onclick = signOut; $("gate-out").onclick = signOut;
