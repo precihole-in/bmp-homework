@@ -380,7 +380,7 @@ function renderIndex(){
     li.append(el("div", "t", it.title));
     const go = el("div", "go");
     if (it.link === "workbook" || it.link === "audit" || it.link === "board" || it.link === "costmap") {
-      (it.link === "costmap" ? [["PSPL", "PSPL"]] : [["PMT", "PMT"], ["PSPL", "PSPL"]]).filter(([c]) => me.companies.includes(c)).forEach(([c, n]) => { const a = el("a", "btn small", n); a.href = it.link + ".html?co=" + c; go.append(a); });
+      [["PMT", "PMT"], ["PSPL", "PSPL"]].filter(([c]) => me.companies.includes(c)).forEach(([c, n]) => { const a = el("a", "btn small", n); a.href = it.link + ".html?co=" + c; go.append(a); });
     } else if (it.link) { const a = el("a", "btn small", "Open"); a.href = it.link; a.target = "_blank"; a.rel = "noopener"; go.append(a); }
     if (adm) { const e = el("button", "btn small ghost", "Edit"); e.onclick = () => openItem(it); go.append(e); }
     li.append(go);

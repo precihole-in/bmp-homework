@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PSPL Cost Flow Map · Precihole Autopilot</title>
+<title>Cost Flow Map and Profit Multiplier · Precihole Autopilot</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
@@ -46,8 +46,8 @@ main{flex:1;display:flex;flex-direction:column;max-width:none;width:100%;margin:
   <span class="asof"><span id="asof"></span> <span class="ro" id="ro"></span></span>
 </div>
 <main>
-  <div id="gate"><h2 style="margin-top:0">PSPL Cost Flow Map</h2><p id="gate-msg">Connecting…</p><div id="gbtn" hidden></div></div>
-  <iframe id="board" title="PSPL cost flow map" sandbox="allow-scripts allow-popups allow-modals allow-downloads" hidden></iframe>
+  <div id="gate"><h2 style="margin-top:0">Cost Flow Map and Profit Multiplier</h2><p id="gate-msg">Connecting…</p><div id="gbtn" hidden></div></div>
+  <iframe id="board" title="Cost flow map" sandbox="allow-scripts allow-popups allow-modals allow-downloads" hidden></iframe>
 </main>
 <script>
 (function(){
@@ -56,7 +56,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwAqUEK_DWPKlGESLaeDCfu
 const TK = "bmp-hub-token";
 const $ = (id) => document.getElementById(id);
 let idToken = null, transport = "fetch";
-const co = (new URLSearchParams(location.search).get("co") || "PSPL").toUpperCase();
+const co = (new URLSearchParams(location.search).get("co") || "PMT").toUpperCase();
 
 function jwtExp(t){ try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000; } catch (e) { return 0; } }
 async function fetchJson(opts, ms){
@@ -94,15 +94,15 @@ const SHIM = "<script>addEventListener('error',function(e){parent.postMessage({m
   "addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^=\"#\"]');if(!a)return;var h=a.getAttribute('href');e.preventDefault();var t=h.length>1&&document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:'smooth'})},true);<\/script>";
 
 async function start(){
-  gate("Loading the PSPL cost flow map…", false);
+  gate("Loading the " + co + " cost flow map…", false);
   let j;
   try { j = await api("costmap", { company: co }, true); }
   catch (e) {
     if (String(e.code).startsWith("auth:") && e.code !== "auth:no_company" && e.code !== "auth:no_access") { try { sessionStorage.removeItem(TK); } catch (x) {} idToken = null; gate("Sign in again.", true); try { google.accounts.id.prompt(); } catch (x) {} return; }
     if (e.code === "not_allowed") { gate("Your Google account " + (e.email || "") + " isn't on the list. Ask Azhar to add it.", false); return; }
-    if (e.code === "auth:no_company") { gate("You don't have access to PSPL. Ask Azhar if you need it.", false); return; }
+    if (e.code === "auth:no_company") { gate("You don't have access to " + co + ". Ask Azhar if you need it.", false); return; }
     if (e.code === "auth:no_access") { gate("The cost flow map has not been shared with you. Ask Azhar if you need it.", false); return; }
-    if (e.code === "no_costmap") { gate("The cost flow map has not been sent yet. It arrives with the evening refresh.", false); return; }
+    if (e.code === "no_costmap") { gate("The " + co + " cost flow map has not been sent yet. It arrives with the evening refresh.", false); return; }
     gate("The cost flow map did not load (" + (e.code || e.message) + "). Reload to try again.", false); return;
   }
   $("asof").textContent = "Numbers from ERPNext, " + new Date(j.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
@@ -119,8 +119,8 @@ function cosBar(list){
 }
 
 (async function(){
-  if (co !== "PSPL") { location.search = "?co=PSPL"; return; }
-  cosBar(["PSPL"]);
+  if (co !== "PMT" && co !== "PSPL") { gate("Unknown company.", false); return; }
+  cosBar();
   let t = null; try { t = sessionStorage.getItem(TK); } catch (e) {}
   if (t && jwtExp(t) > Date.now() + 120000) { idToken = t; start(); return; }
   let cfg = null;
