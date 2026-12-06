@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounting Audit · Precihole Autopilot</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{
+  --font-anthropic-sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-anthropic-serif:"Source Serif 4",Georgia,serif;
+  --color-fg:#1b2333;--color-fg-muted:#5b6478;--color-bg:#ffffff;--color-panel:#f7f8fb;--color-border-line:#dfe3ec;
+  --cds-gap-lg:22px;--cds-gap-md:14px;--cds-pad-lg:22px;--cds-pad-md:14px;--cds-radius:12px;
+  --cds-font-size-caption:12.5px;--cds-font-size-body:14px;--cds-font-size-heading:16px;--cds-font-size-title:22px;--cds-font-weight-medium:600;
+  --cds-text-secondary:#5b6478;--cds-chart-axis:#c8cedb;--cds-surface-popover:#fff;--cds-border:#dfe3ec;--cds-shadow-popover:0 8px 24px rgba(20,33,61,.15)
+}
+@media (prefers-color-scheme: dark){:root{--color-fg:#e7eaf2;--color-fg-muted:#a3acbf;--color-bg:#121722;--color-panel:#1a2130;--color-border-line:#2b3447;--cds-text-secondary:#a3acbf;--cds-chart-axis:#3a4458;--cds-surface-popover:#1a2130;--cds-border:#2b3447}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 20px;background:#14213d;color:#fff}
+.top a{color:#f3d36b;text-decoration:none;font-weight:600}
+.top .cos{display:flex;gap:6px}
+.top .cos button{font:inherit;border:1px solid #f3d36b;background:transparent;color:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
+.top .cos button.on{background:#f3d36b;color:#14213d;font-weight:700}
+.top .asof{font-size:12.5px;opacity:.85}
+main{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+#gate{max-width:420px;margin:12vh auto;text-align:center;padding:28px;border:1px solid var(--color-border-line);border-radius:14px;background:var(--color-panel)}
+#gate p{color:var(--color-fg-muted);line-height:1.5}
+#gbtn{display:flex;justify-content:center;margin-top:12px}
+.lc{border:1px solid var(--color-border-line);border-radius:14px;background:var(--color-panel);padding:18px 20px;margin-bottom:22px}
+.lc h2{font-family:var(--font-anthropic-serif);font-weight:600;font-size:22px;margin:0 0 4px}
+.lc .sub{color:var(--color-fg-muted);margin:0 0 14px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border-radius:999px;padding:5px 12px;font-weight:600;font-size:13px;border:1px solid transparent;cursor:pointer;background:var(--color-bg);font-family:inherit;color:var(--color-fg)}
+.chip.on{outline:2px solid #14213d;outline-offset:1px}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.st-fixed{background:#d7f0d9;color:#1e6b2a}.st-better{background:#e3eefc;color:#1f3a8a}.st-open{background:#f1f3f5;color:#5d6782}.st-worse{background:#fbe1e4;color:#a4243b}.st-info{background:#fdf3dc;color:#7a5b00}
+.lt{width:100%;border-collapse:collapse;font-size:13.5px}
+.lt th{text-align:left;font-weight:600;color:var(--color-fg-muted);padding:6px 8px;border-bottom:2px solid var(--color-border-line);white-space:nowrap}
+.lt td{padding:8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.lt tr.grp td{background:color-mix(in srgb,#1f3a8a 7%,var(--color-bg));font-weight:700;color:#1f3a8a}
+.lt .m{display:block;font-size:12px;color:var(--color-fg-muted);margin-top:2px}
+.lt .sev{font-size:12px;color:var(--color-fg-muted);white-space:nowrap}
+.lt .s1{color:#a4243b;font-weight:700}.lt .s2{color:#c0505c;font-weight:600}
+.wrapt{overflow-x:auto}
+.storyh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.storyh h2{font-family:var(--font-anthropic-serif);font-weight:600;font-size:20px;margin:0}
+.storyh span{color:var(--color-fg-muted);font-size:13px}
+#story{display:block;width:100%;border:1px solid var(--color-border-line);border-radius:14px;min-height:600px;background:#fff}
+@media print{.top{display:none!important}main{padding:0}#story{border:0}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="./">← Precihole Autopilot</a>
+  <div class="cos" id="cos"></div>
+  <span class="asof" id="asof"></span>
+</div>
+<main>
+  <div id="gate"><h2 style="margin-top:0">Accounting Audit</h2><p id="gate-msg">Connecting…</p><div id="gbtn" hidden></div></div>
+  <section class="lc" id="lc" hidden>
+    <h2>Tonight's live checks</h2>
+    <p class="sub" id="lcsub"></p>
+    <div class="chips" id="chips"></div>
+    <div class="wrapt"><table class="lt" id="lt"></table></div>
+  </section>
+  <div id="sw" hidden>
+    <div class="storyh"><h2>The audit report</h2><span id="storyasof"></span></div>
+    <iframe id="story" title="Accounting audit report" sandbox="allow-scripts allow-popups" loading="eager"></iframe>
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+const API_URL = "https://script.google.com/macros/s/AKfycbwAqUEK_DWPKlGESLaeDCfuBu-rWDOSzWg-0MxuF7RO5C9p5KJG4wLiTA5hOkVZGkOZ/exec";
+const TK = "bmp-hub-token";
+const $ = (id) => document.getElementById(id);
+let idToken = null, transport = "fetch";
+const co = (new URLSearchParams(location.search).get("co") || "PMT").toUpperCase();
+
+function jwtExp(t){ try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000; } catch (e) { return 0; } }
+async function fetchJson(opts, ms){
+  const ac = new AbortController(); const to = setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(API_URL, Object.assign({ signal: ac.signal, cache: "no-store" }, opts || {})); return await r.json(); }
+  finally { clearTimeout(to); }
+}
+function jsonp(params){
+  return new Promise((res, rej) => {
+    const cb = "__wb" + Math.random().toString(36).slice(2, 10), s = document.createElement("script");
+    const done = () => { clearTimeout(to); try { delete window[cb]; } catch (e) {} s.remove(); };
+    const to = setTimeout(() => { done(); rej(new Error("network")); }, 45000);
+    window[cb] = (j) => { done(); res(j); };
+    s.onerror = () => { done(); rej(new Error("network")); };
+    s.src = API_URL + "?" + new URLSearchParams(Object.assign({ cb }, params)).toString();
+    document.head.append(s);
+  });
+}
+async function api(action, payload, read){
+  const body = JSON.stringify(Object.assign({ action, idToken }, payload || {}));
+  let j = null;
+  if (transport === "fetch") { for (let i = 0; i < (read ? 2 : 1) && !j; i++) { try { j = await fetchJson({ method: "POST", body }, 45000); } catch (e) {} } if (!j && read) transport = "jsonp"; }
+  if (!j && read) j = await jsonp({ action, t: idToken, id: payload.company });
+  if (!j) { const e = new Error("unsure"); e.code = "unsure"; throw e; }
+  if (!j.ok) { const e = new Error(j.error); e.code = j.error; e.email = j.email; throw e; }
+  return j;
+}
+function gate(msg, btn){ $("gate").hidden = false; $("gate-msg").textContent = msg; $("gbtn").hidden = !btn; }
+const AREA = { c1: "Classification", c2: "Hierarchy", c3: "Methods and timing", c4: "Controls", c5: "Names and spelling", c6: "Custom documents" };
+const SEV = { 1: "Critical", 2: "High", 3: "Medium", 4: "Low" };
+const LBL = { fixed: "Fixed", better: "Better", open: "Still open", worse: "Worse", info: "For the record" };
+let filt = "all", data = null;
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const day = (d) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+
+function drawChecks(){
+  const d = data, box = $("lt"); box.replaceChildren();
+  const list = d.checks.filter((c) => filt === "all" || c.status === filt);
+  const hr = el("tr"); ["Finding", "Severity", "At the audit", "Tonight", "Status"].forEach((h) => hr.append(el("th", "", h)));
+  const th = el("thead"); th.append(hr); box.append(th);
+  const tb = el("tbody");
+  Object.keys(AREA).forEach((a) => {
+    const rows = list.filter((c) => c.area === a); if (!rows.length) return;
+    const g = el("tr", "grp"); const gc = el("td", "", AREA[a]); gc.colSpan = 5; g.append(gc); tb.append(g);
+    rows.forEach((c) => {
+      const tr = el("tr");
+      const t = el("td"); t.append(document.createTextNode(c.title), el("span", "m", c.measure)); tr.append(t);
+      tr.append(el("td", "sev s" + c.sev, SEV[c.sev] || ""), el("td", "", c.audit), el("td", "", c.now));
+      const s = el("td"); s.append(el("span", "st st-" + c.status, LBL[c.status] || c.status)); tr.append(s);
+      tb.append(tr);
+    });
+  });
+  if (!list.length) { const r = el("tr"); const c = el("td", "", "Nothing in this group tonight."); c.colSpan = 5; r.append(c); tb.append(r); }
+  box.append(tb);
+}
+
+function showChecks(d){
+  data = d;
+  $("lcsub").textContent = "Worked out from ERPNext on " + day(d.at) + " at " + new Date(d.at).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }) + ", every evening at 7:15 pm. Each finding of the " + day(d.auditDate) + " audit that ERPNext can measure, then and now. Findings that need a person to judge are in the report below.";
+  const chips = $("chips"); chips.replaceChildren();
+  const n = (k) => d.checks.filter((c) => c.status === k).length;
+  [["all", "All " + d.checks.length], ["worse", "Worse " + n("worse")], ["open", "Still open " + n("open")], ["better", "Better " + n("better")], ["fixed", "Fixed " + n("fixed")]].forEach(([k, t]) => {
+    const b = el("button", "chip " + (k === "all" ? "" : "st-" + k) + (filt === k ? " on" : ""), t); b.type = "button";
+    b.onclick = () => { filt = k; showChecks(d); }; chips.append(b);
+  });
+  drawChecks();
+  $("lc").hidden = false;
+}
+
+function showStory(html){
+  const fit = "<script>(function(){function s(){parent.postMessage({auditHeight:document.documentElement.scrollHeight},'*')}new ResizeObserver(s).observe(document.documentElement);addEventListener('load',s);setInterval(s,1500)})()<\/script>";
+  const f = $("story");
+  f.srcdoc = html.replace(/<\/body>/i, fit + "</body>");
+  $("sw").hidden = false;
+}
+window.addEventListener("message", (e) => { if (e.source === $("story").contentWindow && e.data && e.data.auditHeight) $("story").style.height = Math.min(Math.max(600, e.data.auditHeight + 4), 40000) + "px"; });
+
+async function start(){
+  gate("Loading the " + co + " audit…", false);
+  let j;
+  try { j = await api("audit", { company: co }, true); }
+  catch (e) {
+    if (String(e.code).startsWith("auth:") && e.code !== "auth:no_company" && e.code !== "auth:no_access") { try { sessionStorage.removeItem(TK); } catch (x) {} idToken = null; gate("Sign in again.", true); try { google.accounts.id.prompt(); } catch (x) {} return; }
+    if (e.code === "not_allowed") { gate("Your Google account " + (e.email || "") + " isn't on the list. Ask Azhar to add it.", false); return; }
+    if (e.code === "auth:no_company") { gate("You don't have access to the " + co + " audit. Ask Azhar if you need it.", false); return; }
+    if (e.code === "auth:no_access") { gate("The Accounting Audit has not been shared with you. Ask Azhar if you need it.", false); return; }
+    if (e.code === "no_audit") { gate("The " + co + " audit has not been sent yet. It arrives with the evening refresh.", false); return; }
+    gate("The audit did not load (" + (e.code || e.message) + "). Reload to try again.", false); return;
+  }
+  if (j.checks) { showChecks(j.checks); $("asof").textContent = "Checked " + new Date(j.checks.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }); }
+  if (j.story) { $("storyasof").textContent = "As written on 5 Dec 2026. Numbers in it are from that day; tonight's figures are in the table above."; showStory(j.story); }
+  $("gate").hidden = true;
+}
+
+function cosBar(list){
+  const box = $("cos"); box.replaceChildren();
+  (list || ["PMT", "PSPL"]).forEach((c) => { const b = document.createElement("button"); b.textContent = c; if (c === co) b.className = "on"; b.onclick = () => { if (c !== co) location.search = "?co=" + c; }; box.append(b); });
+}
+
+(async function(){
+  if (co !== "PMT" && co !== "PSPL") { gate("Unknown company.", false); return; }
+  cosBar();
+  let t = null; try { t = sessionStorage.getItem(TK); } catch (e) {}
+  if (t && jwtExp(t) > Date.now() + 120000) { idToken = t; start(); return; }
+  let cfg = null;
+  try { for (let i = 0; i < 2 && !cfg; i++) { try { cfg = await fetchJson(null, 12000); } catch (e) {} } if (!cfg) { transport = "jsonp"; cfg = await jsonp({ action: "config" }); } }
+  catch (e) { gate("Couldn't reach the server. Reload to try again.", false); return; }
+  await new Promise((r) => { const i = setInterval(() => { if (window.google && google.accounts && google.accounts.id) { clearInterval(i); r(); } }, 100); });
+  google.accounts.id.initialize({ client_id: cfg.clientId, callback: (resp) => { idToken = resp.credential; try { sessionStorage.setItem(TK, idToken); } catch (e) {} start(); }, auto_select: true });
+  google.accounts.id.renderButton($("gbtn"), { theme: "filled_blue", size: "large", shape: "pill", text: "signin_with" });
+  gate("Sign in with the Google account Azhar added.", true);
+  google.accounts.id.prompt();
+})();
+})();
+</script>
+</body>
+</html>
