@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Review · Precihole Autopilot</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{
+  --font-anthropic-sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-anthropic-serif:"Source Serif 4",Georgia,serif;
+  --color-fg:#1b2333;--color-fg-muted:#5b6478;--color-bg:#ffffff;--color-panel:#f7f8fb;--color-border-line:#dfe3ec;
+  --cds-gap-lg:22px;--cds-gap-md:14px;--cds-pad-lg:22px;--cds-pad-md:14px;--cds-radius:12px;
+  --cds-font-size-caption:12.5px;--cds-font-size-body:14px;--cds-font-size-heading:16px;--cds-font-size-title:22px;--cds-font-weight-medium:600;
+  --cds-text-secondary:#5b6478;--cds-chart-axis:#c8cedb;--cds-surface-popover:#fff;--cds-border:#dfe3ec;--cds-shadow-popover:0 8px 24px rgba(20,33,61,.15)
+}
+@media (prefers-color-scheme: dark){:root{--color-fg:#e7eaf2;--color-fg-muted:#a3acbf;--color-bg:#121722;--color-panel:#1a2130;--color-border-line:#2b3447;--cds-text-secondary:#a3acbf;--cds-chart-axis:#3a4458;--cds-surface-popover:#1a2130;--cds-border:#2b3447}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 20px;background:#14213d;color:#fff}
+.top a{color:#f3d36b;text-decoration:none;font-weight:600}
+.top .cos{display:flex;gap:6px}
+.top .cos button{font:inherit;border:1px solid #f3d36b;background:transparent;color:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
+.top .cos button.on{background:#f3d36b;color:#14213d;font-weight:700}
+.top .asof{font-size:12.5px;opacity:.85}
+main{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+#gate{max-width:420px;margin:12vh auto;text-align:center;padding:28px;border:1px solid var(--color-border-line);border-radius:14px;background:var(--color-panel)}
+#gate p{color:var(--color-fg-muted);line-height:1.5}
+#gbtn{display:flex;justify-content:center;margin-top:12px}
+html,body{height:100%}
+body{display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column;max-width:none;width:100%;margin:0;padding:0}
+#gate{margin:12vh auto}
+#board{flex:1;width:100%;border:0;display:block;background:#f4f5f7}
+.ro{font-size:12.5px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="./">← Precihole Autopilot</a>
+  <div class="cos" id="cos"></div>
+  <span class="asof"><span id="asof"></span> <span class="ro" id="ro"></span></span>
+</div>
+<main>
+  <div id="gate"><h2 style="margin-top:0">Board Review</h2><p id="gate-msg">Connecting…</p><div id="gbtn" hidden></div></div>
+  <iframe id="board" title="Board Review" sandbox="allow-scripts allow-popups allow-modals allow-downloads" hidden></iframe>
+</main>
+<script>
+(function(){
+"use strict";
+const API_URL = "https://script.google.com/macros/s/AKfycbwAqUEK_DWPKlGESLaeDCfuBu-rWDOSzWg-0MxuF7RO5C9p5KJG4wLiTA5hOkVZGkOZ/exec";
+const TK = "bmp-hub-token";
+const $ = (id) => document.getElementById(id);
+let idToken = null, transport = "fetch";
+const co = (new URLSearchParams(location.search).get("co") || "PMT").toUpperCase();
+
+function jwtExp(t){ try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000; } catch (e) { return 0; } }
+async function fetchJson(opts, ms){
+  const ac = new AbortController(); const to = setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(API_URL, Object.assign({ signal: ac.signal, cache: "no-store" }, opts || {})); return await r.json(); }
+  finally { clearTimeout(to); }
+}
+function jsonp(params){
+  return new Promise((res, rej) => {
+    const cb = "__wb" + Math.random().toString(36).slice(2, 10), s = document.createElement("script");
+    const done = () => { clearTimeout(to); try { delete window[cb]; } catch (e) {} s.remove(); };
+    const to = setTimeout(() => { done(); rej(new Error("network")); }, 45000);
+    window[cb] = (j) => { done(); res(j); };
+    s.onerror = () => { done(); rej(new Error("network")); };
+    s.src = API_URL + "?" + new URLSearchParams(Object.assign({ cb }, params)).toString();
+    document.head.append(s);
+  });
+}
+async function api(action, payload, read){
+  const body = JSON.stringify(Object.assign({ action, idToken }, payload || {}));
+  let j = null;
+  if (transport === "fetch") { for (let i = 0; i < (read ? 2 : 1) && !j; i++) { try { j = await fetchJson({ method: "POST", body }, 45000); } catch (e) {} } if (!j && read) transport = "jsonp"; }
+  if (!j && read) j = await jsonp({ action, t: idToken, id: payload.company });
+  if (!j) { const e = new Error("unsure"); e.code = "unsure"; throw e; }
+  if (!j.ok) { const e = new Error(j.error); e.code = j.error; e.email = j.email; throw e; }
+  return j;
+}
+function gate(msg, btn){ $("gate").hidden = false; $("gate-msg").textContent = msg; $("gbtn").hidden = !btn; }
+let B = null, billsText = null;
+const frame = () => $("board");
+function reply(id, ok, data, error, docs){ frame().contentWindow.postMessage({ boardReply: 1, id, ok, data, error, docs }, "*"); }
+window.addEventListener("message", async (e) => {
+  if (!frame() || e.source !== frame().contentWindow) return;
+  const d = e.data || {};
+  if (d.boardError) { console.error("Board Review: " + d.boardError); return; }
+  if (!d.boardRpc) return;
+  try {
+    if (d.boardRpc === "file") {
+      const n = d.args && d.args.name;
+      if (n === "cfg.json") return reply(d.id, true, B.cfg);
+      if (n === "drill.json") return reply(d.id, true, B.drill || "{}");
+      if (n === "bills.json") { if (billsText === null) { const j = await api("boardBills", { company: co }, true); billsText = j.bills || "{}"; } return reply(d.id, true, billsText); }
+      return reply(d.id, false, null, "unknown file");
+    }
+    if (d.boardRpc === "set") {
+      const j = await api("boardSet", { company: co, path: d.args.path, data: d.args.data, merge: !!d.args.merge }, false);
+      return reply(d.id, true, null, null, j.docs);
+    }
+    reply(d.id, false, null, "unknown request");
+  } catch (err) { reply(d.id, false, null, String(err.code || err.message || err)); }
+});
+
+function shim(docs, can){
+  return "<script>(function(){" +
+  "var seq=0,wait={},subs={},DOCS=" + JSON.stringify(docs).replace(/</g, "\\u003c") + ";" +
+  "addEventListener('error',function(e){parent.postMessage({boardError:String(e.message)+' (line '+e.lineno+')'},'*')});" +
+  "function snap(c){var a=(DOCS&&DOCS[c])||[];return{docs:a.map(function(d){return{id:d.id,data:function(){return d.data}}})}}" +
+  "function push(d){DOCS=d;Object.keys(subs).forEach(function(c){subs[c].forEach(function(cb){try{cb(snap(c))}catch(e){}})})}" +
+  "addEventListener('message',function(e){var d=e.data;if(!d||!d.boardReply)return;var w=wait[d.id];if(d.docs)push(d.docs);if(w){delete wait[d.id];d.ok?w.res(d.data):w.rej(new Error(d.error||'failed'))}});" +
+  "function rpc(op,args){return new Promise(function(res,rej){var id=++seq;wait[id]={res:res,rej:rej};parent.postMessage({boardRpc:op,id:id,args:args},'*')})}" +
+  "var rf=window.fetch.bind(window);window.fetch=function(u,o){var n=String(u).split('?')[0].split('/').pop();" +
+  "if(n==='cfg.json'||n==='drill.json'||n==='bills.json')return rpc('file',{name:n}).then(function(t){return new Response(t,{status:200,headers:{'Content-Type':'application/json'}})});return rf(u,o)};" +
+  "var db={collection:function(c){return{onSnapshot:function(cb){(subs[c]=subs[c]||[]).push(cb);setTimeout(function(){cb(snap(c))},0);return function(){}}}}," +
+  "doc:function(p){return{set:function(data,opt){return rpc('set',{path:p,data:data,merge:!!(opt&&opt.merge)})},update:function(data){return rpc('set',{path:p,data:data,merge:true})}}}};" +
+  "window.claude={use:function(n){return Promise.resolve(n==='user'?{can:function(){return Promise.resolve(" + (can ? "true" : "false") + ")}}:n==='db'?db:null)}};" +
+  "})()<\/script><style>#live{display:none!important}</style>";
+}
+
+async function start(){
+  gate("Loading the " + co + " Board Review…", false);
+  let j;
+  try { j = await api("board", { company: co }, true); }
+  catch (e) {
+    if (String(e.code).startsWith("auth:") && e.code !== "auth:no_company" && e.code !== "auth:no_access") { try { sessionStorage.removeItem(TK); } catch (x) {} idToken = null; gate("Sign in again.", true); try { google.accounts.id.prompt(); } catch (x) {} return; }
+    if (e.code === "not_allowed") { gate("Your Google account " + (e.email || "") + " isn't on the list. Ask Azhar to add it.", false); return; }
+    if (e.code === "auth:no_company") { gate("You don't have access to the " + co + " Board Review. Ask Azhar if you need it.", false); return; }
+    if (e.code === "auth:no_access") { gate("The Board Review has not been shared with you. Ask Azhar if you need it.", false); return; }
+    if (e.code === "no_board") { gate("The " + co + " Board Review has not been sent yet. It arrives with the evening refresh.", false); return; }
+    gate("The Board Review did not load (" + (e.code || e.message) + "). Reload to try again.", false); return;
+  }
+  B = j; billsText = null;
+  let at = j.at; try { const c = JSON.parse(j.cfg); if (c.refreshedAt) at = c.refreshedAt; } catch (x) {}
+  $("asof").textContent = "Numbers from ERPNext, " + new Date(at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+  $("ro").textContent = j.canEdit ? "" : "· view only";
+  const f = frame();
+  f.srcdoc = j.page.replace(/<head>/i, "<head>" + shim(j.docs, j.canEdit));
+  f.hidden = false;
+  $("gate").hidden = true;
+}
+
+function cosBar(list){
+  const box = $("cos"); box.replaceChildren();
+  (list || ["PMT", "PSPL"]).forEach((c) => { const b = document.createElement("button"); b.textContent = c; if (c === co) b.className = "on"; b.onclick = () => { if (c !== co) location.search = "?co=" + c; }; box.append(b); });
+}
+
+(async function(){
+  if (co !== "PMT" && co !== "PSPL") { gate("Unknown company.", false); return; }
+  cosBar();
+  let t = null; try { t = sessionStorage.getItem(TK); } catch (e) {}
+  if (t && jwtExp(t) > Date.now() + 120000) { idToken = t; start(); return; }
+  let cfg = null;
+  try { for (let i = 0; i < 2 && !cfg; i++) { try { cfg = await fetchJson(null, 12000); } catch (e) {} } if (!cfg) { transport = "jsonp"; cfg = await jsonp({ action: "config" }); } }
+  catch (e) { gate("Couldn't reach the server. Reload to try again.", false); return; }
+  await new Promise((r) => { const i = setInterval(() => { if (window.google && google.accounts && google.accounts.id) { clearInterval(i); r(); } }, 100); });
+  google.accounts.id.initialize({ client_id: cfg.clientId, callback: (resp) => { idToken = resp.credential; try { sessionStorage.setItem(TK, idToken); } catch (e) {} start(); }, auto_select: true });
+  google.accounts.id.renderButton($("gbtn"), { theme: "filled_blue", size: "large", shape: "pill", text: "signin_with" });
+  gate("Sign in with the Google account Azhar added.", true);
+  google.accounts.id.prompt();
+})();
+})();
+</script>
+</body>
+</html>
