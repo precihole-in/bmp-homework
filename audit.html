@@ -152,9 +152,11 @@ function showChecks(d){
 function showStory(html){
   const fit = "<script>(function(){function s(){parent.postMessage({auditHeight:document.documentElement.scrollHeight},'*')}new ResizeObserver(s).observe(document.documentElement);addEventListener('load',s);setInterval(s,1500)})()<\/script>";
   const f = $("story");
-  f.srcdoc = html.replace(/<\/body>/i, fit + "</body>");
+  const trap = "<script>addEventListener('error',function(e){parent.postMessage({auditError:String(e.message)+' (line '+e.lineno+')'},'*')})<\/script>";
+  f.srcdoc = html.replace(/<head>/i, "<head>" + trap).replace(/<\/body>/i, fit + "</body>");
   $("sw").hidden = false;
 }
+window.addEventListener("message", (e) => { if (e.source === $("story").contentWindow && e.data && e.data.auditError) console.error("Audit report: " + e.data.auditError); });
 window.addEventListener("message", (e) => { if (e.source === $("story").contentWindow && e.data && e.data.auditHeight) $("story").style.height = Math.min(Math.max(600, e.data.auditHeight + 4), 40000) + "px"; });
 
 async function start(){
