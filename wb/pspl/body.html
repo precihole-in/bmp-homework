@@ -183,6 +183,12 @@
     <div class="fw-chart" id="bep-chart" data-draw="bep_chart" data-source="bepl" role="img" aria-label="Sales against break-even sales by product line"></div>
     <h3 class="fw-h3">Step 6 · Worked example for the company</h3>
     <div class="fw-wrap"><table class="fw-t" data-source="bepw" data-row-key="step"><thead><tr><th data-field="step">Step</th><th data-field="what">What we do</th><th data-field="value">Value</th></tr></thead><tbody data-draw="bepw_body"></tbody></table></div>
+    <h3 class="fw-h3">Books view and management view</h3>
+    <p class="fw-sub">The books view is break-even as booked. The management view applies the adjustments below: a cost that does not move with sales is moved from variable to fixed cost, and a cost carried for another company is added back. Use the books view for the board and the bank; use the management view to judge how PSPL itself is doing.</p>
+    <div class="fw-wrap"><table class="fw-t" data-source="bepv" data-row-key="line"><thead><tr><th data-field="label">₹ lakh, closed months</th><th data-field="books">Books view</th><th data-field="mgmt">Management view</th><th data-field="diff">Difference</th></tr></thead><tbody data-draw="bepv_body"></tbody></table></div>
+    <div class="fw-chart" data-draw="bepv_chart" data-source="bepv" role="img" aria-label="Break-even per month, books view and management view, against average sales"></div>
+    <h3 class="fw-h3">Management adjustments</h3>
+    <div data-draw="mgmt_edit" data-source="mgmt_adj"></div>
   </section>
 
   <section id="roce" class="fw-card" hidden>
