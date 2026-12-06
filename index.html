@@ -186,7 +186,7 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
   <h3 id="f-title">Item</h3>
   <label>Name<input name="title" required maxlength="200"></label>
   <label>What it is<input name="about" maxlength="600"></label>
-  <label>Link<input name="link" placeholder="https://  (or workbook / audit / board for the built-in pages)"></label>
+  <label>Link<input name="link" placeholder="https://  (or workbook / audit / board / costmap for the built-in pages)"></label>
   <label>Order (smaller shows first)<input name="order" type="number" step="1"></label>
   <div class="acc"><div class="acch">Who can view <span class="sub">(admins always can)</span> <label class="all"><input type="checkbox" id="f-all"> Select all</label></div><div id="f-viewers" class="vlist">Loading people…</div></div>
   <div class="acts"><button type="button" class="btn small danger" id="f-del">Delete</button><span><button type="button" class="btn small ghost" id="f-cancel">Cancel</button> <button class="btn small" id="f-save">Save</button></span></div>
@@ -379,8 +379,8 @@ function renderIndex(){
     const li = el("li");
     li.append(el("div", "t", it.title));
     const go = el("div", "go");
-    if (it.link === "workbook" || it.link === "audit" || it.link === "board") {
-      [["PMT", "PMT"], ["PSPL", "PSPL"]].filter(([c]) => me.companies.includes(c)).forEach(([c, n]) => { const a = el("a", "btn small", n); a.href = it.link + ".html?co=" + c; go.append(a); });
+    if (it.link === "workbook" || it.link === "audit" || it.link === "board" || it.link === "costmap") {
+      (it.link === "costmap" ? [["PSPL", "PSPL"]] : [["PMT", "PMT"], ["PSPL", "PSPL"]]).filter(([c]) => me.companies.includes(c)).forEach(([c, n]) => { const a = el("a", "btn small", n); a.href = it.link + ".html?co=" + c; go.append(a); });
     } else if (it.link) { const a = el("a", "btn small", "Open"); a.href = it.link; a.target = "_blank"; a.rel = "noopener"; go.append(a); }
     if (adm) { const e = el("button", "btn small ghost", "Edit"); e.onclick = () => openItem(it); go.append(e); }
     li.append(go);
@@ -415,7 +415,7 @@ async function saveItem(ev){
   ev.preventDefault();
   const f = $("f-item"), item = { id: f.dataset.id || "" };
   ["title", "about", "link", "order"].forEach((k) => { item[k] = f.elements[k].value.trim(); });
-  if (item.link && item.link !== "workbook" && item.link !== "audit" && item.link !== "board" && !/^https?:\/\//i.test(item.link)) { toast("Paste a full link starting with https://"); return; }
+  if (item.link && item.link !== "workbook" && item.link !== "audit" && item.link !== "board" && item.link !== "costmap" && !/^https?:\/\//i.test(item.link)) { toast("Paste a full link starting with https://"); return; }
   const boxes = [...$("f-viewers").querySelectorAll("input[type=checkbox]")];
   if (boxes.length) item.viewers = boxes.filter((c) => c.checked).map((c) => c.value);
   $("f-save").disabled = true;
