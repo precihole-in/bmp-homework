@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BMP Homework Hub · Precihole</title>
+<style>
+:root{--royal:#1f3a8a;--gold:#c9a227;--plum:#6b2d5c;--emerald:#1f7a5a;--crimson:#a4243b;--navy:#14213d;--sky:#2f6fb5;
+--bg:#f6f7fb;--panel:#fff;--line:#e2e6ef;--fg:#18203a;--mute:#5d6782;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--royal)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--royal);font-weight:600}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,5vw,40px);margin:4px 0 2px;color:var(--royal)}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{margin:0;color:var(--mute);max-width:70ch}
+.me{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{border:1px solid var(--royal);background:var(--royal);color:#fff;padding:8px 14px;border-radius:10px}
+.btn.ghost{background:#fff;color:var(--royal)}
+.btn.small{padding:5px 11px;font-size:13px;border-radius:999px}
+.btn.danger{background:#fff;color:var(--crimson);border-color:var(--crimson)}
+h2{font-family:Georgia,serif;font-weight:400;font-size:24px;color:var(--royal);margin:28px 0 4px}
+.sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+/* digest */
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dmeta{font-size:13px;color:var(--mute)}
+.dmeta b{color:var(--fg)}
+select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
+.cos{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.co{border-top:5px solid var(--royal)}
+.co-top{display:flex;gap:14px;align-items:center}
+.gauge{width:130px;flex:none;text-align:center}
+.gauge svg{display:block;width:100%}
+.gauge .band{font-size:13px;font-weight:600;margin-top:-4px}
+.co h3{margin:0;font-size:18px}
+.co .nm{color:var(--mute);font-size:13px}
+.trend{margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0}
+.kpi{border:1px solid var(--line);border-left:5px solid var(--k,var(--royal));border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--k,#1f3a8a) 5%,#fff)}
+.kpi .l{font-size:12px;color:var(--mute)}
+.kpi .v{font-family:Georgia,serif;font-size:20px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;font-variant-numeric:tabular-nums}
+.up{color:var(--emerald)} .down{color:var(--crimson)} .flat{color:var(--mute)}
+.ins{display:flex;flex-direction:column;gap:8px}
+.in{border:1px solid var(--line);border-left:5px solid var(--l);border-radius:10px;padding:8px 12px;background:color-mix(in srgb,var(--l) 5%,#fff)}
+.in .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.in .m{font-family:Georgia,serif;color:var(--l);white-space:nowrap}
+.in p{margin:3px 0 0;font-size:14px}
+.in .a{color:var(--mute);font-size:13px}
+.more{font-size:13px}
+.empty{padding:22px;text-align:center;color:var(--mute)}
+/* index */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;min-width:220px;flex:1;max-width:360px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--fg);padding:6px 12px;border-radius:999px;font-size:13px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.mod{margin:18px 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--plum);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.hw{display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--c,var(--royal))}
+.hw .tt{font-weight:600;line-height:1.35}
+.hw .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mute);align-items:center}
+.hw .notes{font-size:13px;color:var(--mute);margin:0}
+.hw .row{display:flex;gap:6px;margin-top:auto;padding-top:6px;align-items:center}
+.co-PMT{--c:#1f3a8a} .co-PSPL{--c:#1f7a5a} .co-Group{--c:#6b2d5c}
+.st-Live{background:#d7f0d9;color:#1e6b2a} .st-Done{background:#dce5fd;color:#1f3a8a} .st-In{background:#fff6d6;color:#7a5b00} .st-Not{background:#f1f3f5;color:#5d6782} .st-Parked{background:#f1f3f5;color:#5d6782}
+/* dialogs */
+dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(20,33,61,.3)}
+dialog::backdrop{background:rgba(20,33,61,.35)}
+.dlg{padding:18px;display:flex;flex-direction:column;gap:10px}
+.dlg h3{margin:0;color:var(--royal);font-family:Georgia,serif;font-weight:400;font-size:22px}
+.dlg label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.dlg input,.dlg select,.dlg textarea{font:inherit;color:var(--fg);padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.dlg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlg .acts{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.ulist{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}
+.urow{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+/* gate */
+.gate{position:fixed;inset:0;background:linear-gradient(160deg,#14213d,#1f3a8a);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.gate-in{background:#fff;border-radius:18px;padding:28px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.gate h1{font-size:30px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60}
+.foot{margin-top:34px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+[hidden]{display:none!important}
+@media (max-width:520px){.co-top{flex-direction:column;align-items:flex-start}.dlg .two{grid-template-columns:1fr}}
+@media print{.gate,.tools,.btn,.foot,select{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<section class="gate" id="gate" aria-label="Sign in">
+  <div class="gate-in">
+    <div class="eyebrow">Precihole · BMP course</div>
+    <h1>Homework <em>Hub</em></h1>
+    <p id="gate-msg">Connecting…</p>
+    <div id="gbtn" hidden></div>
+    <button class="btn small ghost" id="gate-out" hidden>Use a different Google account</button>
+  </div>
+</section>
+
+<main class="wrap" id="app" hidden>
+  <header class="top">
+    <div>
+      <div class="eyebrow">Precihole Group · Business Management Program</div>
+      <h1>BMP Homework <em>Hub</em></h1>
+      <p class="lede">Every piece of BMP homework in one place, with the evening digest of how PMT and Precihole Sports are doing.</p>
+    </div>
+    <div class="me"><span id="me-name"></span><span class="pill" id="me-role"></span><button class="btn small ghost" id="signout">Sign out</button></div>
+  </header>
+
+  <h2>Today's digest</h2>
+  <p class="sub">Worked out from ERPNext every evening at 7:15 pm, and whenever Azhar asks for a refresh. Changes are against the digest before it.</p>
+  <div class="card" id="digest">
+    <div class="dhead">
+      <div class="dmeta" id="dmeta">No digest yet.</div>
+      <label class="dmeta">Show <select id="dpick" aria-label="Digest to show"></select></label>
+    </div>
+    <div class="cos" id="cos"></div>
+  </div>
+
+  <h2>Homework</h2>
+  <p class="sub">Grouped by BMP module. Tap Open to go to the sheet, app or workbook.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search homework" aria-label="Search homework">
+    <span id="cofilter"></span>
+    <button class="btn small" id="add" hidden>+ Add homework</button>
+    <button class="btn small ghost" id="people" hidden>People</button>
+  </div>
+  <div id="index"></div>
+
+  <p class="foot">Live workbooks open in Claude and need your Claude sign-in. To refresh the digest before the evening run, ask Claude: "refresh the homework hub digest". Built for the Precihole BMP team; the data stays in Precihole's Google account and only listed people can sign in.</p>
+</main>
+
+<dialog id="dlg-item"><form class="dlg" method="dialog" id="f-item">
+  <h3 id="f-title">Homework</h3>
+  <label>Title<input name="title" required maxlength="200"></label>
+  <div class="two">
+    <label>BMP module<input name="module" list="mods" required maxlength="80"></label>
+    <label>Company<select name="company"><option>PMT</option><option>PSPL</option><option>PAPL</option><option>Group</option></select></label>
+  </div>
+  <div class="two">
+    <label>Type<input name="type" list="types" maxlength="60"></label>
+    <label>Status<select name="status"><option>Not started</option><option>In progress</option><option>Live</option><option>Done</option><option>Parked</option></select></label>
+  </div>
+  <label>Link<input name="link" type="url" placeholder="https://"></label>
+  <div class="two">
+    <label>Owner<input name="owner" maxlength="80"></label>
+    <label>Order (smaller shows first)<input name="order" type="number" step="1"></label>
+  </div>
+  <label>Notes<textarea name="notes" rows="2" maxlength="600"></textarea></label>
+  <div class="acts"><button type="button" class="btn small danger" id="f-del">Delete</button><span><button type="button" class="btn small ghost" id="f-cancel">Cancel</button> <button class="btn small" id="f-save">Save</button></span></div>
+</form></dialog>
+<datalist id="mods"></datalist>
+<datalist id="types"><option>Live workbook</option><option>Sheet</option><option>FMS sheet</option><option>Web app</option><option>Deck</option><option>Doc</option><option>Charts</option><option>Video</option></datalist>
+
+<dialog id="dlg-people"><div class="dlg">
+  <h3>People</h3>
+  <p class="sub">Only these Google accounts can sign in. Admins can add and edit homework and people.</p>
+  <div class="ulist" id="ulist"></div>
+  <form class="two" id="f-user">
+    <label>Email<input name="email" type="email" required></label>
+    <label>Name<input name="name"></label>
+    <label>Role<select name="role"><option value="viewer">Viewer</option><option value="admin">Admin</option></select></label>
+    <label>&nbsp;<button class="btn small">Add or update</button></label>
+  </form>
+  <div class="acts"><span></span><button class="btn small ghost" id="p-close">Close</button></div>
+</div></dialog>
+
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+(function(){
+"use strict";
+// ============ SETTINGS: the Apps Script web app URL ============
+const API_URL = "PASTE_WEB_APP_URL";
+// ===============================================================
+const $ = (id) => document.getElementById(id);
+const TK = "bmp-hub-token";
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
+const LEVEL = { act: ["#a4243b", "Act now"], watch: ["#c9a227", "Watch"], good: ["#1f7a5a", "Going well"], idea: ["#2f6fb5", "Lever"] };
+const BAND = (s) => s >= 70 ? ["Healthy", "#1f7a5a"] : s >= 45 ? ["Needs attention", "#c9a227"] : ["At risk", "#a4243b"];
+let idToken = null, clientId = "", me = null, register = [], digest = null, history = [], shown = null, prevDigest = null;
+let coF = "all", query = "", transport = "fetch", retryAfterLogin = null;
+
+function toast(m){ const t = el("div", "toast", m); document.body.append(t); setTimeout(() => t.remove(), 3200); }
+function jwtExp(t){ try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000; } catch (e) { return 0; } }
+function netErr(){ const e = new Error("network"); e.code = "network"; return e; }
+
+async function fetchJson(opts, ms){
+  const ac = new AbortController(); const to = setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(API_URL, Object.assign({ signal: ac.signal, cache: "no-store" }, opts || {})); return await r.json(); }
+  finally { clearTimeout(to); }
+}
+function jsonp(params){
+  return new Promise((res, rej) => {
+    const cb = "__hub" + Math.random().toString(36).slice(2, 10), s = document.createElement("script");
+    const done = () => { clearTimeout(to); try { delete window[cb]; } catch (e) {} s.remove(); };
+    const to = setTimeout(() => { done(); rej(netErr()); }, 30000);
+    window[cb] = (j) => { done(); res(j); };
+    s.onerror = () => { done(); rej(netErr()); };
+    s.src = API_URL + "?" + new URLSearchParams(Object.assign({ cb }, params)).toString();
+    document.head.append(s);
+  });
+}
+async function api(action, payload){
+  if (!idToken || jwtExp(idToken) < Date.now() + 60000) await needLogin("Your sign-in expired. Sign in again.");
+  const READ = action === "bootstrap" || action === "digest" || action === "users";
+  const body = JSON.stringify(Object.assign({ action, idToken }, payload || {}));
+  let j = null;
+  if (transport === "fetch") {
+    for (let i = 0; i < (READ ? 2 : 1) && !j; i++) { try { j = await fetchJson({ method: "POST", body }, 20000); } catch (e) {} }
+    if (!j && READ) transport = "jsonp";
+    if (!j && !READ) { const e = new Error("unsure"); e.code = "unsure"; throw e; }
+  }
+  if (!j) j = await jsonp(Object.assign({ action, t: idToken }, payload && payload.id ? { id: payload.id } : {}));
+  if (!j.ok) { const e = new Error(j.error); e.code = j.error; e.email = j.email; if (String(j.error).startsWith("auth:") && j.error !== "auth:admin_only") { try { sessionStorage.removeItem(TK); } catch (x) {} idToken = null; } throw e; }
+  return j;
+}
+function gate(msg, showBtn){ $("gate").hidden = false; $("gate-msg").textContent = msg || ""; $("gbtn").hidden = !showBtn; }
+function needLogin(msg){ return new Promise((res) => { retryAfterLogin = res; gate(msg, true); try { google.accounts.id.prompt(); } catch (e) {} }); }
+function onCredential(resp){
+  idToken = resp.credential; try { sessionStorage.setItem(TK, idToken); } catch (e) {}
+  if (retryAfterLogin) { const r = retryAfterLogin; retryAfterLogin = null; $("gate").hidden = true; r(); } else start();
+}
+function signOut(){ try { sessionStorage.removeItem(TK); google.accounts.id.disableAutoSelect(); } catch (e) {} location.reload(); }
+
+/* ---------- numbers ---------- */
+const inr = (v, unit) => {
+  if (v === null || v === undefined || isNaN(v)) return "n/a";
+  if (unit === "pct") return (+v).toFixed(1) + "%";
+  if (unit === "x") return (+v).toFixed(2) + "x";
+  if (unit === "days") return Math.round(v) + " days";
+  if (unit === "months") return (+v).toFixed(1) + " months";
+  if (unit === "score") return Math.round(v);
+  return "₹" + new Intl.NumberFormat("en-IN", { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(v) + " L";
+};
+const when = (iso) => { const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); };
+
+/* ---------- digest ---------- */
+function gauge(score){
+  const [band, col] = BAND(score);
+  const W = 130, H = 78, r = 54, cx = 65, cy = 66;
+  const a = (p) => Math.PI * (1 - p);
+  const pt = (p) => [cx + r * Math.cos(a(p)), cy - r * Math.sin(a(p))];
+  const [x0, y0] = pt(0), [x1, y1] = pt(1), [xs, ys] = pt(Math.max(0.001, Math.min(1, score / 100)));
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Health score " + score + " out of 100");
+  const p1 = document.createElementNS(NS, "path"); p1.setAttribute("d", `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`); p1.setAttribute("stroke", "#e2e6ef"); p1.setAttribute("stroke-width", "12"); p1.setAttribute("fill", "none"); p1.setAttribute("stroke-linecap", "round");
+  const p2 = document.createElementNS(NS, "path"); p2.setAttribute("d", `M${x0},${y0} A${r},${r} 0 0 1 ${xs},${ys}`); p2.setAttribute("stroke", col); p2.setAttribute("stroke-width", "12"); p2.setAttribute("fill", "none"); p2.setAttribute("stroke-linecap", "round");
+  const t = document.createElementNS(NS, "text"); t.setAttribute("x", cx); t.setAttribute("y", cy - 6); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "28"); t.setAttribute("font-family", "Georgia,serif"); t.setAttribute("fill", "#18203a"); t.textContent = Math.round(score);
+  svg.append(p1, p2, t);
+  const box = el("div", "gauge"); box.append(svg); const b = el("div", "band", band); b.style.color = col; box.append(b);
+  return box;
+}
+function spark(vals, color){
+  const v = vals.filter((x) => x !== null && x !== undefined);
+  if (v.length < 2) return null;
+  const W = 180, H = 34, mn = Math.min(...v), mx = Math.max(...v), sp = mx - mn || 1;
+  const pts = v.map((x, i) => `${(i / (v.length - 1)) * (W - 4) + 2},${H - 3 - ((x - mn) / sp) * (H - 6)}`).join(" ");
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Health score over the last " + v.length + " digests");
+  const pl = document.createElementNS(NS, "polyline"); pl.setAttribute("points", pts); pl.setAttribute("fill", "none"); pl.setAttribute("stroke", color); pl.setAttribute("stroke-width", "2.5");
+  svg.append(pl); return svg;
+}
+function deltaText(k, prev){
+  if (!prev || prev.value === null || k.value === null || prev.value === undefined) return ["", "flat"];
+  const d = k.value - prev.value;
+  if (Math.abs(d) < (k.unit === "pct" || k.unit === "x" ? 0.05 : 0.05)) return ["no change", "flat"];
+  const good = k.better === "down" ? d < 0 : d > 0;
+  const txt = (d > 0 ? "▲ " : "▼ ") + (k.unit === "pct" ? Math.abs(d).toFixed(1) + " pts" : k.unit === "lakh" ? inr(Math.abs(d), "lakh") : k.unit === "days" ? Math.round(Math.abs(d)) + " days" : Math.abs(d).toFixed(2));
+  return [txt, good ? "up" : "down"];
+}
+function renderDigest(){
+  const box = $("cos"); box.replaceChildren();
+  const d = shown;
+  if (!d) { $("dmeta").textContent = "No digest yet. The first one arrives after the evening run."; box.append(el("div", "empty", "Nothing to show yet.")); return; }
+  const trig = d.trigger === "on_request" ? "on request" + (d.by ? " by " + d.by : "") : "evening run";
+  $("dmeta").replaceChildren(el("b", "", when(d.at)), document.createTextNode(" · " + trig + " · books " + (d.period || "")));
+  const hp = (code) => history.slice().reverse().map((h) => { const c = (h.companies || []).find((x) => x.code === code); return c ? c.score : null; });
+  d.companies.forEach((c) => {
+    const pc = prevDigest && prevDigest.companies ? prevDigest.companies.find((x) => x.code === c.code) : null;
+    const card = el("div", "card co"); card.style.borderTopColor = c.code === "PMT" ? "#1f3a8a" : "#1f7a5a";
+    const top = el("div", "co-top");
+    if (c.health && c.health.score !== null) top.append(gauge(c.health.score));
+    const info = el("div"); info.append(el("h3", "", c.name || c.code), el("div", "nm", (c.health && c.health.sections ? c.health.sections.map((s) => s.name + " " + Math.round(s.score)).join(" · ") : "")));
+    const sp = spark(hp(c.code), c.code === "PMT" ? "#1f3a8a" : "#1f7a5a");
+    if (sp) { const tr = el("div", "trend"); tr.append(sp); info.append(tr); }
+    if (c.link) { const a = el("a", "more", "Open the live workbook ›"); a.href = c.link; a.target = "_blank"; a.rel = "noopener"; info.append(a); }
+    top.append(info); card.append(top);
+    const ks = el("div", "kpis");
+    (c.kpis || []).forEach((k) => {
+      const p = pc ? (pc.kpis || []).find((x) => x.id === k.id) : null;
+      const t = el("div", "kpi"); if (k.color) t.style.setProperty("--k", k.color);
+      const [dt, dc] = deltaText(k, p);
+      t.append(el("div", "l", k.label), el("div", "v", inr(k.value, k.unit)));
+      if (dt) t.append(el("div", "d " + dc, dt));
+      ks.append(t);
+    });
+    card.append(ks);
+    const ins = el("div", "ins");
+    const order = { act: 0, watch: 1, idea: 2, good: 3 };
+    (c.insights || []).slice().sort((a, b) => order[a.level] - order[b.level]).slice(0, 5).forEach((i) => {
+      const [col, lab] = LEVEL[i.level] || LEVEL.watch;
+      const b = el("div", "in"); b.style.setProperty("--l", col);
+      const t = el("div", "t"); t.append(el("span", "", lab + ": " + i.title), el("span", "m", i.metric || ""));
+      b.append(t, el("p", "", i.finding || "")); if (i.action) b.append(el("p", "a", "Next: " + i.action));
+      ins.append(b);
+    });
+    if ((c.insights || []).length > 5) ins.append(el("div", "dmeta", "+" + (c.insights.length - 5) + " more in the workbook's Insights tab."));
+    card.append(ins);
+    box.append(card);
+  });
+}
+function fillPicker(){
+  const s = $("dpick"); s.replaceChildren();
+  history.forEach((h, i) => s.append(new Option(when(h.at) + (h.trigger === "on_request" ? " (on request)" : "") + (i === 0 ? " · latest" : ""), h.id)));
+  s.disabled = history.length < 2;
+}
+async function showDigest(id){
+  const i = history.findIndex((h) => h.id === id);
+  try {
+    shown = i === 0 && digest ? digest : (await api("digest", { id })).digest;
+    const pid = history[i + 1] && history[i + 1].id;
+    prevDigest = pid ? (await api("digest", { id: pid })).digest : null;
+  } catch (e) { toast("That digest did not load."); }
+  renderDigest();
+}
+
+/* ---------- homework index ---------- */
+function statusCls(s){ return "pill st-" + String(s || "Not").split(" ")[0]; }
+function renderIndex(){
+  const box = $("index"); box.replaceChildren();
+  const cos = ["all", ...new Set(register.map((r) => r.company).filter(Boolean))];
+  const cf = $("cofilter"); cf.replaceChildren();
+  cos.forEach((c) => { const b = el("button", "chip" + (coF === c ? " on" : ""), c === "all" ? "All" : c); b.onclick = () => { coF = c; renderIndex(); }; cf.append(b); });
+  const q = query.toLowerCase();
+  const rows = register.filter((r) => (coF === "all" || r.company === coF) && (!q || [r.title, r.module, r.owner, r.notes, r.type].join(" ").toLowerCase().includes(q)));
+  $("mods").replaceChildren(...[...new Set(register.map((r) => r.module))].map((m) => new Option(m)));
+  if (!rows.length) { box.append(el("div", "card empty", register.length ? "Nothing matches." : "No homework yet." + (me.role === "admin" ? " Add the first one." : ""))); return; }
+  const mods = [...new Set(rows.map((r) => r.module || "Other"))].sort();
+  mods.forEach((m) => {
+    box.append(el("div", "mod", m));
+    const g = el("div", "grid");
+    rows.filter((r) => (r.module || "Other") === m).sort((a, b) => (+a.order || 999) - (+b.order || 999) || String(a.title).localeCompare(b.title)).forEach((r) => {
+      const c = el("div", "card hw co-" + (r.company || "Group"));
+      c.append(el("div", "tt", r.title));
+      const meta = el("div", "meta");
+      meta.append(el("span", "pill", r.company || ""), el("span", statusCls(r.status), r.status || "Not started"));
+      if (r.type) meta.append(el("span", "", r.type));
+      if (r.owner) meta.append(el("span", "", "· " + r.owner));
+      if (r.updated) meta.append(el("span", "", "· updated " + r.updated));
+      c.append(meta);
+      if (r.notes) c.append(el("p", "notes", r.notes));
+      const row = el("div", "row");
+      if (r.link) { const a = el("a", "btn small", "Open"); a.href = r.link; a.target = "_blank"; a.rel = "noopener"; row.append(a); }
+      else row.append(el("span", "dmeta", "No link yet"));
+      if (me.role === "admin") { const e = el("button", "btn small ghost", "Edit"); e.onclick = () => openItem(r); row.append(e); }
+      c.append(row); g.append(c);
+    });
+    box.append(g);
+  });
+}
+function openItem(r){
+  const f = $("f-item"); f.reset();
+  $("f-title").textContent = r ? "Edit homework" : "Add homework";
+  ["title", "module", "company", "type", "status", "link", "owner", "order", "notes"].forEach((k) => { if (r && r[k] !== undefined) f.elements[k].value = r[k]; });
+  f.dataset.id = r ? r.id : "";
+  $("f-del").hidden = !r;
+  $("dlg-item").showModal();
+}
+async function saveItem(ev){
+  ev.preventDefault();
+  const f = $("f-item"), item = { id: f.dataset.id || "" };
+  ["title", "module", "company", "type", "status", "link", "owner", "order", "notes"].forEach((k) => { item[k] = f.elements[k].value.trim(); });
+  $("f-save").disabled = true;
+  try { await api("saveItem", { item }); $("dlg-item").close(); await reload(); toast("Saved."); }
+  catch (e) { toast(e.code === "unsure" ? "Not sure it saved. Reload to check before trying again." : "Not saved (" + e.code + ")."); }
+  finally { $("f-save").disabled = false; }
+}
+async function deleteItem(){
+  const id = $("f-item").dataset.id; if (!id) return;
+  $("f-del").disabled = true;
+  try { await api("deleteItem", { id }); $("dlg-item").close(); await reload(); toast("Deleted."); }
+  catch (e) { toast("Not deleted (" + e.code + ")."); }
+  finally { $("f-del").disabled = false; }
+}
+async function openPeople(){
+  $("dlg-people").showModal();
+  try { const j = await api("users"); drawUsers(j.users); } catch (e) { toast("People did not load."); }
+}
+function drawUsers(us){
+  const l = $("ulist"); l.replaceChildren();
+  us.forEach((u) => { const r = el("div", "urow"); r.append(el("span", "", (u.name ? u.name + " · " : "") + u.email), el("span", "pill " + (u.role === "admin" ? "st-Done" : "st-Not"), u.active ? u.role : "off")); l.append(r); });
+}
+async function saveUser(ev){
+  ev.preventDefault();
+  const f = $("f-user"); const user = { email: f.elements.email.value.trim(), name: f.elements.name.value.trim(), role: f.elements.role.value };
+  try { const j = await api("saveUser", { user }); drawUsers(j.users); f.reset(); toast("Saved."); }
+  catch (e) { toast("Not saved (" + e.code + ")."); }
+}
+
+/* ---------- start ---------- */
+async function reload(){
+  const j = await api("bootstrap");
+  me = j.me; register = j.register || []; digest = j.digest; history = j.history || [];
+  renderIndex();
+}
+async function start(){
+  gate("Loading…", false);
+  try { await reload(); }
+  catch (e) {
+    if (e.code === "not_allowed") { gate("Your Google account " + (e.email || "") + " isn't on the hub's list. Ask Azhar to add it, then reload.", false); $("gate-out").hidden = false; return; }
+    if (e.code === "setup_needed") { gate("The hub is not set up yet. Run setup() in the Apps Script editor.", false); return; }
+    if (e.code === "network") { gate("Couldn't reach the server. Check your connection and reload.", false); return; }
+    gate("Sign-in didn't work (" + (e.code || "unknown") + "). Try again.", true); return;
+  }
+  $("gate").hidden = true; $("app").hidden = false;
+  $("me-name").textContent = me.name; $("me-role").textContent = me.role === "admin" ? "Admin" : "Viewer"; $("me-role").className = "pill " + (me.role === "admin" ? "st-Done" : "st-Not");
+  $("add").hidden = $("people").hidden = me.role !== "admin";
+  fillPicker();
+  if (history.length) await showDigest(history[0].id); else { shown = digest; renderDigest(); }
+}
+
+$("signout").onclick = signOut; $("gate-out").onclick = signOut;
+$("q").oninput = (e) => { query = e.target.value; renderIndex(); };
+$("add").onclick = () => openItem(null);
+$("people").onclick = openPeople;
+$("p-close").onclick = () => $("dlg-people").close();
+$("f-item").addEventListener("submit", saveItem);
+$("f-cancel").onclick = () => $("dlg-item").close();
+$("f-del").onclick = deleteItem;
+$("f-user").addEventListener("submit", saveUser);
+$("dpick").onchange = (e) => showDigest(e.target.value);
+
+(async function(){
+  if (API_URL.indexOf("http") !== 0) { gate("Setup needed: the Apps Script web app URL is not in the page yet.", false); return; }
+  gate("Connecting…", false);
+  try {
+    let cfg = null;
+    for (let i = 0; i < 2 && !cfg; i++) { try { cfg = await fetchJson(null, 12000); } catch (e) {} }
+    if (!cfg) { transport = "jsonp"; cfg = await jsonp({ action: "config" }); }
+    clientId = cfg.clientId || "";
+  } catch (e) { gate("Couldn't reach the server. Check the web app URL and that it is deployed for Anyone.", false); return; }
+  if (!clientId) { gate("Setup needed: add CLIENT_ID to the Config tab of the hub sheet.", false); return; }
+  await new Promise((r) => { const t = setInterval(() => { if (window.google && google.accounts && google.accounts.id) { clearInterval(t); r(); } }, 100); });
+  google.accounts.id.initialize({ client_id: clientId, callback: onCredential, auto_select: true, cancel_on_tap_outside: false });
+  google.accounts.id.renderButton($("gbtn"), { theme: "filled_blue", size: "large", shape: "pill", text: "signin_with" });
+  let t = null; try { t = sessionStorage.getItem(TK); } catch (e) {}
+  if (t && jwtExp(t) > Date.now() + 120000) { idToken = t; start(); }
+  else { gate("Sign in with the Google account Azhar added.", true); google.accounts.id.prompt(); }
+})();
+})();
+</script>
+</body>
+</html>
