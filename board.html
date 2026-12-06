@@ -111,6 +111,7 @@ window.addEventListener("message", async (e) => {
 function shim(docs, can){
   return "<script>(function(){" +
   "var seq=0,wait={},subs={},DOCS=" + JSON.stringify(docs).replace(/</g, "\\u003c") + ";" +
+  "addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^=\"#\"]');if(!a)return;var h=a.getAttribute('href');e.preventDefault();setTimeout(function(){if(location.hash!==h)location.hash=h},0)},true);" +
   "addEventListener('error',function(e){parent.postMessage({boardError:String(e.message)+' (line '+e.lineno+')'},'*')});" +
   "function snap(c){var a=(DOCS&&DOCS[c])||[];return{docs:a.map(function(d){return{id:d.id,data:function(){return d.data}}})}}" +
   "function push(d){DOCS=d;Object.keys(subs).forEach(function(c){subs[c].forEach(function(cb){try{cb(snap(c))}catch(e){}})})}" +
