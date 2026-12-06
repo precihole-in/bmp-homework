@@ -94,6 +94,21 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
 #stfilter{display:inline-flex;gap:6px;flex-wrap:wrap}
 .st-over{background:#a4243b!important;color:#fff!important}
 .hw .row{flex-wrap:wrap}
+.twrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.hwt{width:100%;border-collapse:collapse;font-size:13.5px}
+.hwt th{position:sticky;top:0;background:#14213d;color:#fff;text-align:left;font-weight:600;padding:9px 10px;white-space:nowrap;z-index:1}
+.hwt td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.hwt tr.grp td{background:color-mix(in srgb,#1f3a8a 10%,transparent);font-weight:700;color:#1f3a8a;padding:9px 10px}
+.hwt td.n{color:var(--mute);width:30px}
+.hwt td.tt{min-width:260px;max-width:460px;line-height:1.35}
+.hwt td.tt .nt{font-size:12px;color:var(--mute);margin-top:2px}
+.hwt tr.isdone td.tt{color:var(--mute)}
+.hwt tr.late td{background:color-mix(in srgb,#a4243b 7%,transparent)}
+.hwt .cin{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;width:130px}
+.hwt .cin.d{width:140px}
+.hwt .lnk{font:inherit;font-size:12px;border:0;background:none;color:#1f3a8a;cursor:pointer;padding:2px 6px;text-decoration:underline}
+.hwt td .pill.st-over{margin-left:6px}
+.hwt td:nth-child(7){white-space:nowrap}
 </style>
 </head>
 <body>
@@ -129,7 +144,7 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
   </div>
 
   <h2>Homework</h2>
-  <p class="sub">Grouped by BMP class. Tap Open to go to the finished work. Homework that is a habit or a task gets a person and a due date instead of a link, and turns red when overdue. <span id="counts"></span></p>
+  <p class="sub">One row per homework, grouped by BMP class. Open goes to the finished work. Tasks you only track get a person and a due date instead of a link; the row turns red when overdue. <span id="counts"></span></p>
   <div class="tools">
     <input id="q" type="search" placeholder="Search homework" aria-label="Search homework">
     <span id="cofilter"></span>
@@ -361,52 +376,50 @@ function renderIndex(){
   $("mods").replaceChildren(...[...new Set(register.map((r) => r.module))].map((m) => new Option(m)));
   if (!rows.length) { box.append(el("div", "card empty", register.length ? "Nothing matches." : "No homework yet." + (me.role === "admin" ? " Add the first one." : ""))); return; }
   const mods = [...new Set(rows.map((r) => r.module || "Other"))].sort();
+  const adm = me.role === "admin";
+  const wrap = el("div", "twrap"), t = el("table", "hwt");
+  const hr = el("tr"); ["#", "Homework", "Co.", "Person", "Due", "Status", "Work"].concat(adm ? [""] : []).forEach((h) => hr.append(el("th", "", h)));
+  const th = el("thead"); th.append(hr); t.append(th);
+  const tb = el("tbody");
+  const inp = (type, val, cls, save) => { const i = el("input", cls); i.type = type; i.value = val || ""; i.onchange = () => save(i.value.trim()); return i; };
   mods.forEach((m) => {
-    box.append(el("div", "mod", m));
-    const g = el("div", "grid");
-    rows.filter((r) => (r.module || "Other") === m).sort((a, b) => (+a.order || 999) - (+b.order || 999) || String(a.title).localeCompare(b.title)).forEach((r) => {
-      const c = el("div", "card hw co-" + (r.company || "Group"));
-      c.append(el("div", "tt", r.title));
-      const meta = el("div", "meta");
-      meta.append(el("span", "pill", r.company || ""), el("span", statusCls(r.status), r.status || "Not started"));
-      if (r.type) meta.append(el("span", "", r.type));
-      if (r.owner) meta.append(el("span", "", "· " + r.owner));
-      if (r.due) meta.append(el("span", late(r) ? "pill st-over" : "", (late(r) ? "Overdue · due " : "· due ") + String(r.due).slice(0, 10)));
-      if (r.updated) meta.append(el("span", "", "· updated " + r.updated));
-      c.append(meta);
-      if (r.notes) c.append(el("p", "notes", r.notes));
-      const row = el("div", "row");
-      if (r.link) { const a = el("a", "btn small", "Open"); const wbl = /claude\.ai\/artifact\//.test(r.link) && /financial workbook/i.test(r.title) && (r.company === "PMT" || r.company === "PSPL"); a.href = wbl ? "workbook.html?co=" + r.company : r.link; if (!wbl) { a.target = "_blank"; a.rel = "noopener"; } row.append(a); }
-      else if (me.role !== "admin") row.append(el("span", "dmeta", "No link yet"));
-      if (me.role === "admin") {
-        const lk = el("button", "btn small ghost", r.link ? "Change link" : "+ Link");
+    const list = rows.filter((r) => (r.module || "Other") === m).sort((a, b) => (+a.order || 999) - (+b.order || 999) || String(a.title).localeCompare(b.title));
+    const g = el("tr", "grp"); const gc = el("td", "", m + "  ·  " + list.filter(done).length + " of " + list.length + " done"); gc.colSpan = adm ? 8 : 7; g.append(gc); tb.append(g);
+    list.forEach((r, i) => {
+      const tr = el("tr", late(r) ? "late" : done(r) ? "isdone" : "");
+      tr.append(el("td", "n", String(i + 1)));
+      const tt = el("td", "tt"); tt.append(el("div", "", r.title)); if (r.notes) tt.append(el("div", "nt", r.notes)); tr.append(tt);
+      tr.append(el("td", "", r.company || ""));
+      const who = el("td"), due = el("td"), st = el("td"), wk = el("td");
+      if (adm) {
+        who.append(inp("text", r.owner, "cin", (v) => quickSave(r, { owner: v, status: v && (!r.status || r.status === "To check" || r.status === "Not started") ? "In progress" : r.status })));
+        due.append(inp("date", r.due ? String(r.due).slice(0, 10) : "", "cin d", (v) => quickSave(r, { due: v })));
+        const s2 = el("select", "stsel " + statusCls(r.status).replace("pill ", "")); ["To check", "Not started", "In progress", "Live", "Done", "Parked"].forEach((x) => s2.append(new Option(x))); s2.value = r.status || "To check";
+        s2.onchange = () => quickSave(r, { status: s2.value }); st.append(s2);
+      } else {
+        who.textContent = r.owner || "";
+        due.textContent = r.due ? String(r.due).slice(0, 10) : "";
+        st.append(el("span", statusCls(r.status), r.status || "To check"));
+      }
+      if (late(r)) due.append(el("span", "pill st-over", "Overdue"));
+      if (r.link) { const a2 = el("a", "btn small", "Open"); const wbl = /claude\.ai\/artifact\//.test(r.link) && /financial workbook/i.test(r.title) && (r.company === "PMT" || r.company === "PSPL"); a2.href = wbl ? "workbook.html?co=" + r.company : r.link; if (!wbl) { a2.target = "_blank"; a2.rel = "noopener"; } wk.append(a2); }
+      if (adm) {
+        const lk = el("button", "lnk", r.link ? "change" : "+ link");
         lk.onclick = async () => {
-          const u = prompt("Link to the finished work (sheet, app, deck, folder):", r.link || "");
+          const u = prompt("Link to the finished work (sheet, app, deck, folder). Leave blank for tasks you only track:", r.link || "");
           if (u === null) return;
           const v = u.trim();
           if (v && !/^https?:\/\//i.test(v) && !/^workbook\.html/.test(v)) { toast("Paste a full link starting with https://"); return; }
           await quickSave(r, { link: v });
         };
-        row.append(lk);
-        const st = el("select", "stsel"); ["To check", "Not started", "In progress", "Live", "Done", "Parked"].forEach((x) => st.append(new Option(x))); st.value = r.status || "To check";
-        st.onchange = () => quickSave(r, { status: st.value });
-        row.append(st);
-        const as = el("button", "btn small ghost", r.owner ? "Reassign" : "Assign");
-        as.onclick = async () => {
-          const who = prompt("Who is doing this? (name)", r.owner || "");
-          if (who === null) return;
-          const due = prompt("Due date (YYYY-MM-DD), or leave blank:", r.due ? String(r.due).slice(0, 10) : "");
-          if (due === null) return;
-          if (due.trim() && !/^\d{4}-\d{2}-\d{2}$/.test(due.trim())) { toast("Use a date like 2026-12-20."); return; }
-          await quickSave(r, { owner: who.trim(), due: due.trim(), status: (!r.status || r.status === "To check" || r.status === "Not started") && who.trim() ? "In progress" : r.status });
-        };
-        row.append(as);
-        const e = el("button", "btn small ghost", "Edit"); e.onclick = () => openItem(r); row.append(e);
+        wk.append(lk);
       }
-      c.append(row); g.append(c);
+      tr.append(who, due, st, wk);
+      if (adm) { const e = el("td"); const eb = el("button", "lnk", "edit"); eb.onclick = () => openItem(r); e.append(eb); tr.append(e); }
+      tb.append(tr);
     });
-    box.append(g);
   });
+  t.append(tb); wrap.append(t); box.append(wrap);
 }
 async function quickSave(r, change){
   const item = Object.assign({}, r, change, { updated: "" });
