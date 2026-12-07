@@ -351,6 +351,36 @@ dash.draw('bepd_chart', (el) => {
   });
 });
 
+dash.draw('bepdled_body', (el) => {
+  const d = dash.data('bepd_led');
+  el.replaceChildren();
+  if (d.status !== 'ok') return;
+  const box = el.closest('section').querySelector('.fw-led-q');
+  const q = box ? box.value.trim().toLowerCase() : '';
+  const F = (v) => window.FWD.num(v);
+  d.data.forEach((r) => {
+    if (q && r.kind === '' && !r.label.toLowerCase().includes(q)) return;
+    const tr = document.createElement('tr'); tr.dataset.key = r.line; if (r.kind) tr.className = r.kind;
+    if (r.kind === 'sec') { const td = document.createElement('td'); td.colSpan = 10; td.textContent = r.label; td.className = 'fw-led-h'; tr.append(td); el.append(tr); return; }
+    [r.label, F(r.tot_l), F(r.mt_tag_l), F(r.co_tag_l), F(r.cm_l), r.untag_pct === null ? '' : r.untag_pct + '%', F(r.cm_mt_l), F(r.cm_co_l), F(r.mt_l), F(r.co_l)].forEach((t, i) => {
+      const v = [null, r.tot_l, r.mt_tag_l, r.co_tag_l, r.cm_l, null, r.cm_mt_l, r.cm_co_l, r.mt_l, r.co_l][i];
+      const td = window.FWD.td(t, typeof v === 'number' && v < 0 ? 'neg' : '');
+      if (i === 4 && r.cm_l) td.style.color = '#a4243b';
+      tr.append(td);
+    });
+    el.append(tr);
+  });
+  if (box && !box.dataset.wired) { box.dataset.wired = '1'; box.addEventListener('input', () => dash.draw('bepdled_body')); }
+});
+
+dash.draw('bepd_share', (el) => {
+  const d = dash.data('bepd_led');
+  el.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) return;
+  const s = d.data[0].share_mt_pct;
+  el.textContent = 'Untagged amounts are shared ' + s.toFixed(1) + '% to Machine Tools and ' + (100 - s).toFixed(1) + '% to Components, the two divisions’ share of tagged sales.';
+});
+
 dash.draw('bep_chart', (el) => {
   const d = dash.data('bepl');
   el.replaceChildren();

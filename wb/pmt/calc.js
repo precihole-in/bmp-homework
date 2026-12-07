@@ -451,11 +451,14 @@ dash.calc('bepl', {
   }
 });
 
+const fwDivRows = (props, divled) => (Array.isArray(divled) && divled.length ? divled.map((r) => ({ division: r.division, revenue: r.cls === 'Revenue' ? +r.amount : 0, tvc: r.cls === 'TVC' ? +r.amount : 0, fixed_cost: r.cls === 'Fixed cost' ? +r.amount : 0 })) : props);
+
 dash.calc('bepd', {
-  inputs: ['props', 'mon'],
+  inputs: ['props', 'mon', 'divled'],
   title: 'Break-even by division',
   description: 'Machine Tools Division, Components Division and the two combined, closed months. Each division carries its own tagged costs plus a sales-based share of costs booked with no division, to Corporate or to Common (tools and consumables). Rupees lakh.',
-  fn: (props, mon) => {
+  fn: (props0, mon, divled) => {
+    const props = fwDivRows(props0, divled);
     const L = (v) => (v === null || isNaN(v) ? null : Math.round(v / 1e4) / 10);
     const r1 = (v) => (v === null || isNaN(v) ? null : Math.round(v * 10) / 10);
     const n = mon.length || 1;
@@ -486,10 +489,11 @@ dash.calc('bepd', {
 });
 
 dash.calc('bepd_sh', {
-  inputs: ['props'],
+  inputs: ['props', 'divled'],
   title: 'Common cost shared between the divisions',
   description: 'Sales and costs booked with no division, to Corporate or to Common, closed months, and how much of each goes to each division by share of sales. Rupees lakh.',
-  fn: (props) => {
+  fn: (props0, divled) => {
+    const props = fwDivRows(props0, divled);
     const L = (v) => Math.round(v / 1e4) / 10 || 0;
     const DIV = ['Machine Tools Division', 'Components Division'];
     const tr = props.filter((r) => DIV.includes(r.division)).reduce((a, r) => a + (+r.revenue), 0);
@@ -507,6 +511,42 @@ dash.calc('bepd_sh', {
     });
     out.push({ line: 'TOTAL', label: 'Total common', kind: 'tot', rev_l: L(t.rev), vc_l: L(t.vc), fc_l: L(t.fc), mt_l: L((t.vc + t.fc) * mt), comp_l: L((t.vc + t.fc) * (1 - mt)) });
     return out;
+  }
+});
+
+dash.calc('bepd_led', {
+  inputs: ['divled'],
+  title: 'Ledger by ledger split between the divisions',
+  description: 'Each sales and cost ledger for the closed months: the amount tagged to Machine Tools, to Components and to neither (no division, Corporate or Common), and how the untagged part is shared by share of sales. Rupees lakh.',
+  fn: (divled) => {
+    const L = (v) => Math.round(v / 1e4) / 10 || 0;
+    const D = Array.isArray(divled) ? divled : [];
+    const MT = 'Machine Tools Division', CO = 'Components Division';
+    const salesOf = (d) => D.filter((r) => r.cls === 'Revenue' && r.division === d).reduce((a, r) => a + (+r.amount), 0);
+    const sm = salesOf(MT), sc = salesOf(CO), sh = sm + sc ? sm / (sm + sc) : 0;
+    const m = new Map();
+    D.forEach((r) => {
+      const k = r.cls + '|' + r.account;
+      const o = m.get(k) || { cls: r.cls, acc: r.account, mt: 0, co: 0, cm: 0 };
+      const a = +r.amount;
+      if (r.division === MT) o.mt += a; else if (r.division === CO) o.co += a; else o.cm += a;
+      m.set(k, o);
+    });
+    const out = [];
+    [['Revenue', 'Sales'], ['TVC', 'Variable cost'], ['Fixed cost', 'Fixed cost']].forEach(([cls, name]) => {
+      const rows = [...m.values()].filter((o) => o.cls === cls && (Math.abs(o.mt) + Math.abs(o.co) + Math.abs(o.cm)) >= 500);
+      rows.sort((a, b) => Math.abs(b.mt + b.co + b.cm) - Math.abs(a.mt + a.co + a.cm));
+      const t = { mt: 0, co: 0, cm: 0 };
+      out.push({ line: 'h_' + cls, label: name, kind: 'sec', cls });
+      rows.forEach((o) => {
+        t.mt += o.mt; t.co += o.co; t.cm += o.cm;
+        const tot = o.mt + o.co + o.cm;
+        out.push({ line: cls + '|' + o.acc, label: o.acc.replace(/ - PMTPL$/, ''), kind: '', cls, mt_tag_l: L(o.mt), co_tag_l: L(o.co), cm_l: L(o.cm), tot_l: L(tot), cm_mt_l: L(o.cm * sh), cm_co_l: L(o.cm * (1 - sh)), mt_l: L(o.mt + o.cm * sh), co_l: L(o.co + o.cm * (1 - sh)), untag_pct: tot ? Math.round(o.cm / tot * 100) : null });
+      });
+      out.push({ line: 't_' + cls, label: 'Total ' + name.toLowerCase(), kind: 'tot', cls, mt_tag_l: L(t.mt), co_tag_l: L(t.co), cm_l: L(t.cm), tot_l: L(t.mt + t.co + t.cm), cm_mt_l: L(t.cm * sh), cm_co_l: L(t.cm * (1 - sh)), mt_l: L(t.mt + t.cm * sh), co_l: L(t.co + t.cm * (1 - sh)), untag_pct: (t.mt + t.co + t.cm) ? Math.round(t.cm / (t.mt + t.co + t.cm) * 100) : null });
+    });
+    out.share_mt = sh;
+    return out.map((r) => Object.assign(r, { share_mt_pct: Math.round(sh * 1000) / 10 }));
   }
 });
 

@@ -96,7 +96,7 @@ const FILES = {
   PMT: ["wb/common/runtime.js", "wb/pmt/calc.js", "wb/pmt/draw.js", "wb/pmt/cut.js", "wb/pmt/x.js", "wb/common/mgmt.js", "wb/common/drawer.js", "wb/common/insights.js", "wb/common/health.js"],
   PSPL: ["wb/common/runtime.js", "wb/pspl/calc.js", "wb/pspl/draw.js", "wb/pspl/cut.js", "wb/pspl/x.js", "wb/common/mgmt.js", "wb/common/drawer.js", "wb/common/insights.js", "wb/common/health.js"]
 };
-const V = "?v=3";
+const V = "?v=4";
 const $ = (id) => document.getElementById(id);
 let idToken = null, transport = "fetch";
 const co = (new URLSearchParams(location.search).get("co") || "PMT").toUpperCase();

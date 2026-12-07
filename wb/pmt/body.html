@@ -101,6 +101,9 @@
 .fw-bar-k i{display:block;height:100%;background:var(--royal);border-radius:4px}
 .fw-sm{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 @media print{.fw-ins,.fw-hc-row{break-inside:avoid}.fw-hc-row .fw-hc-body{display:flex}}
+.fw-led-q{font:inherit;border:1px solid var(--color-border-line);border-radius:999px;padding:7px 14px;margin:0 0 10px;width:min(320px,100%);background:var(--color-bg);color:var(--color-fg)}
+.fw-led td.fw-led-h{font-weight:700;color:var(--royal);background:color-mix(in srgb,var(--royal) 6%,var(--color-bg));text-align:left}
+.fw-led td:nth-child(n+9){font-weight:600}
 </style>
 
 <div class="fw">
@@ -263,6 +266,11 @@
     <h3 class="fw-h3">Common cost and how it is shared (₹ lakh)</h3>
     <p class="fw-sub">Variable cost and sales from these lines are shared the same way and are already inside each division's variable cost and sales above. The more of these costs Accounts tag to a division in ERPNext, the more exact each division's break-even becomes.</p>
     <div class="fw-wrap"><table class="fw-t" data-source="bepd_sh" data-row-key="line"><thead><tr><th data-field="label">Booked to</th><th data-field="rev_l">Sales</th><th data-field="vc_l">Variable cost</th><th data-field="fc_l">Fixed cost</th><th data-field="mt_l">Cost to Machine Tools</th><th data-field="comp_l">Cost to Components</th></tr></thead><tbody data-draw="bepdsh_body"></tbody></table></div>
+    <h3 class="fw-h3">Ledger by ledger: how each amount is split (₹ lakh)</h3>
+    <p class="fw-sub">Every sales and cost ledger for the closed months. "Tagged" is what Accounts tagged to a division in ERPNext. "Not tagged" is what was booked with no division, to Corporate or to Common; that part is shared between the two divisions by share of sales. The last two columns are what each division carries in the break-even above. Ledgers under ₹500 are left out.</p>
+    <p class="fw-sub" data-draw="bepd_share" data-source="bepd_led"></p>
+    <input class="fw-led-q" type="search" placeholder="Find a ledger" aria-label="Find a ledger">
+    <div class="fw-wrap"><table class="fw-t fw-led" data-source="bepd_led" data-row-key="line"><thead><tr><th data-field="label">Ledger</th><th data-field="tot_l">Total</th><th data-field="mt_tag_l">Tagged Machine Tools</th><th data-field="co_tag_l">Tagged Components</th><th data-field="cm_l">Not tagged</th><th data-field="untag_pct">% not tagged</th><th data-field="cm_mt_l">Not tagged to Machine Tools</th><th data-field="cm_co_l">Not tagged to Components</th><th data-field="mt_l">Machine Tools carries</th><th data-field="co_l">Components carries</th></tr></thead><tbody data-draw="bepdled_body"></tbody></table></div>
   </section>
 
   <section id="roce" class="fw-card" hidden>
