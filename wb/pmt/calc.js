@@ -451,6 +451,65 @@ dash.calc('bepl', {
   }
 });
 
+dash.calc('bepd', {
+  inputs: ['props', 'mon'],
+  title: 'Break-even by division',
+  description: 'Machine Tools Division, Components Division and the two combined, closed months. Each division carries its own tagged costs plus a sales-based share of costs booked with no division, to Corporate or to Common (tools and consumables). Rupees lakh.',
+  fn: (props, mon) => {
+    const L = (v) => (v === null || isNaN(v) ? null : Math.round(v / 1e4) / 10);
+    const r1 = (v) => (v === null || isNaN(v) ? null : Math.round(v * 10) / 10);
+    const n = mon.length || 1;
+    const DIV = [['Machine Tools Division', 'Machine Tools'], ['Components Division', 'Components']];
+    const own = {}; DIV.forEach(([k]) => { own[k] = { rev: 0, vc: 0, fc: 0 }; });
+    const sh = new Map();
+    props.forEach((r) => {
+      const R = +r.revenue, T = +r.tvc, F = +r.fixed_cost;
+      if (own[r.division]) { const o = own[r.division]; o.rev += R; o.vc += T; o.fc += F; return; }
+      const k = r.division === '(blank)' ? 'No division tagged' : r.division;
+      const o = sh.get(k) || { label: k, rev: 0, vc: 0, fc: 0 }; o.rev += R; o.vc += T; o.fc += F; sh.set(k, o);
+    });
+    const S = [...sh.values()].reduce((a, o) => ({ rev: a.rev + o.rev, vc: a.vc + o.vc, fc: a.fc + o.fc }), { rev: 0, vc: 0, fc: 0 });
+    const tr = DIV.reduce((a, [k]) => a + own[k].rev, 0);
+    const row = (line, label, kind, o, share) => {
+      const rev = o.rev + S.rev * share, vc = o.vc + S.vc * share, fc = o.fc + S.fc * share;
+      const gp = rev - vc, gpp = rev > 0 ? gp / rev : null;
+      const bep = gpp && gpp > 0 ? fc / gpp : null;
+      const ogpp = o.rev > 0 ? (o.rev - o.vc) / o.rev : null;
+      const obep = ogpp && ogpp > 0 ? o.fc / ogpp : null;
+      return { line, label, kind, share_pct: r1(share * 100), sales_l: L(rev), vc_l: L(vc), vc_pct: rev ? r1(vc / rev * 100) : null, gp_l: L(gp), gp_pct: gpp === null ? null : r1(gpp * 100), own_fc_l: L(o.fc), sh_fc_l: L(S.fc * share), fc_l: L(fc), bep_l: L(bep), own_bep_m_l: L(obep === null ? null : obep / n), bep_m_l: L(bep === null ? null : bep / n), sales_m_l: L(rev / n), mos_pct: bep === null || rev <= 0 ? null : r1((rev - bep) / rev * 100), months: n };
+    };
+    const out = DIV.map(([k, label]) => row(k, label, '', own[k], tr ? own[k].rev / tr : 0));
+    const all = DIV.reduce((a, [k]) => ({ rev: a.rev + own[k].rev, vc: a.vc + own[k].vc, fc: a.fc + own[k].fc }), { rev: 0, vc: 0, fc: 0 });
+    out.push(row('Combined', 'Combined (PMT)', 'tot', all, 1));
+    return out;
+  }
+});
+
+dash.calc('bepd_sh', {
+  inputs: ['props'],
+  title: 'Common cost shared between the divisions',
+  description: 'Sales and costs booked with no division, to Corporate or to Common, closed months, and how much of each goes to each division by share of sales. Rupees lakh.',
+  fn: (props) => {
+    const L = (v) => Math.round(v / 1e4) / 10 || 0;
+    const DIV = ['Machine Tools Division', 'Components Division'];
+    const tr = props.filter((r) => DIV.includes(r.division)).reduce((a, r) => a + (+r.revenue), 0);
+    const mt = props.filter((r) => r.division === DIV[0]).reduce((a, r) => a + (+r.revenue), 0) / (tr || 1);
+    const m = new Map();
+    props.filter((r) => !DIV.includes(r.division)).forEach((r) => {
+      const k = r.division === '(blank)' ? 'No division tagged' : r.division;
+      const o = m.get(k) || { rev: 0, vc: 0, fc: 0 }; o.rev += +r.revenue; o.vc += +r.tvc; o.fc += +r.fixed_cost; m.set(k, o);
+    });
+    const out = [];
+    let t = { rev: 0, vc: 0, fc: 0 };
+    [...m.entries()].sort((a, b) => (b[1].vc + b[1].fc) - (a[1].vc + a[1].fc)).forEach(([k, o]) => {
+      t = { rev: t.rev + o.rev, vc: t.vc + o.vc, fc: t.fc + o.fc };
+      out.push({ line: k, label: k, kind: '', rev_l: L(o.rev), vc_l: L(o.vc), fc_l: L(o.fc), mt_l: L((o.vc + o.fc) * mt), comp_l: L((o.vc + o.fc) * (1 - mt)) });
+    });
+    out.push({ line: 'TOTAL', label: 'Total common', kind: 'tot', rev_l: L(t.rev), vc_l: L(t.vc), fc_l: L(t.fc), mt_l: L((t.vc + t.fc) * mt), comp_l: L((t.vc + t.fc) * (1 - mt)) });
+    return out;
+  }
+});
+
 dash.calc('bepw', {
   inputs: ['mon'],
   title: 'Step 6: worked example',

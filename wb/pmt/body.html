@@ -123,6 +123,7 @@
     <button data-tab="cut"><span class="n">8</span>Cost Cutting</button>
     <button data-tab="gp"><span class="n">9</span>G.P. Sheet</button>
     <button data-tab="bep"><span class="n">10</span>Break-even</button>
+    <button data-tab="bepd"><span class="n">10A</span>Break-even by division</button>
     <button data-tab="roce"><span class="n">11</span>ROCE</button>
   </nav>
 
@@ -248,6 +249,20 @@
     <div class="fw-chart" data-draw="bepv_chart" data-source="bepv" role="img" aria-label="Break-even per month, books view and management view, against average sales"></div>
     <h3 class="fw-h3">Management adjustments</h3>
     <div data-draw="mgmt_edit" data-source="mgmt_adj"></div>
+  </section>
+
+  <section id="bepd" class="fw-card" hidden>
+    <h2 class="fw-h2">10A · Break-even by division</h2>
+    <p class="fw-sub">Break-even for the Machine Tools Division and the Components Division on their own, and for the two combined, for the closed months. Each division carries the sales and costs tagged to it in ERPNext. Costs booked with no division, to Corporate or to Common (tools and consumables) are shared between the two by share of sales, as in Step 3 of the Break-even sheet, so the two divisions add up to the combined figure. Interest is left out, as in the Break-even sheet.</p>
+    <div class="fw-kpis" data-draw="bepd_cards" data-source="bepd"></div>
+    <div class="fw-chart" data-draw="bepd_chart" data-source="bepd" role="img" aria-label="Average sales a month against break-even a month for each division and combined"></div>
+    <h3 class="fw-h3">Month view (₹ lakh a month)</h3>
+    <div class="fw-wrap"><table class="fw-t" data-source="bepd" data-row-key="line"><thead><tr><th data-field="label">Division</th><th data-field="sales_m_l">Average sales a month</th><th data-field="bep_m_l">Break-even a month</th><th data-field="own_bep_m_l">Break-even a month on its own costs only</th></tr></thead><tbody data-draw="bepdm_body"></tbody></table></div>
+    <h3 class="fw-h3">Closed months together (₹ lakh)</h3>
+    <div class="fw-wrap"><table class="fw-t" data-source="bepd" data-row-key="line"><thead><tr><th data-field="label">Division</th><th data-field="share_pct">Share of sales</th><th data-field="sales_l">Sales</th><th data-field="vc_l">Variable cost</th><th data-field="vc_pct">Variable cost %</th><th data-field="gp_l">GP</th><th data-field="gp_pct">GP %</th><th data-field="own_fc_l">Own fixed cost</th><th data-field="sh_fc_l">Share of common fixed cost</th><th data-field="fc_l">Total fixed cost</th><th data-field="bep_l">BEP sales</th><th data-field="mos_pct">Margin of safety</th></tr></thead><tbody data-draw="bepd_body"></tbody></table></div>
+    <h3 class="fw-h3">Common cost and how it is shared (₹ lakh)</h3>
+    <p class="fw-sub">Variable cost and sales from these lines are shared the same way and are already inside each division's variable cost and sales above. The more of these costs Accounts tag to a division in ERPNext, the more exact each division's break-even becomes.</p>
+    <div class="fw-wrap"><table class="fw-t" data-source="bepd_sh" data-row-key="line"><thead><tr><th data-field="label">Booked to</th><th data-field="rev_l">Sales</th><th data-field="vc_l">Variable cost</th><th data-field="fc_l">Fixed cost</th><th data-field="mt_l">Cost to Machine Tools</th><th data-field="comp_l">Cost to Components</th></tr></thead><tbody data-draw="bepdsh_body"></tbody></table></div>
   </section>
 
   <section id="roce" class="fw-card" hidden>

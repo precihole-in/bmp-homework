@@ -1,5 +1,5 @@
 (() => {
-  const TABS = ['ins', 'hc', 'fs', 'acc', 'cf', 'afv', 'cfv', 'rec', 'bud', 'cut', 'gp', 'bep', 'roce'];
+  const TABS = ['ins', 'hc', 'fs', 'acc', 'cf', 'afv', 'cfv', 'rec', 'bud', 'cut', 'gp', 'bep', 'bepd', 'roce'];
   const show = (id) => {
     const t = TABS.includes(id) ? id : 'fs';
     document.querySelectorAll('.fw > section').forEach((s) => { s.hidden = s.id !== t; });
@@ -308,6 +308,48 @@ fwSimple('bepw_body', 'bepw', [['step'], ['what'], ['value']]);
 fwSimple('cea_body', 'ce_assets', [['label'], ['amt_l', 'L']]);
 fwSimple('cef_body', 'ce_funds', [['label'], ['amt_l', 'L']]);
 fwSimple('roce_body', 'roce_is', [['label'], ['value']]);
+
+fwSimple('bepd_body', 'bepd', [['label'], ['share_pct', 'P'], ['sales_l', 'L'], ['vc_l', 'L'], ['vc_pct', 'P'], ['gp_l', 'L'], ['gp_pct', 'P'], ['own_fc_l', 'L'], ['sh_fc_l', 'L'], ['fc_l', 'L'], ['bep_l', 'L'], ['mos_pct', 'P']]);
+fwSimple('bepdm_body', 'bepd', [['label'], ['sales_m_l', 'L'], ['bep_m_l', 'L'], ['own_bep_m_l', 'L']]);
+fwSimple('bepdsh_body', 'bepd_sh', [['label'], ['rev_l', 'L'], ['vc_l', 'L'], ['fc_l', 'L'], ['mt_l', 'L'], ['comp_l', 'L']]);
+
+dash.draw('bepd_cards', (el) => {
+  const d = dash.data('bepd');
+  el.replaceChildren();
+  if (d.status !== 'ok') return;
+  const C = { 'Machine Tools Division': '#1f3a8a', 'Components Division': '#6b2d5c', Combined: '#14213d' };
+  d.data.forEach((r) => {
+    const k = document.createElement('div'); k.className = 'fw-kpi'; k.style.setProperty('--k', C[r.line] || '#1f3a8a');
+    const ok = r.mos_pct !== null && r.mos_pct >= 0;
+    k.innerHTML = '<div class="k"></div><div class="v"></div><div class="fw-sm"></div>';
+    k.children[0].textContent = r.label + ': break-even per month';
+    k.children[1].textContent = r.bep_m_l === null ? 'No break-even' : '₹' + window.FWD.num(r.bep_m_l) + ' L';
+    k.children[2].textContent = 'Average sales ₹' + window.FWD.num(r.sales_m_l) + ' L a month, ' + (r.mos_pct === null ? 'GP is not positive' : (ok ? Math.round(r.mos_pct) + '% above break-even' : Math.round(-r.mos_pct) + '% below break-even'));
+    k.children[2].style.color = ok ? '#1f7a5a' : '#a4243b';
+    el.append(k);
+  });
+});
+
+dash.draw('bepd_chart', (el) => {
+  const d = dash.data('bepd');
+  el.replaceChildren();
+  if (d.status !== 'ok' || !d.data.length) return;
+  const rows = d.data;
+  el.style.minHeight = 'auto';
+  const W = Math.max(300, el.clientWidth || ((el.closest('.fw') || {}).clientWidth || 800) - 48), rowH = 40, H = rows.length * rowH + 30, padL = W < 500 ? 110 : 160, padR = 60;
+  const mx = d3.max(rows, (r) => Math.max(r.sales_m_l || 0, r.bep_m_l || 0));
+  const x = d3.scaleLinear().domain([0, mx * 1.05]).range([padL, W - padR]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`);
+  svg.append('text').attr('x', 0).attr('y', 12).text(W < 500 ? 'Bar: sales a month · Gold: break-even (₹ L)' : 'Bar: average sales a month · Gold mark: break-even a month (₹ lakh)').style('font-size', '11px').style('fill', 'var(--cds-text-secondary)');
+  rows.forEach((r, i) => {
+    const y = 26 + i * rowH;
+    svg.append('text').attr('x', 0).attr('y', y + 16).text(r.label).style('font-size', '12px').style('font-weight', r.kind === 'tot' ? '600' : '400').style('fill', 'var(--color-fg)');
+    const ok = r.bep_m_l !== null && r.sales_m_l >= r.bep_m_l;
+    svg.append('rect').attr('x', x(0)).attr('y', y).attr('width', Math.max(0, x(r.sales_m_l) - x(0))).attr('height', 24).attr('rx', 4).style('fill', ok ? '#1f7a5a' : '#a4243b');
+    if (r.bep_m_l !== null) svg.append('rect').attr('x', Math.min(x(r.bep_m_l), W - padR) - 2).attr('y', y - 4).attr('width', 5).attr('height', 32).style('fill', '#c9a227');
+    svg.append('text').attr('x', Math.min(x(Math.max(r.sales_m_l, r.bep_m_l || 0)), W - padR) + 8).attr('y', y + 16).text(r.mos_pct === null ? 'no BEP' : (r.mos_pct >= 0 ? '+' : '') + r.mos_pct.toFixed(0) + '%').style('font-size', '11px').style('fill', ok ? '#1f7a5a' : '#a4243b');
+  });
+});
 
 dash.draw('bep_chart', (el) => {
   const d = dash.data('bepl');
