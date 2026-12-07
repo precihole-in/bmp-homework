@@ -1,11 +1,12 @@
 (() => {
-  const TABS = ['fs', 'acc', 'cf', 'afv', 'cfv', 'rec', 'bud', 'cut', 'gp', 'bep', 'roce'];
+  const TABS = ['ins', 'hc', 'fs', 'acc', 'cf', 'afv', 'cfv', 'rec', 'bud', 'cut', 'gp', 'bep', 'roce'];
   const show = (id) => {
     const t = TABS.includes(id) ? id : 'fs';
     document.querySelectorAll('.fw > section').forEach((s) => { s.hidden = s.id !== t; });
     document.querySelectorAll('.fw-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
     dash.setLink(t);
   };
+  window.FWTAB = show;
   document.querySelectorAll('.fw-tabs button').forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
   show((location.hash || '').replace('#', ''));
   window.addEventListener('beforeprint', () => document.querySelectorAll('.fw > section').forEach((s) => { s.hidden = false; }));

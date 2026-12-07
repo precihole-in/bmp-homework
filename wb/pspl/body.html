@@ -60,6 +60,47 @@
 .fw-saved{font-size:var(--cds-font-size-caption);color:var(--emerald)}
 @media (prefers-color-scheme: dark){.fw-title,.fw-h2,.fw-h3,.fw-eyebrow{color:#8fa8e8}}
 @media print{.fw-tabs{display:none}}
+.fw-tabs .fw-tab-ins{border-color:var(--gold);font-weight:var(--cds-font-weight-medium)}
+.fw-ins-filter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--cds-gap-md)}
+.fw-ins-filter button{font:inherit;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);padding:6px 12px;border-radius:999px;cursor:pointer}
+.fw-ins-filter button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.fw-ins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.fw-ins{position:relative;display:flex;flex-direction:column;gap:6px;padding:var(--cds-pad-md) var(--cds-pad-lg);border:1px solid var(--color-border-line);border-top:5px solid var(--l);border-radius:var(--cds-radius);background:color-mix(in srgb,var(--l) 5%,var(--color-bg))}
+.fw-ins h3{margin:2px 0 0;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.fw-ins p{margin:0;line-height:1.5;font-size:var(--cds-font-size-body)}
+.fw-ins-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fw-ins-chip{font-size:var(--cds-font-size-caption);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--l);padding:2px 9px;border-radius:999px}
+.fw-ins-metric{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);color:var(--l);font-variant-numeric:tabular-nums}
+.fw-ins-spark{position:relative}
+.fw-ins-spark svg{display:block;width:100%}
+.fw-ins-act{padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--l) 10%,var(--color-bg))}
+.fw-ins-go{align-self:flex-start;margin-top:auto;font:inherit;font-size:var(--cds-font-size-caption);border:0;background:none;color:var(--royal);padding:4px 0;cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.fw-ins-go:hover{text-decoration:underline}
+.fw-hc-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--cds-gap-lg);align-items:center;margin-bottom:var(--cds-gap-md)}
+.fw-hc-gauge{text-align:center}
+.fw-hc-g{display:block;width:100%;max-width:340px;margin:0 auto}
+.fw-hc-band{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);margin-top:-6px}
+.fw-hc-secs{display:flex;flex-direction:column;gap:12px}
+.fw-hc-sec{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.fw-hc-sec-t{display:flex;justify-content:space-between;gap:10px;font-size:var(--cds-font-size-body);margin-bottom:4px}
+.fw-hc-sec .fw-bar-k{height:10px}
+.fw-hc-rows{display:flex;flex-direction:column;gap:6px}
+.fw-hc-row{border:1px solid var(--color-border-line);border-left:5px solid var(--l);border-radius:10px;background:var(--color-bg)}
+.fw-hc-row summary{display:grid;grid-template-columns:minmax(160px,1.6fr) minmax(90px,1fr) minmax(80px,auto) auto;gap:12px;align-items:center;padding:10px 14px;cursor:pointer;list-style:none}
+.fw-hc-row summary::-webkit-details-marker{display:none}
+.fw-hc-name{font-weight:var(--cds-font-weight-medium)}
+.fw-hc-val{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading);font-variant-numeric:tabular-nums;text-align:right;color:var(--l)}
+.fw-hc-spark svg{display:block;width:100%}
+.fw-hc-pill{font-size:var(--cds-font-size-caption);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--l);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.fw-hc-body{padding:0 14px 12px;display:flex;flex-direction:column;gap:6px}
+.fw-hc-body p{margin:0;line-height:1.5}
+@media (max-width:560px){.fw-hc-row summary{grid-template-columns:1fr auto;}.fw-hc-spark{display:none}}
+.fw-bar{margin:7px 0}
+.fw-bar-t{display:flex;justify-content:space-between;gap:10px;font-size:var(--cds-font-size-body)}
+.fw-bar-k{height:8px;background:var(--color-border-line);border-radius:4px;overflow:hidden;margin-top:3px}
+.fw-bar-k i{display:block;height:100%;background:var(--royal);border-radius:4px}
+.fw-sm{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+@media print{.fw-ins,.fw-hc-row{break-inside:avoid}.fw-hc-row .fw-hc-body{display:flex}}
 </style>
 
 <div class="fw">
@@ -70,6 +111,8 @@
   </header>
 
   <nav class="fw-tabs" aria-label="Sheets">
+    <button data-tab="ins" class="fw-tab-ins"><span class="n">★</span>Insights</button>
+    <button data-tab="hc" class="fw-tab-ins"><span class="n">✚</span>Health check</button>
     <button data-tab="fs"><span class="n">1</span>Financial Summary</button>
     <button data-tab="acc"><span class="n">2</span>Accrued Accounts</button>
     <button data-tab="cf"><span class="n">3</span>Cash Flow</button>
@@ -82,6 +125,23 @@
     <button data-tab="bep"><span class="n">10</span>Break-even</button>
     <button data-tab="roce"><span class="n">11</span>ROCE</button>
   </nav>
+
+  <section id="ins" class="fw-card" hidden>
+    <h2 class="fw-h2">Insights</h2>
+    <p class="fw-sub">What the numbers in every sheet are saying, worked out afresh each time the books update. Red needs action now, gold needs watching, green is going well, and blue cards are levers you can pull. Each card links to the sheet behind it.</p>
+    <div class="fw-kpis" data-draw="ins_score" data-source="ins_kpi"></div>
+    <div data-draw="ins_cards" data-source="ins"></div>
+  </section>
+
+  <section id="hc" class="fw-card" hidden>
+    <h2 class="fw-h2">Financial health check</h2>
+    <p class="fw-sub">Eighteen standard ratios a banker or investor would look at, each scored against a benchmark: green counts 100, gold 50, red 0. Section scores and the overall score are the averages. Balance ratios use the last closed month end; profit ratios use the year so far. Tap any ratio to see what it means and how it is worked out.</p>
+    <div class="fw-hc-top">
+      <div class="fw-hc-gauge" data-draw="hc_gauge" data-source="health_sum"></div>
+      <div class="fw-hc-secs" data-draw="hc_secs" data-source="health_sum"></div>
+    </div>
+    <div data-draw="hc_list" data-source="health"></div>
+  </section>
 
   <section id="fs" class="fw-card" hidden>
     <h2 class="fw-h2">1 · Financial Summary</h2>
