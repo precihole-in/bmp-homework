@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruitment · Precihole Autopilot</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{
+  --ink:#14213d;--ink2:#2a3756;--mut:#5b6478;--line:#e3e7ef;--bg:#f4f6fb;--card:#ffffff;--gold:#e2b440;--gold2:#f3d36b;
+  --s1:#7c5cff;--s2:#3b7bf6;--s3:#0ea5c6;--s4:#10a37f;--s5:#2fb344;--s6:#e8a317;--s7:#f0742c;--s8:#d4a017;
+  --red:#c8364b;--amber:#c98a06;--green:#1f8a4c;
+  --sh:0 1px 2px rgba(20,33,61,.06),0 6px 18px -8px rgba(20,33,61,.18);
+  --sh2:0 18px 40px -14px rgba(20,33,61,.35);
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 22px;background:var(--ink);color:#fff}
+.top a{color:var(--gold2);text-decoration:none;font-weight:600}
+.cos{display:flex;gap:6px}
+.cos button{border:1px solid var(--gold2);background:transparent;color:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
+.cos button.on{background:var(--gold2);color:var(--ink);font-weight:700}
+.asof{font-size:12.5px;opacity:.85}
+.hero{background:linear-gradient(180deg,var(--ink) 0,#1c2c52 100%);color:#fff;padding:18px 22px 0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:radial-gradient(60% 100% at 50% 0,rgba(243,211,107,.18),transparent 70%);pointer-events:none}
+.hwrap{max-width:1320px;margin:0 auto;position:relative;z-index:1}
+.eb{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.hrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+h1{font-family:var(--serif);font-weight:600;font-size:32px;margin:6px 0 4px;letter-spacing:-.01em}
+.lede{color:#c9d1e0;max-width:720px;line-height:1.5;margin:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .25s var(--spring),box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:18px;height:18px}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink);box-shadow:0 8px 22px -8px rgba(226,180,64,.7)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-line{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn-ok{background:var(--green);color:#fff}.btn-no{background:#fff;color:var(--red);border:1px solid #f0c6cd}
+.btn-sm{padding:7px 13px;font-size:13px}
+.tabs{display:flex;gap:4px;margin-top:18px}
+.tabs button{border:0;background:transparent;color:#c9d1e0;padding:11px 18px;border-radius:12px 12px 0 0;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:color .2s}
+.tabs button svg{width:17px;height:17px}
+.tabs button.on{background:var(--bg);color:var(--ink)}
+main{max-width:1320px;margin:0 auto;padding:20px 22px 70px}
+#gate{max-width:440px;margin:10vh auto;text-align:center;padding:30px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--sh)}
+#gate h2{font-family:var(--serif);margin:0 0 6px}
+#gate p{color:var(--mut);line-height:1.5}
+#gbtn{display:flex;justify-content:center;margin-top:12px}
+.pg{display:none}.pg.on{display:block;animation:fade .45s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* journey */
+.journey{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:20px 18px 16px;margin-bottom:18px;overflow:hidden}
+.jhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 4px 6px}
+.jhead h2{font-family:var(--serif);font-size:21px;margin:0}
+.jhead p{margin:0;color:var(--mut);font-size:13px}
+.jtrack{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:14px 0 6px}
+.jline{position:absolute;left:6%;right:6%;top:46px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--s1),var(--s2),var(--s3),var(--s4),var(--s5),var(--s6),var(--s7),var(--s8));opacity:.25}
+.jflow{position:absolute;left:6%;right:6%;top:46px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(20,33,61,.55) 0 8px,transparent 8px 18px);background-size:36px 4px;animation:flow 1.6s linear infinite;opacity:.35}
+@keyframes flow{to{background-position:36px 0}}
+.jn{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;cursor:pointer;border:0;background:none;padding:0 2px;z-index:1}
+.jc{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:#fff;background:var(--c);box-shadow:0 10px 22px -10px var(--c);transition:transform .35s var(--spring),box-shadow .3s;position:relative}
+.jc svg{width:30px;height:30px}
+.jn:hover .jc{transform:translateY(-4px) rotate(-3deg)}
+.jn.on .jc{outline:3px solid var(--c);outline-offset:3px}
+.jb{position:absolute;top:-8px;right:-10px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:#fff;color:var(--ink);font-weight:700;font-size:13px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(20,33,61,.25);border:2px solid var(--c)}
+.jt{font-weight:600;font-size:13px;line-height:1.2}
+.js{font-size:11.5px;color:var(--mut);line-height:1.25}
+.jn .pulse{position:absolute;inset:-6px;border-radius:24px;border:2px solid var(--c);opacity:0;animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%{opacity:.55;transform:scale(.92)}100%{opacity:0;transform:scale(1.18)}}
+
+/* filters */
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.fbar input,.fbar select{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:inherit;color:var(--ink)}
+.fbar input{min-width:220px;flex:1 1 220px;max-width:340px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+.fbar .sp{flex:1}
+
+/* board */
+.board{display:grid;align-items:start;grid-template-columns:repeat(8,minmax(220px,1fr));gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
+.col{background:color-mix(in srgb,var(--c) 6%,#fff);border:1px solid color-mix(in srgb,var(--c) 22%,#fff);border-radius:18px;padding:10px;min-height:260px;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start;transition:background .2s,box-shadow .2s}
+.col.drop{background:color-mix(in srgb,var(--c) 16%,#fff);box-shadow:inset 0 0 0 2px var(--c)}
+.ch{display:flex;align-items:center;gap:8px;padding:2px 4px 6px}
+.ch i{width:28px;height:28px;border-radius:9px;background:var(--c);display:grid;place-items:center;color:#fff;flex:none}
+.ch i svg{width:16px;height:16px}
+.ch b{font-size:13.5px}
+.ch span{margin-left:auto;background:#fff;border-radius:999px;padding:1px 9px;font-weight:700;font-size:12.5px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,#fff)}
+.empty{color:var(--mut);font-size:12.5px;text-align:center;padding:18px 6px;border:1.5px dashed color-mix(in srgb,var(--c) 30%,#fff);border-radius:14px}
+.card{background:var(--card);border-radius:14px;padding:11px 12px;box-shadow:var(--sh);cursor:grab;border:1px solid var(--line);position:relative;transition:transform .3s var(--spring),box-shadow .25s,opacity .2s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.card.dragging{opacity:.45;transform:rotate(2deg)}
+.card .k{display:flex;gap:9px;align-items:flex-start}
+.av{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex:none;background:var(--c)}
+.av.pos{background:#fff;color:var(--c);border:2px solid var(--c)}
+.av svg{width:18px;height:18px}
+.card .t{font-weight:600;line-height:1.25;font-size:13.5px}
+.card .s{color:var(--mut);font-size:12px;line-height:1.35;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;background:#eef1f7;color:var(--ink2);white-space:nowrap}
+.tag.w{background:#e8efff;color:#2b55c7}.tag.b{background:#fff1dc;color:#9a5b00}
+.tag.new{background:#efe9ff;color:#5b3cc4}.tag.rep{background:#e6f6f2;color:#0d7a5f}
+.tag.late{background:#fde8eb;color:var(--red)}.tag.soon{background:#fff5d9;color:#8a6200}
+.tag.hi{background:var(--red);color:#fff}
+.prog{height:6px;border-radius:6px;background:#eef1f7;margin-top:9px;overflow:hidden}
+.prog i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--s4),var(--s5));transition:width .6s var(--ease)}
+.card .nx{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut);margin-top:8px}
+.card .nx svg{width:13px;height:13px}
+.off{margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.off summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
+.off summary::-webkit-details-marker{display:none}
+.offg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+.offg .card{cursor:pointer;opacity:.82}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(14,22,42,.38);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,100%);background:var(--card);z-index:41;transform:translateX(105%);transition:transform .45s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 50px -20px rgba(14,22,42,.4)}
+.drawer.on{transform:none}
+.dh{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.dh .av{width:48px;height:48px;border-radius:15px;font-size:17px}
+.dh h3{margin:0;font-family:var(--serif);font-size:21px;line-height:1.2}
+.dh p{margin:3px 0 0;color:var(--mut);font-size:13px}
+.x{margin-left:auto;border:0;background:#f1f3f8;width:34px;height:34px;border-radius:10px;cursor:pointer;flex:none;display:grid;place-items:center}
+.db{padding:16px 20px 30px;overflow:auto;flex:1}
+.sec{margin:0 0 18px}
+.sec h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.mv{display:flex;flex-wrap:wrap;gap:6px}
+.mv button{border:1px solid color-mix(in srgb,var(--c) 40%,#fff);background:color-mix(in srgb,var(--c) 8%,#fff);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:600;font-size:12.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:transform .2s var(--spring)}
+.mv button:hover{transform:translateY(-2px)}
+.mv button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.mv button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.mv button.on i{background:#fff}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 12px;font-size:13.5px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fl label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--mut);font-weight:500}
+.fl label.w2{grid-column:1/-1}
+.fl input,.fl select,.fl textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fbfcfe;transition:border-color .2s,box-shadow .2s}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:0;border-color:var(--s2);box-shadow:0 0 0 3px rgba(59,123,246,.15);background:#fff}
+.fl textarea{min-height:70px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:600;font-size:13px;transition:all .2s}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{position:relative;padding:0 0 12px 20px;font-size:13px}
+.tl li::before{content:"";position:absolute;left:4px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--s2)}
+.tl li::after{content:"";position:absolute;left:7.5px;top:16px;bottom:0;width:1px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl small{display:block;color:var(--mut);font-size:11.5px;margin-top:1px}
+.mini{display:flex;gap:4px;align-items:flex-end;height:44px}
+.mini i{flex:1;border-radius:6px 6px 2px 2px;background:var(--c);min-height:4px;position:relative}
+.mini i b{position:absolute;top:-17px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;color:var(--ink);font-weight:700}
+.note{background:#fff8e1;border:1px solid #f3e1a2;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;color:#5d4a00}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+/* modal (request form) */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;pointer-events:none}
+.mbox{width:min(640px,100%);max-height:94vh;overflow:auto;background:var(--card);border-radius:24px;box-shadow:0 40px 90px -30px rgba(14,22,42,.6);transform:translateY(24px) scale(.97);opacity:0;transition:transform .45s var(--spring),opacity .3s;pointer-events:none}
+.modal.on{pointer-events:auto}
+.modal.on .mbox{transform:none;opacity:1;pointer-events:auto}
+.mh{padding:22px 24px 6px;display:flex;gap:14px;align-items:flex-start}
+.mh .ill{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--s1),var(--s2));display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 12px 26px -12px var(--s1)}
+.mh .ill svg{width:30px;height:30px}
+.mh h3{margin:2px 0 2px;font-family:var(--serif);font-size:23px}
+.mh p{margin:0;color:var(--mut);font-size:13.5px}
+.steps{display:flex;gap:6px;padding:10px 24px 0}
+.steps i{flex:1;height:5px;border-radius:5px;background:#e9edf4;overflow:hidden;position:relative}
+.steps i b{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--s1),var(--s2));transition:width .5s var(--ease)}
+.steps i.on b{width:100%}
+.mb{padding:18px 24px 8px}
+.mb h4{font-family:var(--serif);font-size:18px;margin:0 0 12px}
+.mf{display:flex;justify-content:space-between;gap:10px;padding:10px 24px 22px}
+.done{text-align:center;padding:30px 24px 34px}
+.done .tick{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--s4),var(--s5));display:grid;place-items:center;color:#fff;animation:pop .6s var(--spring)}
+.done .tick svg{width:44px;height:44px}
+.done .tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .25s var(--ease) forwards}
+@keyframes pop{from{transform:scale(.3)}to{transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-family:var(--serif);font-size:24px;margin:0 0 6px}
+.done p{color:var(--mut);margin:0 auto;max-width:400px;line-height:1.5}
+
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.kpi .l{font-size:12px;color:var(--mut);font-weight:600;display:flex;gap:6px;align-items:center}
+.kpi .l svg{width:15px;height:15px;color:var(--c)}
+.kpi .v{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.1;margin-top:6px}
+.kpi .h{font-size:12px;color:var(--mut);margin-top:2px;line-height:1.35}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:16px 18px}
+.panel h3{margin:0;font-family:var(--serif);font-size:18px}
+.panel .ps{margin:3px 0 12px;color:var(--mut);font-size:12.5px;line-height:1.45}
+.g12{grid-column:span 12}.g8{grid-column:span 8}.g7{grid-column:span 7}.g6{grid-column:span 6}.g5{grid-column:span 5}.g4{grid-column:span 4}
+.funnel{display:flex;flex-direction:column;gap:6px}
+.fr{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:13px}
+.fr .bar{height:30px;border-radius:10px;background:#eef1f7;position:relative;overflow:hidden}
+.fr .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:var(--c);transition:width .8s var(--ease)}
+.fr .bar b{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12.5px;color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.fr .n{text-align:right;color:var(--mut);font-size:12px}
+.hb{display:flex;flex-direction:column;gap:7px}
+.hbr{display:grid;grid-template-columns:minmax(90px,150px) 1fr 42px;gap:10px;align-items:center;font-size:13px}
+.hbr .bar{height:18px;border-radius:6px;background:#eef1f7;display:flex;overflow:hidden}
+.hbr .bar i{display:block;height:100%;transition:width .8s var(--ease)}
+.hbr .n{text-align:right;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+svg text{font-family:var(--sans)}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.lst li:last-child{border-bottom:0}
+.lst .av{width:30px;height:30px;border-radius:10px;font-size:12px}
+.lst .r{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}
+.erp{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#0d7a5f;background:#e6f6f2;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+.erp i{width:7px;height:7px;border-radius:50%;background:#10a37f;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-weight:500;box-shadow:var(--sh2);opacity:0;transition:all .35s var(--spring);z-index:60;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:var(--red)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+.hist{max-width:820px}
+.hist .tl li{padding-bottom:14px}
+.hist .tl li b{font-weight:600}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.g8,.g7,.g6,.g5,.g4{grid-column:span 12}}
+@media(max-width:760px){
+  .top{padding:10px 14px}.hero{padding:14px 14px 0}h1{font-size:25px}.lede{font-size:13px}
+  main{padding:14px 12px 60px}
+  .jtrack{grid-template-columns:repeat(8,74px);overflow-x:auto;padding-bottom:10px}
+  .jline,.jflow{left:30px;right:auto;width:560px}
+  .jc{width:52px;height:52px;border-radius:16px}.jc svg{width:24px;height:24px}.jline,.jflow{top:40px}
+  .board{grid-template-columns:repeat(8,82%)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:26px}
+  .fl{grid-template-columns:minmax(0,1fr)}
+  .kv{grid-template-columns:110px 1fr}
+  .tabs button{padding:10px 12px}
+  .fr{grid-template-columns:86px 1fr 54px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="./">&larr; Precihole Autopilot</a>
+  <div class="cos" id="cos"></div>
+  <span class="asof" id="asof"></span>
+</div>
+<div class="hero">
+  <div class="hwrap">
+    <div class="eb" id="eb">Recruitment</div>
+    <div class="hrow">
+      <div>
+        <h1 id="h1">From a request to a new colleague</h1>
+        <p class="lede">Every hire travels one road: a head of department asks, a Director approves, HR finds people, interviews, offers and welcomes them. Drag a card to move it on. Joins and exits come live from ERPNext.</p>
+      </div>
+      <div class="acts">
+        <button class="btn btn-gold" id="bReq" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Request a hire</button>
+        <button class="btn btn-ghost" id="bCand" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5M19 8v6M16 11h6"/></svg>Add candidate</button>
+        <button class="btn btn-ghost" id="bImp" type="button" hidden>Import old sheet</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="on" data-p="flow" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Hiring flow</button>
+      <button data-p="status" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Status</button>
+      <button data-p="history" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
+    </div>
+  </div>
+</div>
+<main>
+  <div id="gate"><h2>Recruitment</h2><p id="gate-msg">Connecting…</p><div id="gbtn" hidden></div></div>
+  <section class="pg" id="pg-flow"></section>
+  <section class="pg" id="pg-status"></section>
+  <section class="pg" id="pg-history"></section>
+</main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="modal" id="modal"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+<script>
+(function(){
+"use strict";
+const API_URL = "https://script.google.com/macros/s/AKfycbwAqUEK_DWPKlGESLaeDCfuBu-rWDOSzWg-0MxuF7RO5C9p5KJG4wLiTA5hOkVZGkOZ/exec";
+const TK = "bmp-hub-token";
+const $ = (id) => document.getElementById(id);
+let idToken = null, transport = "fetch";
+const co = (new URLSearchParams(location.search).get("co") || "PMT").toUpperCase();
+const CO_NAME = { PMT: "Precihole Machine Tools", PSPL: "Precihole Sports" };
+
+/* ---------- server ---------- */
+function jwtExp(t){ try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000; } catch (e) { return 0; } }
+async function fetchJson(opts, ms){
+  const ac = new AbortController(); const to = setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(API_URL, Object.assign({ signal: ac.signal, cache: "no-store" }, opts || {})); return await r.json(); }
+  finally { clearTimeout(to); }
+}
+function jsonp(params){
+  return new Promise((res, rej) => {
+    const cb = "__rc" + Math.random().toString(36).slice(2, 10), s = document.createElement("script");
+    const done = () => { clearTimeout(to); try { delete window[cb]; } catch (e) {} s.remove(); };
+    const to = setTimeout(() => { done(); rej(new Error("network")); }, 45000);
+    window[cb] = (j) => { done(); res(j); };
+    s.onerror = () => { done(); rej(new Error("network")); };
+    s.src = API_URL + "?" + new URLSearchParams(Object.assign({ cb }, params)).toString();
+    document.head.append(s);
+  });
+}
+async function api(action, payload, read){
+  const body = JSON.stringify(Object.assign({ action, idToken }, payload || {}));
+  let j = null;
+  if (transport === "fetch") { for (let i = 0; i < (read ? 2 : 1) && !j; i++) { try { j = await fetchJson({ method: "POST", body }, 60000); } catch (e) {} } if (!j && read) transport = "jsonp"; }
+  if (!j && read) j = await jsonp({ action, t: idToken, id: payload.company });
+  if (!j) { const e = new Error("unsure"); e.code = "unsure"; throw e; }
+  if (!j.ok) { const e = new Error(j.error); e.code = j.error; e.email = j.email; throw e; }
+  return j;
+}
+function gate(msg, btn){ $("gate").hidden = false; $("gate-msg").textContent = msg; $("gbtn").hidden = !btn; }
+
+/* ---------- helpers ---------- */
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const svg = (s) => { const d = document.createElement("div"); d.innerHTML = s.trim(); return d.firstChild; };
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const todayISO = () => new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
+const dayN = (a, b) => (a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 864e5) : null);
+const fmtD = (d) => { if (!d) return ""; const t = Date.parse(d); return isNaN(t) ? String(d) : new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short" }); };
+const fmtDY = (d) => { if (!d) return ""; const t = Date.parse(d); return isNaN(t) ? String(d) : new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); };
+const initials = (n) => String(n || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase() || "?";
+function toast(msg, bad){ const t = $("toast"); t.textContent = msg; t.className = "toast on" + (bad ? " bad" : ""); clearTimeout(toast.h); toast.h = setTimeout(() => { t.className = "toast" + (bad ? " bad" : ""); }, 3200); }
+
+const IC = {
+  ask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+  hunt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3M9 9.5a2.5 2.5 0 0 1 4 0"/></svg>',
+  talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H13"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><path d="M16 16l2 2 3-4" /></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3v3H8z"/></svg>',
+  rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4.5-8.5 12-9-.5 7.5-5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.8"/></svg>',
+  seat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>',
+  x: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c.8-3 3.2-5 6-5s5.2 2 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.3.2 4.2 1.9 5 4.8"/></svg>',
+  out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg>'
+};
+
+/* ---------- the road ---------- */
+const STAGES = [
+  { k: "req", t: "Requested", s: "Waiting for a Director", c: "var(--s1)", ic: IC.ask, cv: "#7c5cff" },
+  { k: "src", t: "Sourcing", s: "Approved, finding people", c: "var(--s2)", ic: IC.hunt, cv: "#3b7bf6" },
+  { k: "Screening", t: "Screening", s: "CVs and first calls", c: "var(--s3)", ic: IC.seat, cv: "#0ea5c6" },
+  { k: "Interview", t: "Interview", s: "Meeting the team", c: "var(--s4)", ic: IC.talk, cv: "#10a37f" },
+  { k: "Selected", t: "Selected", s: "Our choice", c: "var(--s5)", ic: IC.star, cv: "#2fb344" },
+  { k: "Offer", t: "Offer", s: "Offer made", c: "var(--s6)", ic: IC.mail, cv: "#e8a317" },
+  { k: "Accepted", t: "Joining", s: "Accepted, date set", c: "var(--s7)", ic: IC.cal, cv: "#f0742c" },
+  { k: "Joined", t: "Joined", s: "Welcome aboard", c: "var(--s8)", ic: IC.rocket, cv: "#d4a017" }
+];
+const CAND_STAGES = ["Screening", "Interview", "Selected", "Offer", "Accepted", "Joined"];
+const OFF = [{ k: "Rejected", t: "Not taken", c: "#c8364b" }, { k: "Withdrawn", t: "Dropped out", c: "#8a93a6" }, { k: "On hold", t: "On hold", c: "#c98a06" }];
+const SOURCES = ["Indeed", "Naukri", "LinkedIn", "Referral", "Consultant", "Walk-in", "Website", "Internal", "Other"];
+const PRIOS = ["Urgent", "High", "Normal"];
+const S = { docs: { req: [], cand: [] }, log: [], roles: {}, me: {}, hr: null, hrAt: "", page: "flow", focus: "", q: "", dept: "", collar: "", div: "" };
+
+function reqFilled(r){ return (+r.filledPrev || 0) + S.docs.cand.filter((c) => c.reqId === r.id && c.stage === "Joined").length; }
+function reqOpen(r){ return Math.max(0, (+r.positions || 1) - reqFilled(r)); }
+function reqLane(r){
+  if (r.status === "Requested" || r.status === "Sent back") return "req";
+  if (r.status === "Approved") return reqOpen(r) > 0 ? "src" : "closed";
+  return "off";
+}
+function candReq(c){ return S.docs.req.find((r) => r.id === c.reqId); }
+function matches(o, isCand){
+  const r = isCand ? candReq(o) || {} : o;
+  const dept = o.dept || r.dept || "", collar = o.collar || r.collar || "", div = o.division || r.division || "";
+  if (S.dept && dept !== S.dept) return false;
+  if (S.collar && collar !== S.collar) return false;
+  if (S.div && div !== S.div) return false;
+  if (S.q) {
+    const hay = [o.name, o.title, r.title, dept, o.source, o.raisedBy, r.raisedBy, o.location].join(" ").toLowerCase();
+    if (!hay.includes(S.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+/* ---------- flow page ---------- */
+function drawFlow(){
+  const pg = $("pg-flow"); pg.replaceChildren();
+  const reqs = S.docs.req.filter((r) => matches(r, false));
+  const cands = S.docs.cand.filter((c) => matches(c, true));
+  const lanes = {};
+  STAGES.forEach((s) => { lanes[s.k] = []; });
+  reqs.forEach((r) => { const l = reqLane(r); if (lanes[l]) lanes[l].push({ type: "req", o: r }); });
+  cands.forEach((c) => { if (lanes[c.stage]) lanes[c.stage].push({ type: "cand", o: c }); });
+  const joinedRecent = (c) => !c.joinedOn || dayN(c.joinedOn, todayISO()) <= 45;
+  lanes.Joined = lanes.Joined.filter((x) => joinedRecent(x.o));
+
+  /* journey */
+  const j = el("div", "journey");
+  const jh = el("div", "jhead");
+  const open = S.docs.req.filter((r) => r.status === "Approved").reduce((a, r) => a + reqOpen(r), 0);
+  const inPlay = S.docs.cand.filter((c) => ["Screening", "Interview", "Selected", "Offer", "Accepted"].includes(c.stage)).length;
+  jh.innerHTML = `<h2>The hiring road</h2><p>${open} seat${open === 1 ? "" : "s"} open, ${inPlay} candidate${inPlay === 1 ? "" : "s"} on the way. Tap a stop to see only that stage.</p>`;
+  j.append(jh);
+  const tr = el("div", "jtrack");
+  tr.append(el("div", "jline"), el("div", "jflow"));
+  STAGES.forEach((s) => {
+    const n = el("button", "jn" + (S.focus === s.k ? " on" : "")); n.type = "button"; n.style.setProperty("--c", s.c);
+    const cnt = lanes[s.k].length;
+    n.innerHTML = `<span class="jc">${s.ic}<span class="jb">${cnt}</span>${cnt && s.k === "req" ? '<span class="pulse"></span>' : ""}</span><span class="jt">${s.t}</span><span class="js">${s.s}</span>`;
+    n.onclick = () => { S.focus = S.focus === s.k ? "" : s.k; drawFlow(); const col = document.querySelector('.col[data-k="' + s.k + '"]'); if (col && S.focus) col.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); };
+    tr.append(n);
+  });
+  j.append(tr);
+  pg.append(j);
+
+  /* filters */
+  pg.append(filterBar());
+
+  /* board */
+  const b = el("div", "board");
+  STAGES.forEach((s) => {
+    const col = el("div", "col"); col.dataset.k = s.k; col.style.setProperty("--c", s.c);
+    if (S.focus && S.focus !== s.k) col.style.opacity = ".45";
+    const h = el("div", "ch"); h.innerHTML = `<i>${s.ic}</i><b>${s.t}</b><span>${lanes[s.k].length}</span>`; col.append(h);
+    const items = lanes[s.k].sort((a, b2) => sortKey(a) - sortKey(b2));
+    if (!items.length) col.append(el("div", "empty", s.k === "req" ? "No requests waiting" : s.k === "src" ? "Nothing being sourced" : "Drop a candidate here"));
+    items.forEach((x) => col.append(x.type === "req" ? reqCard(x.o, s) : candCard(x.o, s)));
+    if (S.roles.hr && CAND_STAGES.includes(s.k)) {
+      col.addEventListener("dragover", (e) => { if (dragId) { e.preventDefault(); col.classList.add("drop"); } });
+      col.addEventListener("dragleave", () => col.classList.remove("drop"));
+      col.addEventListener("drop", (e) => { e.preventDefault(); col.classList.remove("drop"); if (dragId) moveCand(dragId, s.k); dragId = null; });
+    }
+    b.append(col);
+  });
+  pg.append(b);
+
+  /* off ramp */
+  const offC = cands.filter((c) => OFF.some((o) => o.k === c.stage));
+  const offR = reqs.filter((r) => reqLane(r) === "off" || reqLane(r) === "closed");
+  const d = el("details", "off");
+  d.innerHTML = `<summary>${IC.pause.replace("<svg", '<svg width="18" height="18"')}<span>Off the road: ${offC.length} candidate${offC.length === 1 ? "" : "s"} not taken, dropped or on hold, and ${offR.length} closed or declined request${offR.length === 1 ? "" : "s"}</span></summary>`;
+  const g = el("div", "offg");
+  offR.forEach((r) => g.append(reqCard(r, STAGES[1], true)));
+  offC.forEach((c) => { const o = OFF.find((x) => x.k === c.stage); g.append(candCard(c, { c: o.c, t: o.t }, true)); });
+  if (!g.children.length) g.append(el("div", "empty", "Nothing here."));
+  d.append(g);
+  pg.append(d);
+}
+function sortKey(x){
+  const o = x.o;
+  if (x.type === "req") return (o.priority === "Urgent" ? 0 : o.priority === "High" ? 1 : 2) * 1e7 - (dayN(o.requestedOn || o._at, todayISO()) || 0);
+  return -(dayN(o.stageOn || o._at, todayISO()) || 0);
+}
+function tagsReq(r){
+  const t = [];
+  if (r.collar) t.push(`<span class="tag ${r.collar === "Blue collar" ? "b" : "w"}">${esc(r.collar)}</span>`);
+  if (r.type) t.push(`<span class="tag ${r.type === "New position" ? "new" : "rep"}">${esc(r.type)}</span>`);
+  if (r.priority === "Urgent") t.push('<span class="tag hi">Urgent</span>');
+  if (r.division) t.push(`<span class="tag">${esc(r.division)}</span>`);
+  return t.join("");
+}
+function reqCard(r, s, flat){
+  const c = el("div", "card"); c.style.setProperty("--c", s.c);
+  const pos = +r.positions || 1, filled = reqFilled(r), wait = dayN(r.status === "Approved" ? (r.approvedOn || r.requestedOn) : r.requestedOn, todayISO());
+  const late = r.needBy && r.needBy < todayISO() && reqOpen(r) > 0;
+  const inPipe = S.docs.cand.filter((x) => x.reqId === r.id && CAND_STAGES.includes(x.stage) && x.stage !== "Joined").length;
+  const st = r.status === "Sent back" ? "Sent back to " + (r.raisedBy || "the requester") : r.status === "Requested" ? "Raised by " + (r.raisedBy || "HOD") : r.status === "Approved" ? (inPipe ? inPipe + " candidate" + (inPipe === 1 ? "" : "s") + " in play" : "No candidates yet") : r.status;
+  c.innerHTML = `<div class="k"><span class="av pos">${IC.seat}</span><div><div class="t">${esc(r.title || "Position")}${pos > 1 ? " × " + pos : ""}</div><div class="s">${esc(r.dept || "")}${r.location ? " · " + esc(r.location) : ""}</div></div></div>
+    <div class="tags">${tagsReq(r)}${late ? '<span class="tag late">Past need-by</span>' : ""}</div>
+    ${r.status === "Approved" ? `<div class="prog"><i style="width:${Math.min(100, filled / pos * 100)}%"></i></div>` : ""}
+    <div class="nx">${IC.clock}<span>${esc(st)}${wait != null && wait >= 0 ? " · " + wait + " day" + (wait === 1 ? "" : "s") : ""}${r.status === "Approved" ? " · " + filled + " of " + pos + " filled" : ""}</span></div>`;
+  c.onclick = () => openReq(r.id);
+  if (flat) c.style.cursor = "pointer";
+  return c;
+}
+let dragId = null;
+function candCard(x, s, flat){
+  const c = el("div", "card"); c.style.setProperty("--c", s.c);
+  const r = candReq(x) || {};
+  let next = "";
+  if (x.stage === "Interview" && x.interviewOn) next = "Interview " + fmtD(x.interviewOn);
+  else if (x.stage === "Accepted" && x.doj) next = "Joins " + fmtD(x.doj);
+  else if (x.stage === "Joined") next = "Joined " + fmtD(x.joinedOn || x.doj);
+  else if (x.stage === "Offer" && x.offerOn) next = "Offer sent " + fmtD(x.offerOn);
+  else { const d = dayN(x.stageOn || x._at, todayISO()); next = d != null ? d + " day" + (d === 1 ? "" : "s") + " in this stage" : ""; }
+  const soon = x.stage === "Accepted" && x.doj && dayN(todayISO(), x.doj) >= 0 && dayN(todayISO(), x.doj) <= 7;
+  c.innerHTML = `<div class="k"><span class="av">${esc(initials(x.name))}</span><div><div class="t">${esc(x.name || "Candidate")}</div><div class="s">${esc(x.title || r.title || "")}${(x.dept || r.dept) ? " · " + esc(x.dept || r.dept) : ""}</div></div></div>
+    <div class="tags">${x.source ? `<span class="tag">${esc(x.source)}</span>` : ""}${(x.collar || r.collar) ? `<span class="tag ${(x.collar || r.collar) === "Blue collar" ? "b" : "w"}">${esc(x.collar || r.collar)}</span>` : ""}${soon ? '<span class="tag soon">This week</span>' : ""}${flat ? `<span class="tag">${esc(s.t)}</span>` : ""}</div>
+    ${next ? `<div class="nx">${IC.clock}<span>${esc(next)}</span></div>` : ""}`;
+  c.onclick = () => openCand(x.id);
+  if (S.roles.hr && !flat) {
+    c.draggable = true;
+    c.addEventListener("dragstart", (e) => { dragId = x.id; c.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", x.id); } catch (er) {} });
+    c.addEventListener("dragend", () => { c.classList.remove("dragging"); document.querySelectorAll(".col.drop").forEach((k) => k.classList.remove("drop")); });
+  }
+  return c;
+}
+function filterBar(){
+  const f = el("div", "fbar");
+  const q = el("input"); q.type = "search"; q.placeholder = "Find a person, role or department"; q.value = S.q;
+  q.oninput = () => { S.q = q.value; clearTimeout(filterBar.h); filterBar.h = setTimeout(() => { const p = q.selectionStart; draw(); const n = document.querySelector(".fbar input"); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) {} } }, 250); };
+  f.append(q);
+  const depts = [...new Set(S.docs.req.map((r) => r.dept).concat(S.docs.cand.map((c) => c.dept)).filter(Boolean))].sort();
+  const ds = el("select"); ds.append(new Option("All departments", "")); depts.forEach((d) => ds.append(new Option(d, d))); ds.value = S.dept; ds.onchange = () => { S.dept = ds.value; draw(); };
+  f.append(ds);
+  const seg = el("div", "seg");
+  [["", "All"], ["White collar", "White collar"], ["Blue collar", "Blue collar"]].forEach(([v, t]) => { const b = el("button", S.collar === v ? "on" : "", t); b.type = "button"; b.onclick = () => { S.collar = v; draw(); }; seg.append(b); });
+  f.append(seg);
+  if (co === "PMT") {
+    const sd = el("div", "seg");
+    [["", "Both divisions"], ["Machine Tools", "Machine Tools"], ["Components", "Components"]].forEach(([v, t]) => { const b = el("button", S.div === v ? "on" : "", t); b.type = "button"; b.onclick = () => { S.div = v; draw(); }; sd.append(b); });
+    f.append(sd);
+  }
+  return f;
+}
+
+/* ---------- saving ---------- */
+async function save(coll, id, data, note, quiet){
+  try {
+    const j = await api("recruitSave", { company: co, coll, id: id || "", data, note });
+    S.docs = j.docs; S.log = j.log;
+    draw();
+    if (!quiet) toast(note || "Saved");
+    return j.id;
+  } catch (e) {
+    const m = { "auth:hr_only": "Only HR can change this.", "auth:approver_only": "Only a Director can approve or decline a request.", unsure: "Not sure it saved: the connection dropped. Reload to check." }[e.code] || "Couldn't save (" + (e.code || e.message) + ").";
+    toast(m, true); throw e;
+  }
+}
+function moveCand(id, stage, extra){
+  const c = S.docs.cand.find((x) => x.id === id); if (!c || c.stage === stage) return;
+  const st = STAGES.find((s) => s.k === stage) || OFF.find((o) => o.k === stage) || { t: stage };
+  const data = Object.assign({ stage, stageOn: todayISO() }, extra || {});
+  if (stage === "Interview" && !c.interviewOn && !data.interviewOn) data.interviewOn = todayISO();
+  if (stage === "Offer" && !c.offerOn) data.offerOn = todayISO();
+  if (stage === "Joined" && !c.joinedOn && !data.joinedOn) data.joinedOn = c.doj && c.doj <= todayISO() ? c.doj : todayISO();
+  const prev = c.stage; Object.assign(c, data); draw();
+  save("cand", id, data, (c.name || "Candidate") + " moved from " + prev + " to " + st.t, true)
+    .then(() => { toast((c.name || "Candidate") + " is now in " + st.t); if (stage === "Joined") confetti(); })
+    .catch(() => { c.stage = prev; draw(); });
+}
+
+/* ---------- drawer ---------- */
+function openDrawer(build){
+  const d = $("drawer"); d.replaceChildren(); build(d);
+  d.classList.add("on"); d.setAttribute("aria-hidden", "false"); $("scrim").classList.add("on");
+}
+function closeDrawer(){ $("drawer").classList.remove("on"); $("drawer").setAttribute("aria-hidden", "true"); $("scrim").classList.remove("on"); }
+$("scrim").onclick = () => { closeDrawer(); closeModal(); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); closeModal(); } });
+function dHead(d, av, title, sub, color){
+  const h = el("div", "dh"); h.style.setProperty("--c", color);
+  h.innerHTML = `<span class="av" style="background:${color}">${av}</span><div><h3>${esc(title)}</h3><p>${esc(sub)}</p></div>`;
+  const x = el("button", "x"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.innerHTML = IC.x; x.onclick = closeDrawer; h.append(x);
+  d.append(h);
+}
+function logFor(coll, id){
+  const ul = el("ul", "tl");
+  S.log.filter((l) => l.coll === coll && l.id === id).slice(0, 30).forEach((l) => { const li = el("li"); li.innerHTML = `${esc(l.what)}<small>${esc(l.by)} · ${new Date(l.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</small>`; ul.append(li); });
+  if (!ul.children.length) ul.append(el("li", "", "No changes recorded yet."));
+  return ul;
+}
+function field(lbl, name, val, type, opts, wide){
+  const l = el("label", wide ? "w2" : ""); l.append(document.createTextNode(lbl));
+  let i;
+  if (type === "select") { i = el("select"); (opts || []).forEach((o) => i.append(new Option(o || "Choose", o))); i.value = val || ""; }
+  else if (type === "area") { i = el("textarea"); i.value = val || ""; }
+  else { i = el("input"); i.type = type || "text"; i.value = val == null ? "" : val; if (type === "number") i.min = "1"; }
+  i.name = name; l.append(i); return l;
+}
+function formData(box){ const o = {}; box.querySelectorAll("[name]").forEach((i) => { o[i.name] = i.type === "number" ? (i.value === "" ? "" : +i.value) : i.value.trim(); }); return o; }
+
+function openReq(id){
+  const r = S.docs.req.find((x) => x.id === id); if (!r) return;
+  const color = r.status === "Requested" || r.status === "Sent back" ? "#7c5cff" : r.status === "Approved" ? "#3b7bf6" : "#8a93a6";
+  openDrawer((d) => {
+    dHead(d, IC.seat, (r.title || "Position") + ((+r.positions || 1) > 1 ? " × " + r.positions : ""), (r.dept || "") + " · " + r.status, color);
+    const b = el("div", "db");
+    if ((r.status === "Requested") && S.roles.approver) {
+      const s = el("div", "sec"); s.innerHTML = `<div class="note">${esc(r.raisedBy || "A head of department")} asked for this on ${fmtDY(r.requestedOn)}. Approve it to send it to HR for sourcing.</div>`;
+      const fb = el("div", "fbtns");
+      const ok = el("button", "btn btn-ok", "Approve"); ok.type = "button";
+      ok.onclick = () => save("req", r.id, { status: "Approved", approvedBy: S.me.name, approvedOn: todayISO() }, "Approved by " + S.me.name).then(() => { closeDrawer(); confetti(30); });
+      const back = el("button", "btn btn-line", "Send back"); back.type = "button";
+      back.onclick = () => { const w = prompt("What should the requester change?"); if (w) save("req", r.id, { status: "Sent back", decisionNote: w }, "Sent back: " + w).then(closeDrawer); };
+      const no = el("button", "btn btn-no", "Decline"); no.type = "button";
+      no.onclick = () => { const w = prompt("Why is it declined?"); if (w) save("req", r.id, { status: "Rejected", decisionNote: w, approvedBy: S.me.name, approvedOn: todayISO() }, "Declined: " + w).then(closeDrawer); };
+      fb.append(ok, back, no); s.append(fb); b.append(s);
+    }
+    if (r.status === "Sent back" && r.decisionNote) { const s = el("div", "sec"); s.innerHTML = `<div class="note"><b>Sent back:</b> ${esc(r.decisionNote)}</div>`; b.append(s); }
+    if (r.status === "Approved") {
+      const s = el("div", "sec"); s.innerHTML = "<h4>Candidates for this seat</h4>";
+      const counts = CAND_STAGES.map((k) => S.docs.cand.filter((c) => c.reqId === r.id && c.stage === k).length);
+      const mx = Math.max(1, ...counts);
+      const m = el("div", "mini");
+      CAND_STAGES.forEach((k, i) => { const st = STAGES.find((x) => x.k === k); const bar = el("i"); bar.style.setProperty("--c", st.c); bar.style.height = Math.max(8, counts[i] / mx * 40) + "px"; bar.title = st.t + ": " + counts[i]; bar.innerHTML = `<b>${counts[i] || ""}</b>`; m.append(bar); });
+      s.append(m);
+      const lg = el("div", "legend"); CAND_STAGES.forEach((k) => { const st = STAGES.find((x) => x.k === k); lg.innerHTML += `<span><i style="background:${st.cv}"></i>${st.t}</span>`; }); s.append(lg);
+      const ul = el("ul", "lst");
+      S.docs.cand.filter((c) => c.reqId === r.id).forEach((c) => { const li = el("li"); li.innerHTML = `<span class="av" style="background:${(STAGES.find((x) => x.k === c.stage) || { cv: "#8a93a6" }).cv}">${esc(initials(c.name))}</span><span>${esc(c.name)}</span><span class="r">${esc((STAGES.find((x) => x.k === c.stage) || OFF.find((x) => x.k === c.stage) || { t: c.stage }).t)}</span>`; li.style.cursor = "pointer"; li.onclick = () => openCand(c.id); ul.append(li); });
+      s.append(ul);
+      if (S.roles.hr) { const fb = el("div", "fbtns"); const a = el("button", "btn btn-ink btn-sm", "Add a candidate for this seat"); a.type = "button"; a.onclick = () => { closeDrawer(); candForm(null, r.id); }; fb.append(a); s.append(fb); }
+      b.append(s);
+    }
+    const s2 = el("div", "sec"); s2.innerHTML = "<h4>The request</h4>";
+    const kv = el("dl", "kv");
+    [["Seats", (+r.positions || 1) + (r.status === "Approved" ? " (" + reqFilled(r) + " filled)" : "")], ["Department", r.dept], ["Division", r.division], ["Collar", r.collar], ["Why", r.type + (r.replacing ? ", replacing " + r.replacing : "")], ["Location", r.location], ["Experience", r.exp], ["Skills", r.skills], ["Budget", r.budget], ["Needed by", fmtDY(r.needBy)], ["Priority", r.priority], ["Reason", r.reason], ["Raised by", (r.raisedBy || "") + (r.requestedOn ? " on " + fmtDY(r.requestedOn) : "")], ["Decision", r.approvedBy ? r.status + " by " + r.approvedBy + (r.approvedOn ? " on " + fmtDY(r.approvedOn) : "") : ""], ["Note", r.decisionNote]]
+      .filter(([, v]) => v).forEach(([k, v]) => { kv.append(el("dt", "", k), el("dd", "", String(v))); });
+    s2.append(kv); b.append(s2);
+    const mineEditable = r.raisedEmail === S.me.email && (r.status === "Requested" || r.status === "Sent back");
+    if (S.roles.hr || mineEditable) {
+      const fb = el("div", "fbtns");
+      const e = el("button", "btn btn-line btn-sm", "Edit request"); e.type = "button"; e.onclick = () => { closeDrawer(); reqForm(r); }; fb.append(e);
+      if (S.roles.hr && r.status === "Approved") {
+        const h = el("button", "btn btn-line btn-sm", "Put on hold"); h.type = "button"; h.onclick = () => { const w = prompt("Why on hold?"); if (w) save("req", r.id, { status: "On hold", decisionNote: w }, "Put on hold: " + w).then(closeDrawer); }; fb.append(h);
+        const c = el("button", "btn btn-line btn-sm", "Close the request"); c.type = "button"; c.onclick = () => { const w = prompt("Closing note (filled, cancelled, merged…)"); if (w) save("req", r.id, { status: "Closed", decisionNote: w, closedOn: todayISO() }, "Closed: " + w).then(closeDrawer); }; fb.append(c);
+      }
+      if (S.roles.hr && (r.status === "On hold" || r.status === "Closed")) { const o = el("button", "btn btn-line btn-sm", "Reopen"); o.type = "button"; o.onclick = () => save("req", r.id, { status: "Approved" }, "Reopened").then(closeDrawer); fb.append(o); }
+      if (mineEditable && r.status === "Sent back") { const o = el("button", "btn btn-ink btn-sm", "Send again for approval"); o.type = "button"; o.onclick = () => save("req", r.id, { status: "Requested" }, "Sent again for approval").then(closeDrawer); fb.append(o); }
+      b.append(fb);
+    }
+    const s3 = el("div", "sec"); s3.style.marginTop = "18px"; s3.innerHTML = "<h4>History</h4>"; s3.append(logFor("req", r.id)); b.append(s3);
+    d.append(b);
+  });
+}
+function openCand(id){
+  const c = S.docs.cand.find((x) => x.id === id); if (!c) return;
+  const st = STAGES.find((s) => s.k === c.stage) || OFF.find((o) => o.k === c.stage) || { t: c.stage, cv: "#8a93a6" };
+  const r = candReq(c) || {};
+  openDrawer((d) => {
+    dHead(d, esc(initials(c.name)), c.name || "Candidate", (c.title || r.title || "") + " · " + (st.t || c.stage), st.cv || st.c);
+    const b = el("div", "db");
+    if (S.roles.hr) {
+      const s = el("div", "sec"); s.innerHTML = "<h4>Move to</h4>";
+      const mv = el("div", "mv");
+      CAND_STAGES.map((k) => STAGES.find((x) => x.k === k)).concat(OFF.map((o) => ({ k: o.k, t: o.t, c: o.c }))).forEach((x) => {
+        const bt = el("button", c.stage === x.k ? "on" : ""); bt.type = "button"; bt.style.setProperty("--c", x.cv || x.c); bt.innerHTML = `<i></i>${esc(x.t)}`;
+        bt.onclick = () => {
+          if (c.stage === x.k) return;
+          let extra = {};
+          if (x.k === "Rejected" || x.k === "Withdrawn" || x.k === "On hold") { const w = prompt("Reason?"); if (!w) return; extra.reason = w; }
+          if (x.k === "Accepted") { const w = prompt("Joining date (YYYY-MM-DD)?", c.doj || ""); if (w === null) return; if (w) extra.doj = w; }
+          if (x.k === "Interview") { const w = prompt("Interview date (YYYY-MM-DD)?", c.interviewOn || todayISO()); if (w === null) return; if (w) extra.interviewOn = w; }
+          closeDrawer(); moveCand(c.id, x.k, extra);
+        };
+        mv.append(bt);
+      });
+      s.append(mv); b.append(s);
+    }
+    const s2 = el("div", "sec"); s2.innerHTML = "<h4>Details</h4>";
+    if (S.roles.hr) {
+      const fl = el("div", "fl");
+      fl.append(field("Name", "name", c.name), field("Phone", "phone", c.phone, "tel"), field("Source", "source", c.source, "select", [""].concat(SOURCES)),
+        field("Seat", "reqId", c.reqId, "select", [""].concat(S.docs.req.filter((x) => x.status === "Approved" || x.id === c.reqId).map((x) => x.id))),
+        field("Interview date", "interviewOn", c.interviewOn, "date"), field("Joining date", "doj", c.doj, "date"),
+        field("Current CTC", "ctcNow", c.ctcNow), field("Offered CTC", "ctcOffer", c.ctcOffer), field("Notes and feedback", "notes", c.notes, "area", null, true));
+      const sel = fl.querySelector('select[name="reqId"]'); [...sel.options].forEach((o) => { const rr = S.docs.req.find((x) => x.id === o.value); if (rr) o.text = (rr.title || "Seat") + " · " + (rr.dept || ""); else if (!o.value) o.text = "No seat linked"; });
+      s2.append(fl);
+      const fb = el("div", "fbtns"); const sv = el("button", "btn btn-ink btn-sm", "Save details"); sv.type = "button";
+      sv.onclick = () => { const data = formData(fl); const rr = S.docs.req.find((x) => x.id === data.reqId); if (rr) { data.title = rr.title; data.dept = rr.dept; data.collar = rr.collar; data.division = rr.division; } save("cand", c.id, data, "Details updated for " + (data.name || c.name)).then(closeDrawer); };
+      fb.append(sv); s2.append(fb);
+    } else {
+      const kv = el("dl", "kv");
+      [["Seat", r.title], ["Department", c.dept || r.dept], ["Source", c.source], ["Interview", fmtDY(c.interviewOn)], ["Joining", fmtDY(c.doj)], ["Reason", c.reason], ["Notes", c.notes]].filter(([, v]) => v).forEach(([k, v]) => kv.append(el("dt", "", k), el("dd", "", v)));
+      s2.append(kv);
+    }
+    b.append(s2);
+    if (c.reason) { const s = el("div", "sec"); s.innerHTML = `<div class="note"><b>Reason:</b> ${esc(c.reason)}</div>`; b.append(s); }
+    const s3 = el("div", "sec"); s3.innerHTML = "<h4>History</h4>"; s3.append(logFor("cand", c.id)); b.append(s3);
+    d.append(b);
+  });
+}
+
+/* ---------- modal forms ---------- */
+function openModal(){ $("modal").classList.add("on"); $("scrim").classList.add("on"); }
+function closeModal(){ $("modal").classList.remove("on"); if (!$("drawer").classList.contains("on")) $("scrim").classList.remove("on"); }
+$("modal").onclick = (e) => { if (e.target === $("modal")) closeModal(); };
+
+function chipPick(name, opts, val, onPick){
+  const w = el("div", "chips"); w.dataset.name = name; w.dataset.val = val || "";
+  opts.forEach((o) => { const b = el("button", o === val ? "on" : "", o); b.type = "button"; b.onclick = () => { w.dataset.val = o; w.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); if (onPick) onPick(o); }; w.append(b); });
+  return w;
+}
+function reqForm(r){
+  r = r || {};
+  const edit = !!r.id;
+  const st = { step: 0, d: Object.assign({ positions: 1, collar: "White collar", type: "New position", priority: "Normal", location: co === "PSPL" ? "Thane" : "Thane" }, r) };
+  const box = $("mbox");
+  const deptOpts = [...new Set(S.docs.req.map((x) => x.dept).concat((S.hr && S.hr.byDept || []).map((x) => x.d)).filter(Boolean))].sort();
+  const steps = [
+    { h: "What role do you need?", f: () => {
+      const fl = el("div", "fl");
+      fl.append(field("Role or designation", "title", st.d.title, "text", null, true));
+      const dl = field("Department", "dept", st.d.dept, "text"); const inp = dl.querySelector("input"); inp.setAttribute("list", "deptl"); const dlst = el("datalist"); dlst.id = "deptl"; deptOpts.forEach((x) => dlst.append(new Option(x))); dl.append(dlst); fl.append(dl);
+      fl.append(field("How many people", "positions", st.d.positions, "number"));
+      if (co === "PMT") fl.append(field("Division", "division", st.d.division, "select", ["", "Machine Tools", "Components", "Common"]));
+      fl.append(field("Location", "location", st.d.location));
+      const c = el("label", "w2"); c.append(document.createTextNode("Kind of role")); c.append(chipPick("collar", ["White collar", "Blue collar"], st.d.collar)); fl.append(c);
+      return fl; } },
+    { h: "Why do you need them?", f: () => {
+      const fl = el("div", "fl");
+      const c = el("label", "w2"); c.append(document.createTextNode("This is a"));
+      const rep = field("Replacing whom", "replacing", st.d.replacing, "text", null, true);
+      rep.style.display = st.d.type === "Replacement" ? "" : "none";
+      c.append(chipPick("type", ["New position", "Replacement"], st.d.type, (v) => { rep.style.display = v === "Replacement" ? "" : "none"; }));
+      fl.append(c, rep, field("What will they do, and why now", "reason", st.d.reason, "area", null, true));
+      return fl; } },
+    { h: "Who is the right person?", f: () => {
+      const fl = el("div", "fl");
+      fl.append(field("Experience", "exp", st.d.exp, "text"), field("Salary budget (optional)", "budget", st.d.budget, "text"),
+        field("Key skills", "skills", st.d.skills, "area", null, true), field("Needed by", "needBy", st.d.needBy, "date"));
+      const c = el("label"); c.append(document.createTextNode("Priority")); c.append(chipPick("priority", PRIOS, st.d.priority)); fl.append(c);
+      return fl; } }
+  ];
+  const collect = () => { const mb = box.querySelector(".mb"); Object.assign(st.d, formData(mb)); mb.querySelectorAll(".chips[data-name]").forEach((w) => { st.d[w.dataset.name] = w.dataset.val; }); };
+  const render = () => {
+    box.replaceChildren();
+    const h = el("div", "mh"); h.innerHTML = `<span class="ill">${IC.ask}</span><div><h3>${edit ? "Edit the request" : "Request a hire"}</h3><p>${edit ? "Change what's needed and save." : "Three quick steps. It goes to a Director for approval, then to HR."}</p></div>`;
+    const x = el("button", "x"); x.type = "button"; x.innerHTML = IC.x; x.onclick = closeModal; h.append(x); box.append(h);
+    const sp = el("div", "steps"); steps.forEach((s, i) => { const b = el("i", i <= st.step ? "on" : ""); b.append(el("b")); sp.append(b); }); box.append(sp);
+    const mb = el("div", "mb"); mb.append(el("h4", "", (st.step + 1) + ". " + steps[st.step].h), steps[st.step].f()); box.append(mb);
+    const mf = el("div", "mf");
+    const back = el("button", "btn btn-line", st.step ? "Back" : "Cancel"); back.type = "button"; back.onclick = () => { if (!st.step) return closeModal(); collect(); st.step--; render(); };
+    const next = el("button", "btn btn-ink", st.step < steps.length - 1 ? "Next" : edit ? "Save" : "Send for approval"); next.type = "button";
+    next.onclick = async () => {
+      collect();
+      if (st.step === 0 && (!st.d.title || !st.d.dept)) { toast("Add the role and the department.", true); return; }
+      if (st.step === 1 && !st.d.reason) { toast("Say in a line why the role is needed.", true); return; }
+      if (st.step < steps.length - 1) { st.step++; render(); return; }
+      next.disabled = true; next.textContent = "Sending…";
+      const data = Object.assign({}, st.d); delete data.id; Object.keys(data).forEach((k) => { if (k.charAt(0) === "_") delete data[k]; });
+      data.positions = Math.max(1, +data.positions || 1);
+      if (!edit) { data.requestedOn = todayISO(); data.status = "Requested"; data.raisedBy = S.me.name; data.raisedEmail = S.me.email; }
+      try {
+        await save("req", r.id || "", data, edit ? "Request edited" : "New request: " + data.title + " for " + data.dept, true);
+        if (edit) { closeModal(); toast("Request saved"); return; }
+        box.replaceChildren();
+        const dn = el("div", "done"); dn.innerHTML = `<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Sent for approval</h3><p>${esc(data.title)} for ${esc(data.dept)} is now on the road. A Director approves it, then HR starts finding people. You can follow it here.</p>`;
+        const fb = el("div", "fbtns"); fb.style.justifyContent = "center"; const ok = el("button", "btn btn-ink", "Done"); ok.type = "button"; ok.onclick = closeModal; fb.append(ok); dn.append(fb);
+        box.append(dn); confetti(40);
+      } catch (e) { next.disabled = false; next.textContent = "Try again"; }
+    };
+    mf.append(back, next); box.append(mf);
+    setTimeout(() => { const f = box.querySelector(".mb input, .mb textarea"); if (f) f.focus(); }, 350);
+  };
+  render(); openModal();
+}
+function candForm(c, reqId){
+  c = c || {};
+  const box = $("mbox"); box.replaceChildren();
+  const h = el("div", "mh"); h.innerHTML = `<span class="ill" style="background:linear-gradient(135deg,var(--s3),var(--s4))">${IC.seat}</span><div><h3>Add a candidate</h3><p>They start in Screening. Drag them along the road as things move.</p></div>`;
+  const x = el("button", "x"); x.type = "button"; x.innerHTML = IC.x; x.onclick = closeModal; h.append(x); box.append(h);
+  const mb = el("div", "mb");
+  const fl = el("div", "fl");
+  const seats = S.docs.req.filter((r) => r.status === "Approved");
+  fl.append(field("Name", "name", c.name, "text", null, true), field("Phone", "phone", c.phone, "tel"));
+  const sl = field("For which seat", "reqId", reqId || c.reqId || "", "select", [""].concat(seats.map((r) => r.id)));
+  [...sl.querySelector("select").options].forEach((o) => { const rr = seats.find((r) => r.id === o.value); o.text = rr ? (rr.title || "Seat") + " · " + (rr.dept || "") : "Choose a seat"; });
+  fl.append(sl);
+  const src = el("label", "w2"); src.append(document.createTextNode("Where did they come from")); src.append(chipPick("source", SOURCES, c.source || "")); fl.append(src);
+  fl.append(field("Notes", "notes", c.notes, "area", null, true));
+  mb.append(fl); box.append(mb);
+  const mf = el("div", "mf");
+  const cancel = el("button", "btn btn-line", "Cancel"); cancel.type = "button"; cancel.onclick = closeModal;
+  const ok = el("button", "btn btn-ink", "Add to the road"); ok.type = "button";
+  ok.onclick = async () => {
+    const d = formData(mb); d.source = mb.querySelector('.chips[data-name="source"]').dataset.val;
+    if (!d.name) { toast("Add the candidate's name.", true); return; }
+    if (!d.reqId) { toast("Pick the seat they are for.", true); return; }
+    const rr = seats.find((r) => r.id === d.reqId); if (rr) { d.title = rr.title; d.dept = rr.dept; d.collar = rr.collar; d.division = rr.division; }
+    d.stage = "Screening"; d.stageOn = todayISO(); d.createdOn = todayISO();
+    ok.disabled = true; ok.textContent = "Adding…";
+    try { await save("cand", "", d, d.name + " added for " + (d.title || "a seat")); closeModal(); } catch (e) { ok.disabled = false; ok.textContent = "Try again"; }
+  };
+  mf.append(cancel, ok); box.append(mf);
+  openModal();
+  setTimeout(() => { const f = box.querySelector("input"); if (f) f.focus(); }, 350);
+}
+
+/* ---------- status page ---------- */
+function kpi(label, v, hint, color, icon){
+  const k = el("div", "kpi"); k.style.setProperty("--c", color);
+  k.innerHTML = `<div class="l">${icon || ""}${esc(label)}</div><div class="v" data-to="${typeof v === "number" ? v : ""}">${typeof v === "number" ? 0 : esc(v)}</div><div class="h">${esc(hint || "")}</div>`;
+  return k;
+}
+function countUp(root){
+  root.querySelectorAll(".v[data-to]").forEach((v) => { const to = +v.dataset.to; if (isNaN(to) || v.dataset.to === "") return; const t0 = performance.now(); const step = (t) => { const p = Math.min(1, (t - t0) / 700); v.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN"); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+}
+function donut(parts, size){
+  const T = parts.reduce((a, p) => a + p.v, 0) || 1, R = size / 2 - 6, r = R - 22, c = size / 2;
+  let a0 = -Math.PI / 2, h = "";
+  parts.forEach((p) => { if (!p.v) return; const a1 = a0 + p.v / T * 2 * Math.PI - 0.0001, L = a1 - a0 > Math.PI ? 1 : 0, P = (a, rr) => [c + rr * Math.cos(a), c + rr * Math.sin(a)]; const [x0, y0] = P(a0, R), [x1, y1] = P(a1, R), [x2, y2] = P(a1, r), [x3, y3] = P(a0, r); h += `<path d="M${x0},${y0}A${R},${R} 0 ${L} 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 ${L} 0 ${x3},${y3}Z" fill="${p.c}" stroke="#fff" stroke-width="2"><title>${esc(p.t)}: ${p.v}</title></path>`; a0 = a1 + 0.0001; });
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img">${h}<text x="${c}" y="${c + 2}" text-anchor="middle" font-size="26" font-weight="700" fill="#14213d" font-family="Source Serif 4,Georgia,serif">${T === 1 && !parts.some((p) => p.v) ? 0 : T}</text><text x="${c}" y="${c + 20}" text-anchor="middle" font-size="11" fill="#5b6478">total</text></svg>`;
+}
+function joinsExits(months){
+  const W = 640, H = 230, pl = 34, pr = 10, top = 18, mid = 120, bot = 200;
+  const mx = Math.max(4, ...months.map((m) => Math.max(m.join, m.exit)));
+  const bw = (W - pl - pr) / months.length, sc = (v) => v / mx * (mid - top - 6);
+  let g = `<line x1="${pl}" x2="${W - pr}" y1="${mid}" y2="${mid}" stroke="#c8cedb"/>`;
+  months.forEach((m, i) => {
+    const x = pl + i * bw + bw * 0.18, w = bw * 0.64, hj = sc(m.join), he = sc(m.exit);
+    const lab = new Date(m.m + "-01T00:00:00").toLocaleDateString("en-IN", { month: "short" });
+    g += `<rect x="${x}" y="${mid - hj}" width="${w}" height="${hj}" rx="5" fill="#2fb344"><title>${lab}: ${m.join} joined</title></rect>`;
+    g += `<rect x="${x}" y="${mid}" width="${w}" height="${he}" rx="5" fill="#c8364b" opacity=".85"><title>${lab}: ${m.exit} left</title></rect>`;
+    if (m.join) g += `<text x="${x + w / 2}" y="${mid - hj - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#1f8a4c">${m.join}</text>`;
+    if (m.exit) g += `<text x="${x + w / 2}" y="${mid + he + 13}" text-anchor="middle" font-size="11" font-weight="700" fill="#c8364b">${m.exit}</text>`;
+    g += `<text x="${x + w / 2}" y="${bot + 22}" text-anchor="middle" font-size="11" fill="#5b6478">${lab}</text>`;
+  });
+  g += `<text x="${pl - 6}" y="${top + 8}" text-anchor="end" font-size="10" fill="#5b6478">in</text><text x="${pl - 6}" y="${bot - 4}" text-anchor="end" font-size="10" fill="#5b6478">out</text>`;
+  return `<svg viewBox="0 0 ${W} ${H + 6}" width="100%" role="img" aria-label="Joins and exits by month">${g}</svg>`;
+}
+function drawStatus(){
+  const pg = $("pg-status"); pg.replaceChildren();
+  const reqs = S.docs.req.filter((r) => matches(r, false)), cands = S.docs.cand.filter((c) => matches(c, true));
+  pg.append(filterBar());
+  const approved = reqs.filter((r) => r.status === "Approved");
+  const seatsOpen = approved.reduce((a, r) => a + reqOpen(r), 0);
+  const waiting = reqs.filter((r) => r.status === "Requested").length;
+  const inPlay = cands.filter((c) => ["Screening", "Interview", "Selected", "Offer", "Accepted"].includes(c.stage)).length;
+  const joined = cands.filter((c) => c.stage === "Joined" && (c.joinedOn || c.doj || "") >= "2026-04-01");
+  const ttf = joined.map((c) => { const r = candReq(c); return r ? dayN(r.approvedOn || r.requestedOn, c.joinedOn || c.doj) : null; }).filter((x) => x != null && x >= 0);
+  const avgTTF = ttf.length ? Math.round(ttf.reduce((a, b) => a + b, 0) / ttf.length) : "–";
+  const offers = cands.filter((c) => ["Offer", "Accepted", "Joined"].includes(c.stage) || (c.stage === "Withdrawn" && c.offerOn));
+  const accepted = cands.filter((c) => ["Accepted", "Joined"].includes(c.stage));
+  const acc = offers.length ? Math.round(accepted.length / offers.length * 100) + "%" : "–";
+  const k = el("div", "kpis");
+  k.append(kpi("Seats open", seatsOpen, approved.length + " approved request" + (approved.length === 1 ? "" : "s"), "#3b7bf6", IC.seat.replace("<svg", '<svg width="15" height="15"')),
+    kpi("Waiting for approval", waiting, waiting ? "A Director needs to decide" : "Nothing waiting", "#7c5cff", IC.ask.replace("<svg", '<svg width="15" height="15"')),
+    kpi("Candidates on the road", inPlay, "Screening to joining", "#10a37f", IC.talk.replace("<svg", '<svg width="15" height="15"')),
+    kpi("Joined this year", joined.length, "Through this board", "#d4a017", IC.rocket.replace("<svg", '<svg width="15" height="15"')),
+    kpi("Days to fill", avgTTF, "Approval to joining, average", "#f0742c", IC.clock.replace("<svg", '<svg width="15" height="15"')),
+    kpi("Offers accepted", acc, offers.length + " offer" + (offers.length === 1 ? "" : "s") + " made", "#e8a317", IC.mail.replace("<svg", '<svg width="15" height="15"')));
+  pg.append(k);
+  const g = el("div", "grid");
+
+  /* funnel */
+  const reached = (k2) => cands.filter((c) => { const order = CAND_STAGES.indexOf(c.stage); if (order >= CAND_STAGES.indexOf(k2)) return true; if (OFF.some((o) => o.k === c.stage)) { const was = c.lastStage || (c.offerOn ? "Offer" : c.interviewOn ? "Interview" : "Screening"); return CAND_STAGES.indexOf(was) >= CAND_STAGES.indexOf(k2); } return false; }).length;
+  const p1 = el("div", "panel g7"); p1.innerHTML = `<h3>How far candidates get</h3><p class="ps">Everyone who has been on the road, by the furthest stop they reached. The drop between bars is where people fall away.</p>`;
+  const fn = el("div", "funnel"); const top = Math.max(1, reached("Screening"));
+  CAND_STAGES.forEach((k2) => { const st = STAGES.find((x) => x.k === k2), n = reached(k2); const r = el("div", "fr"); r.innerHTML = `<span>${st.t}</span><span class="bar"><i style="--c:${st.cv};width:0"></i><b>${n}</b></span><span class="n">${Math.round(n / top * 100)}%</span>`; fn.append(r); setTimeout(() => { r.querySelector("i").style.width = Math.max(n ? 6 : 0, n / top * 100) + "%"; }, 60); });
+  p1.append(fn); g.append(p1);
+
+  /* sources */
+  const p2 = el("div", "panel g5"); p2.innerHTML = `<h3>Where candidates come from</h3><p class="ps">Every candidate added, by source.</p>`;
+  const PAL = ["#3b7bf6", "#10a37f", "#e8a317", "#7c5cff", "#f0742c", "#0ea5c6", "#c8364b", "#2fb344", "#8a93a6"];
+  const bySrc = {}; cands.forEach((c) => { const s2 = c.source || "Not recorded"; bySrc[s2] = (bySrc[s2] || 0) + 1; });
+  const parts = Object.entries(bySrc).sort((a, b) => b[1] - a[1]).map(([t, v], i) => ({ t, v, c: PAL[i % PAL.length] }));
+  const wrap = el("div"); wrap.style.cssText = "display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center";
+  wrap.innerHTML = donut(parts, 170);
+  const lg = el("div", "hb"); parts.forEach((p) => { const r = el("div"); r.style.cssText = "display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0;border-bottom:1px solid var(--line)"; r.innerHTML = `<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${p.c};margin-right:7px"></i>${esc(p.t)}</span><b>${p.v}</b>`; lg.append(r); });
+  if (!parts.length) lg.append(el("div", "empty", "No candidates yet."));
+  wrap.append(lg); p2.append(wrap); g.append(p2);
+
+  /* open seats by department */
+  const p3 = el("div", "panel g6"); p3.innerHTML = `<h3>Open seats by department</h3><p class="ps">Approved seats not yet filled, and requests still waiting for approval.</p>`;
+  const byD = {}; reqs.forEach((r) => { const d = r.dept || "Not set"; byD[d] = byD[d] || { open: 0, wait: 0, white: 0, blue: 0 }; if (r.status === "Approved") { byD[d].open += reqOpen(r); byD[d][r.collar === "Blue collar" ? "blue" : "white"] += reqOpen(r); } if (r.status === "Requested") byD[d].wait += +r.positions || 1; });
+  const rows = Object.entries(byD).filter(([, v]) => v.open || v.wait).sort((a, b) => (b[1].open + b[1].wait) - (a[1].open + a[1].wait));
+  const mx = Math.max(1, ...rows.map(([, v]) => v.open + v.wait));
+  const hb = el("div", "hb");
+  rows.forEach(([d, v]) => { const r = el("div", "hbr"); r.innerHTML = `<span title="${esc(d)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d)}</span><span class="bar"><i style="width:0;background:#3b7bf6" data-w="${v.white / mx * 100}"></i><i style="width:0;background:#e8a317" data-w="${v.blue / mx * 100}"></i><i style="width:0;background:#cbbdff" data-w="${v.wait / mx * 100}"></i></span><span class="n">${v.open + v.wait}</span>`; hb.append(r); });
+  if (!rows.length) hb.append(el("div", "empty", "No open seats."));
+  setTimeout(() => hb.querySelectorAll("i[data-w]").forEach((i) => { i.style.width = i.dataset.w + "%"; }), 60);
+  p3.append(hb);
+  p3.insertAdjacentHTML("beforeend", '<div class="legend"><span><i style="background:#3b7bf6"></i>White collar open</span><span><i style="background:#e8a317"></i>Blue collar open</span><span><i style="background:#cbbdff"></i>Waiting for approval</span></div>');
+  g.append(p3);
+
+  /* ageing */
+  const p4 = el("div", "panel g6"); p4.innerHTML = `<h3>How long seats have been open</h3><p class="ps">Days since approval for every open seat. Red ones are past their need-by date.</p>`;
+  const B = [["0 to 15 days", 0, 15, "#2fb344"], ["16 to 30 days", 16, 30, "#e8a317"], ["31 to 60 days", 31, 60, "#f0742c"], ["Over 60 days", 61, 1e9, "#c8364b"]];
+  const ages = approved.filter((r) => reqOpen(r) > 0).map((r) => ({ d: dayN(r.approvedOn || r.requestedOn, todayISO()) || 0, n: reqOpen(r), late: r.needBy && r.needBy < todayISO() }));
+  const amx = Math.max(1, ...B.map((b) => ages.filter((a) => a.d >= b[1] && a.d <= b[2]).reduce((s, a) => s + a.n, 0)));
+  const ab = el("div", "hb");
+  B.forEach((b) => { const n = ages.filter((a) => a.d >= b[1] && a.d <= b[2]).reduce((s, a) => s + a.n, 0); const r = el("div", "hbr"); r.innerHTML = `<span>${b[0]}</span><span class="bar"><i style="width:0;background:${b[3]}" data-w="${n / amx * 100}"></i></span><span class="n">${n}</span>`; ab.append(r); });
+  setTimeout(() => ab.querySelectorAll("i[data-w]").forEach((i) => { i.style.width = i.dataset.w + "%"; }), 60);
+  p4.append(ab);
+  const late = ages.filter((a) => a.late).reduce((s, a) => s + a.n, 0);
+  p4.insertAdjacentHTML("beforeend", `<p class="ps" style="margin-top:12px">${late ? late + " seat" + (late === 1 ? " is" : "s are") + " past the date the department needed them." : "No seat is past its need-by date."}</p>`);
+  g.append(p4);
+
+  /* ERPNext */
+  const h = S.hr;
+  if (h) {
+    const p5 = el("div", "panel g8");
+    p5.innerHTML = `<h3>Joins and exits this year <span class="erp"><i></i>ERPNext</span></h3><p class="ps">${esc(CO_NAME[co])} employees who joined (up) and left (down) each month since April, from the ERPNext employee list as of ${esc(fmtDY(h.at))}.</p>` + joinsExits(h.months);
+    g.append(p5);
+    const p6 = el("div", "panel g4");
+    p6.innerHTML = `<h3>People today <span class="erp"><i></i>ERPNext</span></h3><p class="ps">Active employees and this year's movement.</p>`;
+    const kk = el("div"); kk.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:10px";
+    [["Active now", h.active.total, "#14213d"], ["On roll", h.active.roll, "#3b7bf6"], ["Contract", h.active.contract, "#e8a317"], ["Joined since Apr", h.joinsFY, "#2fb344"], ["Left since Apr", h.exitsFY, "#c8364b"], ["Left within 90 days", h.earlyExits, "#f0742c"]].forEach(([t, v, c]) => { const b2 = el("div"); b2.style.cssText = "border:1px solid var(--line);border-radius:12px;padding:9px 11px"; b2.innerHTML = `<div style="font-size:11.5px;color:var(--mut);font-weight:600">${t}</div><div style="font-family:var(--serif);font-size:24px;font-weight:600;color:${c}">${v}</div>`; kk.append(b2); });
+    p6.append(kk);
+    if (h.attritionPct != null) p6.insertAdjacentHTML("beforeend", `<p class="ps" style="margin-top:10px">Attrition since April: <b>${h.attritionPct}%</b> of the average headcount.</p>`);
+    g.append(p6);
+    const p7 = el("div", "panel g6"); p7.innerHTML = `<h3>Headcount by department <span class="erp"><i></i>ERPNext</span></h3><p class="ps">Active employees on roll and on contract.</p>`;
+    const hb2 = el("div", "hb"); const dmx = Math.max(1, ...h.byDept.map((d) => d.n));
+    h.byDept.slice(0, 16).forEach((d) => { const r = el("div", "hbr"); r.innerHTML = `<span title="${esc(d.d)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.d)}</span><span class="bar"><i style="width:0;background:#3b7bf6" data-w="${d.roll / dmx * 100}"></i><i style="width:0;background:#e8a317" data-w="${d.contract / dmx * 100}"></i></span><span class="n">${d.n}</span>`; hb2.append(r); });
+    setTimeout(() => hb2.querySelectorAll("i[data-w]").forEach((i) => { i.style.width = i.dataset.w + "%"; }), 60);
+    p7.append(hb2); p7.insertAdjacentHTML("beforeend", '<div class="legend"><span><i style="background:#3b7bf6"></i>On roll</span><span><i style="background:#e8a317"></i>Contract</span></div>');
+    g.append(p7);
+    const p8 = el("div", "panel g6"); p8.innerHTML = `<h3>Recent joiners <span class="erp"><i></i>ERPNext</span></h3><p class="ps">The latest people added in ERPNext this year.</p>`;
+    const ul = el("ul", "lst");
+    h.joiners.slice(0, 9).forEach((p) => { const li = el("li"); li.innerHTML = `<span class="av" style="background:${p.left ? "#8a93a6" : "#2fb344"}">${esc(initials(p.name))}</span><span><b style="font-weight:600">${esc(p.name)}</b><br><span style="color:var(--mut);font-size:12px">${esc(p.desig || "")}${p.dept ? " · " + esc(p.dept) : ""}</span></span><span class="r">${fmtD(p.doj)}${p.left ? " · left" : ""}</span>`; ul.append(li); });
+    p8.append(ul); g.append(p8);
+  } else {
+    const p5 = el("div", "panel g12"); p5.innerHTML = `<h3>Joins and exits <span class="erp"><i></i>ERPNext</span></h3><p class="ps">The ERPNext employee figures arrive with the evening refresh at 7:15 pm.</p>`; g.append(p5);
+  }
+  pg.append(g);
+  countUp(pg);
+}
+
+/* ---------- history ---------- */
+function drawHistory(){
+  const pg = $("pg-history"); pg.replaceChildren();
+  const p = el("div", "panel hist"); p.innerHTML = `<h3>Everything that happened</h3><p class="ps">Every request, approval and move on this board, newest first.</p>`;
+  const ul = el("ul", "tl");
+  S.log.forEach((l) => { const li = el("li"); li.innerHTML = `<b>${esc(l.what)}</b><small>${esc(l.by)} · ${new Date(l.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</small>`; if (l.id) { li.style.cursor = "pointer"; li.onclick = () => (l.coll === "req" ? openReq(l.id) : openCand(l.id)); } ul.append(li); });
+  if (!ul.children.length) ul.append(el("li", "", "Nothing yet."));
+  p.append(ul); pg.append(p);
+}
+
+function draw(){
+  if (S.page === "flow") drawFlow(); else if (S.page === "status") drawStatus(); else drawHistory();
+}
+document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
+  S.page = b.dataset.p; document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".pg").forEach((p) => p.classList.toggle("on", p.id === "pg-" + S.page)); draw();
+  try { history.replaceState(null, "", "#" + S.page); } catch (e) {}
+});
+
+/* ---------- confetti ---------- */
+function confetti(n){
+  const cv = $("confetti"), cx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const C = ["#f3d36b", "#e2b440", "#3b7bf6", "#10a37f", "#7c5cff", "#f0742c", "#2fb344"];
+  const P = Array.from({ length: n || 90 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 12 - 4, s: Math.random() * 7 + 4, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: C[Math.floor(Math.random() * C.length)] }));
+  let t0 = performance.now();
+  (function f(t){ cx.clearRect(0, 0, cv.width, cv.height); P.forEach((p) => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); }); if (t - t0 < 2200) requestAnimationFrame(f); else cx.clearRect(0, 0, cv.width, cv.height); })(t0);
+}
+
+/* ---------- import (admins) ---------- */
+const norm = (s) => String(s || "").trim().replace(/\s+/g, " ");
+const title = (s) => norm(s).toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+function toISO(s){
+  s = norm(s).replace(/\s+/g, ""); if (!s) return "";
+  let m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})$/.exec(s);
+  if (m) { const y = m[3].length === 2 ? "20" + m[3] : m[3]; return y + "-" + m[2].padStart(2, "0") + "-" + m[1].padStart(2, "0"); }
+  m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); if (m) return m[0];
+  const t = Date.parse(s); return isNaN(t) ? "" : new Date(t + 5.5 * 36e5).toISOString().slice(0, 10);
+}
+const BLUE = /operator|helper|fitter|technician|welder|machinist|wireman|electrician|assembler|grinder|turner|painter|driver|loader|worker|trainee operator|setter|cnc|vmc|hmc|lathe|packer|labour/i;
+function collarOf(staff, des){ if (/team ?lease|blue|worker/i.test(staff || "")) return "Blue collar"; if (/staff|white/i.test(staff || "")) return /operator|helper|fitter|technician|welder/i.test(des) && !/data/i.test(des) ? "Blue collar" : "White collar"; return BLUE.test(des || "") && !/data|computer|office/i.test(des || "") ? "Blue collar" : "White collar"; }
+function srcName(s){
+  const t = norm(s).toUpperCase(); if (!t) return "";
+  if (/INTERNAL|REFER/.test(t)) return "Internal referral";
+  if (/DIRECT/.test(t)) return "Direct";
+  if (/PEARL/.test(t)) return "Pearl Consultancy";
+  if (/^R\.?G/.test(t)) return "RG HR Solutions";
+  if (/ABC LINE/.test(t)) return "ABC Lines";
+  if (/ITI|NTTF|COLLEGE/.test(t)) return "ITI and colleges";
+  if (/INDEED/.test(t)) return "Indeed";
+  if (/NAUKRI/.test(t)) return "Naukri";
+  if (/WORK ?INDIA/.test(t)) return "WorkIndia";
+  if (/LINKED/.test(t)) return "LinkedIn";
+  if (/CONSULT|SOURCEMIND|INTEEGRITY|INTEGRITY|ARMOR/.test(t)) return "Other consultants";
+  return "Personal contacts";
+}
+const nameKey = (n) => String(n || "").toUpperCase().replace(/[^A-Z ]/g, " ").split(/\s+/).filter((w) => w.length > 1);
+function erpMatch(name){
+  const a = nameKey(name); if (a.length < 2 || !S.hr || !S.hr.joiners) return null;
+  return S.hr.joiners.find((p) => { const b = nameKey(p.name); const hit = a.filter((w) => b.includes(w)).length; return hit >= 2 && b[0] === a[0]; }) || null;
+}
+function mapSheet(tabs){
+  const out = { req: [], cand: [], notes: [] }, seen = {};
+  const key = (t, d) => (norm(t) + "|" + norm(d)).toLowerCase();
+  const hid = (s) => "I" + Math.abs([...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)).toString(36);
+  tabs.forEach((tab) => {
+    const v = tab.values || []; if (!v.length) return;
+    let hi = v.findIndex((r) => r.some((c) => /applicant|candidate/i.test(c)) && r.some((c) => /designation|position|post/i.test(c)));
+    if (hi >= 0) {
+      const H = v[hi].map((h) => norm(h).toLowerCase());
+      const col = (re) => H.findIndex((h) => re.test(h));
+      const ci = { req: col(/requisition|request/), type: col(/replacement|new position/), name: col(/applicant|candidate name|^name/), des: col(/designation|position|post/), dept: col(/department|dept/), staff: col(/^staff|collar|category/), loc: col(/location/), st: col(/^status/), why: col(/reason|remark/), src: col(/source/), tdoj: col(/tentative/), iv: col(/interview/), close: col(/closing/), doj: col(/date of joining|^doj|joining date/), fb: col(/comment|feedback/) };
+      v.slice(hi + 1).forEach((r) => {
+        const name = norm(r[ci.name]); if (!name) return;
+        const des = title(r[ci.des]) || "Not given", dept = ci.dept >= 0 ? title(r[ci.dept]) : des;
+        const type = /new/i.test(r[ci.type] || "") ? "New position" : /replac/i.test(r[ci.type] || "") ? "Replacement" : "";
+        const k = key(des, dept);
+        if (!seen[k]) { seen[k] = { id: hid(co + k), title: des, dept, type, location: title(r[ci.loc]) || "", collar: collarOf(r[ci.staff], des), positions: 1, status: "Approved", requestedOn: toISO(r[ci.req]), approvedOn: toISO(r[ci.req]), raisedBy: "Imported", reason: "Imported from the old recruitment sheet (" + tab.name + ")", source: "import" }; out.req.push(seen[k]); }
+        else if (toISO(r[ci.req]) && (!seen[k].requestedOn || toISO(r[ci.req]) < seen[k].requestedOn)) { seen[k].requestedOn = seen[k].approvedOn = toISO(r[ci.req]); }
+        const raw = norm(r[ci.st]).toUpperCase(), doj = toISO(r[ci.doj]) || "", tdoj = toISO(r[ci.tdoj]) || "", iv = toISO(r[ci.iv]) || "";
+        let stage = iv ? "Interview" : "Screening";
+        if (/REJECT|NOT SELECT|UNFIT|NOT SUIT/.test(raw)) stage = "Rejected";
+        else if (/REFUSE|DROP|WITHDRAW|NOT JOIN|BACK ?OUT|DECLIN|NOT APPEAR|NOT CONDUCT/.test(raw)) stage = "Withdrawn";
+        else if (/HOLD/.test(raw)) stage = "On hold";
+        else if (/JOINED/.test(raw) || (/SELECT|ACCEPT/.test(raw) && doj && doj <= todayISO())) stage = "Joined";
+        else if (/ACCEPT/.test(raw) || (/SELECT/.test(raw) && (doj || tdoj))) stage = "Accepted";
+        else if (/OFFER/.test(raw)) stage = "Offer";
+        else if (/SELECT/.test(raw)) stage = "Selected";
+        let why = stage === "Rejected" || stage === "On hold" || stage === "Withdrawn" ? norm(r[ci.why]) || title(raw) : "";
+        const emp = ["Selected", "Offer", "Accepted"].includes(stage) ? erpMatch(name) : null;
+        if (emp) { stage = "Joined"; }
+        const last = toISO(r[ci.close]) || iv || toISO(r[ci.req]);
+        if (!emp && ["Screening", "Interview", "Selected", "Offer", "Accepted"].includes(stage) && (!last || dayN(last, todayISO()) > 45)) { why = "Imported as " + (raw ? title(raw) : "no status") + (last ? ", last date " + fmtDY(last) : ", no date") + ". Check and move it on, or close it."; stage = "On hold"; }
+        out.cand.push({ id: hid(co + tab.name + name + des), name: title(name), reqId: seen[k].id, title: des, dept, collar: seen[k].collar, stage, source: srcName(r[ci.src]), sourceDetail: title(r[ci.src]) || "", interviewOn: iv, doj: emp ? emp.doj : doj || tdoj, joinedOn: stage === "Joined" ? (emp ? emp.doj : doj) : "", erpId: emp ? emp.id : "", reason: why, notes: [norm(r[ci.why]), norm(r[ci.fb]), emp ? "Found in ERPNext as " + emp.id + ", joined " + fmtDY(emp.doj) : ""].filter(Boolean).join(" · "), stageOn: emp ? emp.doj : last || todayISO(), lastStage: /ACCEPT/.test(raw) ? "Accepted" : /SELECT/.test(raw) ? "Selected" : iv ? "Interview" : "Screening", offerOn: /ACCEPT/.test(raw) ? last : "", createdOn: toISO(r[ci.req]) || "", origin: "import" });
+      });
+      out.req.forEach((q) => {
+        if (q.source !== "import" || q.filledPrev != null) return;
+        const cs = out.cand.filter((c) => c.reqId === q.id);
+        const act = cs.filter((c) => ["Screening", "Interview", "Selected", "Offer", "Accepted"].includes(c.stage)).length;
+        const won = cs.filter((c) => ["Selected", "Offer", "Accepted", "Joined"].includes(c.stage)).length;
+        q.positions = Math.max(1, won);
+        q.status = act ? "Approved" : "Closed";
+        if (!act) q.decisionNote = "Imported: nobody is still in progress for this role";
+        q.lastOn = cs.map((c) => c.stageOn).sort().pop() || "";
+      });
+      return;
+    }
+    hi = v.findIndex((r) => r.some((c) => /^\s*(department|dept)/i.test(c)) && r.some((c) => /open/i.test(c)));
+    if (hi >= 0) {
+      const H = v[hi].map((h) => norm(h).toLowerCase());
+      const cD = H.findIndex((h) => /department|dept/.test(h)), cO = H.findIndex((h) => /open/.test(h)), cC = H.findIndex((h) => /closed|filled/.test(h)), cR = H.findIndex((h) => /required|pending/.test(h));
+      const blue = /blue/i.test(tab.name);
+      v.slice(hi + 1).forEach((r) => {
+        const d = title(r[cD]); if (!d || /^total/i.test(d)) return;
+        const open = +String(r[cO]).replace(/[^0-9.]/g, "") || 0, closed = cC >= 0 ? +String(r[cC]).replace(/[^0-9.]/g, "") || 0 : 0;
+        const req2 = cR >= 0 ? +String(r[cR]).replace(/[^0-9.]/g, "") || 0 : Math.max(0, open - closed);
+        if (!open && !closed) return;
+        const t = blue ? "Workers, " + d : d, k = key(t, blue ? d : d);
+        if (seen[k]) return;
+        const positions = Math.max(open, closed + req2);
+        seen[k] = { id: hid(co + "cnt" + k), title: t, dept: d, collar: blue ? "Blue collar" : "White collar", positions, filledPrev: closed, status: positions - closed > 0 ? "Approved" : "Closed", type: "", raisedBy: "Imported", requestedOn: "", reason: "Imported from the vacancy count in the old sheet (" + tab.name + "): " + open + " open, " + closed + " closed", source: "import" };
+        out.req.push(seen[k]);
+      });
+      return;
+    }
+    out.notes.push(tab.name);
+  });
+  return out;
+}
+function importForm(){
+  const box = $("mbox"); box.replaceChildren();
+  const h = el("div", "mh"); h.innerHTML = `<span class="ill" style="background:linear-gradient(135deg,var(--s6),var(--s7))">${IC.ask}</span><div><h3>Import the old recruitment sheet</h3><p>Share the Google Sheet with azhar@precihole.com as Viewer, then paste its link. Nothing is saved until you press Import.</p></div>`;
+  const x = el("button", "x"); x.type = "button"; x.innerHTML = IC.x; x.onclick = closeModal; h.append(x); box.append(h);
+  const mb = el("div", "mb"); const fl = el("div", "fl"); fl.append(field("Google Sheet link", "url", "", "text", null, true)); mb.append(fl);
+  const res = el("div"); mb.append(res); box.append(mb);
+  const mf = el("div", "mf"); const read = el("button", "btn btn-line", "Read the sheet"); read.type = "button"; const go = el("button", "btn btn-ink", "Import"); go.type = "button"; go.disabled = true;
+  let mapped = null;
+  read.onclick = async () => {
+    read.disabled = true; read.textContent = "Reading…"; res.replaceChildren();
+    try {
+      const j = await api("recruitSheet", { url: fl.querySelector("input").value });
+      mapped = mapSheet(j.tabs);
+      const byStage = {}; mapped.cand.forEach((c) => { byStage[c.stage] = (byStage[c.stage] || 0) + 1; });
+      res.innerHTML = `<div class="note"><b>${esc(j.title)}</b>: ${mapped.req.length} seat request${mapped.req.length === 1 ? "" : "s"} and ${mapped.cand.length} candidate${mapped.cand.length === 1 ? "" : "s"} found. ${Object.entries(byStage).map(([k2, v]) => (STAGES.find((s) => s.k === k2) || OFF.find((o) => o.k === k2) || { t: k2 }).t + " " + v).join(", ")}.${mapped.notes.length ? " Skipped tabs: " + esc(mapped.notes.join(", ")) + "." : ""} Importing again later updates the same records instead of adding copies.</div>`;
+      const ul = el("ul", "lst"); ul.style.marginTop = "10px"; mapped.req.slice(0, 40).forEach((r) => { const li = el("li"); li.innerHTML = `<span class="av pos" style="--c:#3b7bf6">${IC.seat}</span><span>${esc(r.title)} <span style="color:var(--mut)">· ${esc(r.dept)}</span></span><span class="r">${r.positions} seat${r.positions === 1 ? "" : "s"}${r.filledPrev ? ", " + r.filledPrev + " filled" : ""}</span>`; ul.append(li); }); res.append(ul);
+      go.disabled = !(mapped.req.length || mapped.cand.length);
+    } catch (e) { res.innerHTML = `<div class="note">${e.code === "no_sheet_access" ? "The script can't open that sheet yet. Share it with azhar@precihole.com as Viewer and try again." : "Couldn't read it (" + esc(e.code || e.message) + ")."}</div>`; }
+    read.disabled = false; read.textContent = "Read again";
+  };
+  go.onclick = async () => {
+    go.disabled = true; go.textContent = "Importing…";
+    try {
+      const docs = mapped.req.map((r) => ({ coll: "req", id: r.id, data: Object.assign({}, r, { id: undefined }) })).concat(mapped.cand.map((c) => ({ coll: "cand", id: c.id, data: Object.assign({}, c, { id: undefined }) })));
+      const j = await api("recruitBulk", { company: co, docs });
+      S.docs = j.docs; S.log = j.log; draw(); closeModal(); toast("Imported " + j.added + " new and " + j.updated + " updated"); confetti(50);
+    } catch (e) { toast("Import failed (" + (e.code || e.message) + ")", true); go.disabled = false; go.textContent = "Import"; }
+  };
+  mf.append(read, go); box.append(mf); openModal();
+}
+
+/* ---------- start ---------- */
+async function start(){
+  gate("Loading recruitment for " + co + "…", false);
+  let j;
+  try { j = await api("recruit", { company: co }, true); }
+  catch (e) {
+    if (String(e.code).startsWith("auth:") && e.code !== "auth:no_company" && e.code !== "auth:no_access") { try { sessionStorage.removeItem(TK); } catch (x) {} idToken = null; gate("Sign in again.", true); try { google.accounts.id.prompt(); } catch (x) {} return; }
+    if (e.code === "not_allowed") { gate("Your Google account " + (e.email || "") + " isn't on the list. Ask Azhar to add it.", false); return; }
+    if (e.code === "auth:no_company") { gate("You don't have access to " + co + " recruitment. Ask Azhar if you need it.", false); return; }
+    if (e.code === "auth:no_access") { gate("Recruitment has not been shared with you. Ask Azhar if you need it.", false); return; }
+    gate("Recruitment did not load (" + (e.code || e.message) + "). Reload to try again.", false); return;
+  }
+  S.docs = j.docs; S.log = j.log; S.roles = j.roles || {}; S.me = j.me || {};
+  try { S.hr = j.hr ? JSON.parse(j.hr) : null; } catch (e) { S.hr = null; }
+  $("eb").textContent = CO_NAME[co] + " · Recruitment";
+  $("asof").textContent = S.hr ? "Employees from ERPNext, " + new Date(S.hr.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
+  $("bCand").hidden = !S.roles.hr; $("bImp").hidden = !S.roles.admin;
+  $("gate").hidden = true;
+  const want = (location.hash || "").replace("#", "");
+  const tb = document.querySelector('.tabs button[data-p="' + (["flow", "status", "history"].includes(want) ? want : "flow") + '"]');
+  tb.click();
+}
+$("bReq").onclick = () => reqForm();
+$("bCand").onclick = () => { if (!S.docs.req.some((r) => r.status === "Approved")) { toast("Approve a request first: candidates are added against a seat.", true); return; } candForm(); };
+$("bImp").onclick = importForm;
+
+function cosBar(){
+  const box = $("cos"); box.replaceChildren();
+  ["PMT", "PSPL"].forEach((c) => { const b = document.createElement("button"); b.textContent = c; if (c === co) b.className = "on"; b.onclick = () => { if (c !== co) location.search = "?co=" + c; }; box.append(b); });
+}
+window.__rc = { S, mapSheet, draw };
+(async function(){
+  if (co !== "PMT" && co !== "PSPL") { gate("Unknown company.", false); return; }
+  cosBar();
+  let t = null; try { t = sessionStorage.getItem(TK); } catch (e) {}
+  if (t && jwtExp(t) > Date.now() + 120000) { idToken = t; start(); return; }
+  let cfg = null;
+  try { for (let i = 0; i < 2 && !cfg; i++) { try { cfg = await fetchJson(null, 12000); } catch (e) {} } if (!cfg) { transport = "jsonp"; cfg = await jsonp({ action: "config" }); } }
+  catch (e) { gate("Couldn't reach the server. Reload to try again.", false); return; }
+  await new Promise((r) => { const i = setInterval(() => { if (window.google && google.accounts && google.accounts.id) { clearInterval(i); r(); } }, 100); });
+  google.accounts.id.initialize({ client_id: cfg.clientId, callback: (resp) => { idToken = resp.credential; try { sessionStorage.setItem(TK, idToken); } catch (e) {} start(); }, auto_select: true });
+  google.accounts.id.renderButton($("gbtn"), { theme: "filled_blue", size: "large", shape: "pill", text: "signin_with" });
+  gate("Sign in with the Google account Azhar added.", true);
+  google.accounts.id.prompt();
+})();
+})();
+</script>
+</body>
+</html>
