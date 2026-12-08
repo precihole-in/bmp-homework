@@ -991,7 +991,7 @@ function mapSheet(tabs){
     if (hi >= 0) {
       const H = v[hi].map((h) => norm(h).toLowerCase());
       const col = (re) => H.findIndex((h) => re.test(h));
-      const ci = { req: col(/requisition|request/), type: col(/replacement|new position/), name: col(/applicant|candidate name|^name/), des: col(/designation|position|post/), dept: col(/department|dept/), staff: col(/^staff|collar|category/), loc: col(/location/), st: col(/^status/), why: col(/reason|remark/), src: col(/source/), tdoj: col(/tentative/), iv: col(/interview/), close: col(/closing/), doj: col(/date of joining|^doj|joining date/), fb: col(/comment|feedback/) };
+      const ci = { req: col(/requisition|request/), type: col(/replacement|new position/), name: col(/applicant|candidate name|^name/), des: col(/designation/) >= 0 ? col(/designation/) : H.findIndex((h) => /position|post/.test(h) && !/replacement|new position/.test(h)), dept: col(/department|dept/), staff: col(/^staff|collar|category/), loc: col(/location/), st: col(/^status/), why: col(/reason|remark/), src: col(/source/), tdoj: col(/tentative/), iv: col(/interview/), close: col(/closing/), doj: col(/date of joining|^doj|joining date/), fb: col(/comment|feedback/) };
       v.slice(hi + 1).forEach((r) => {
         const name = norm(r[ci.name]); if (!name) return;
         const des = title(r[ci.des]) || "Not given", dept = ci.dept >= 0 ? title(r[ci.dept]) : des;

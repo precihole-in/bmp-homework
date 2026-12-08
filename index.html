@@ -32,6 +32,7 @@ h2{font-family:Georgia,serif;font-weight:400;font-size:24px;color:var(--royal);m
 .dmeta{font-size:13px;color:var(--mute)}
 .dmeta b{color:var(--fg)}
 select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
+.corow{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed #e3e7ef}.corow .cochk2{display:flex;gap:12px;white-space:nowrap}.corow .cochk2 label{display:inline-flex;align-items:center;gap:4px;font-weight:600}
 .cos{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
 .co{border-top:5px solid var(--royal)}
 .co-top{display:flex;gap:14px;align-items:center}
@@ -194,13 +195,13 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
 
 <dialog id="dlg-people"><div class="dlg">
   <h3>People</h3>
-  <p class="sub">Only these Google accounts can sign in. Admins see and edit every item. Viewers see only the items shared with them, and in the Financial Workbook only the companies ticked here. Anyone new must also be added as a test user in Google Cloud (ask Claude).</p>
+  <p class="sub">Only these Google accounts can sign in. Admins see and edit every item. Viewers see only the items shared with them, and for items with PMT and PSPL pages only the companies ticked for that item. Anyone new must also be added as a test user in Google Cloud (ask Claude).</p>
   <div class="ulist" id="ulist"></div>
   <form class="two" id="f-user">
     <label>Email<input name="email" type="email" required></label>
     <label>Name<input name="name"></label>
     <label>Role<select name="role"><option value="viewer">Viewer</option><option value="admin">Admin</option></select></label>
-    <label>Companies<span class="cochk"><span><input type="checkbox" name="co_PMT" checked> PMT</span> <span><input type="checkbox" name="co_PSPL" checked> PSPL</span></span></label>
+    <label>Companies<span class="sub" style="font-weight:400">Tick PMT and PSPL per item below</span><span class="cochk" hidden><input type="checkbox" name="co_PMT" checked><input type="checkbox" name="co_PSPL" checked></span></label>
     <div class="acc full"><div class="acch">Can view <label class="all"><input type="checkbox" id="u-all"> Select all</label></div><div id="u-items" class="vlist"></div></div>
     <label>&nbsp;<button class="btn small">Save person and access</button></label>
   </form>
@@ -369,6 +370,12 @@ async function showDigest(id){
 /* ---------- homework index ---------- */
 function statusCls(s){ return "pill st-" + String(s || "Not").split(" ")[0]; }
 let items = [], people = null;
+const CO_LINKS = ["workbook", "audit", "board", "costmap", "recruit"];
+const COS = ["PMT", "PSPL"];
+/* viewers hold "email" (both companies) or "email:PMT" / "email:PSPL" */
+function cosFor(it, email){ const em = String(email || "").toLowerCase(), out = new Set(); (it.viewers || []).forEach((t) => { const [e, c] = t.split(":"); if (e === em) (c ? [c] : COS).forEach((x) => out.add(x)); }); return COS.filter((c) => out.has(c)); }
+function tokFor(email, cos){ return cos.length === COS.length ? [email] : cos.map((c) => email + ":" + c); }
+function coChecks(prefix, on, label){ const w = el("span", "cochk2"); COS.forEach((c) => { const l = el("label"); const x = el("input"); x.type = "checkbox"; x.value = prefix + ":" + c; x.checked = on.includes(c); l.append(x, document.createTextNode(" " + c)); w.append(l); }); const row = el("div", "corow"); row.append(el("span", "", label), w); return row; }
 async function loadPeople(){ if (!people) { const j = await api("users"); people = j.users || []; } return people; }
 function nameOf(email){ const u = (people || []).find((x) => x.email.toLowerCase() === email); return u && u.name ? u.name : email; }
 function renderIndex(){
@@ -380,14 +387,14 @@ function renderIndex(){
     li.append(el("div", "t", it.title));
     const go = el("div", "go");
     if (["workbook", "audit", "board", "costmap", "recruit"].includes(it.link)) {
-      [["PMT", "PMT"], ["PSPL", "PSPL"]].filter(([c]) => me.companies.includes(c)).forEach(([c, n]) => { const a = el("a", "btn small", n); a.href = it.link + ".html?co=" + c; go.append(a); });
+      (it.cos || me.companies).filter((c) => me.companies.includes(c)).forEach((c) => { const a = el("a", "btn small", c); a.href = it.link + ".html?co=" + c; go.append(a); });
     } else if (it.link) { const a = el("a", "btn small", "Open"); a.href = it.link; a.target = "_blank"; a.rel = "noopener"; go.append(a); }
     if (adm) { const e = el("button", "btn small ghost", "Edit"); e.onclick = () => openItem(it); go.append(e); }
     li.append(go);
     if (it.about) li.append(el("div", "a", it.about));
     if (adm) {
       const w = el("div", "who"); const v = it.viewers || [];
-      w.append(document.createTextNode(v.length ? "Can view: " + v.map(nameOf).join(", ") : "Only admins can view"));
+      w.append(document.createTextNode(v.length ? "Can view: " + v.map((t) => { const [e, c] = t.split(":"); return nameOf(e) + (c && CO_LINKS.includes(it.link) ? " (" + c + ")" : ""); }).join(", ") : "Only admins can view"));
       const b = el("button", "", "Access"); b.onclick = () => openItem(it, true); w.append(b); li.append(w);
     }
     box.append(li);
@@ -403,10 +410,11 @@ async function openItem(r, focusAccess){
   $("dlg-item").showModal();
   try {
     const us = await loadPeople(); vl.replaceChildren();
-    const on = new Set((r && r.viewers) || []);
     const list = us.filter((u) => u.active && u.role !== "admin");
     if (!list.length) vl.textContent = "No viewers on the People list yet. Add them under People first.";
-    list.forEach((u) => { const l = el("label"); const c = el("input"); c.type = "checkbox"; c.value = u.email.toLowerCase(); c.checked = on.has(c.value); l.append(c, document.createTextNode((u.name || u.email) + (u.name ? " · " + u.email : ""))); vl.append(l); });
+    const coItem = () => CO_LINKS.includes(f.elements.link.value.trim());
+    const draw = () => { vl.replaceChildren(); list.forEach((u) => { const em = u.email.toLowerCase(), name = (u.name || u.email) + (u.name ? " · " + u.email : ""); const on = r ? cosFor(r, em) : []; if (coItem()) vl.append(coChecks(em, on, name)); else { const l = el("label"); const c = el("input"); c.type = "checkbox"; c.value = em; c.checked = on.length > 0; l.append(c, document.createTextNode(name)); vl.append(l); } }); wireAll($("f-all"), vl); };
+    draw(); f.elements.link.onchange = () => { if (list.length) draw(); };
     wireAll($("f-all"), vl);
     if (focusAccess) vl.scrollIntoView({ block: "nearest" });
   } catch (e) { vl.textContent = "People did not load."; }
@@ -417,7 +425,7 @@ async function saveItem(ev){
   ["title", "about", "link", "order"].forEach((k) => { item[k] = f.elements[k].value.trim(); });
   if (item.link && !["workbook", "audit", "board", "costmap", "recruit"].includes(item.link) && !/^https?:\/\//i.test(item.link)) { toast("Paste a full link starting with https://"); return; }
   const boxes = [...$("f-viewers").querySelectorAll("input[type=checkbox]")];
-  if (boxes.length) item.viewers = boxes.filter((c) => c.checked).map((c) => c.value);
+  if (boxes.length) { const by = {}; boxes.filter((c) => c.checked).forEach((c) => { const [e, co] = c.value.split(":"); (by[e] = by[e] || []); if (co) by[e].push(co); else by[e] = COS.slice(); }); item.viewers = Object.entries(by).flatMap(([e, cos]) => tokFor(e, cos)); }
   $("f-save").disabled = true;
   try { await api("saveItem", { item }); $("dlg-item").close(); await reload(); toast("Saved."); }
   catch (e) { toast(e.code === "unsure" ? "Not sure it saved. Reload to check before trying again." : "Not saved (" + e.code + ")."); }
@@ -442,7 +450,7 @@ function drawUserItems(email, role){
   const em = String(email || "").trim().toLowerCase();
   const adm = role === "admin";
   if (!items.length) { box.textContent = "No items yet."; return; }
-  items.forEach((it) => { const l = el("label"); const c = el("input"); c.type = "checkbox"; c.value = it.id; c.checked = adm || (!!em && (it.viewers || []).includes(em)); l.append(c, document.createTextNode(it.title)); box.append(l); });
+  items.forEach((it) => { const on = adm ? COS.slice() : em ? cosFor(it, em) : []; if (CO_LINKS.includes(it.link)) { box.append(coChecks(it.id, on, it.title)); return; } const l = el("label"); const c = el("input"); c.type = "checkbox"; c.value = it.id; c.checked = on.length > 0; l.append(c, document.createTextNode(it.title)); box.append(l); });
   box.classList.toggle("off", adm);
   $("u-all").disabled = adm;
   wireAll($("u-all"), box);
@@ -455,12 +463,11 @@ async function openPeople(){
 }
 function drawUsers(us){
   const l = $("ulist"); l.replaceChildren();
-  us.forEach((u) => { const r = el("div", "urow"); r.append(el("span", "", (u.name ? u.name + " · " : "") + u.email + " · " + (u.role === "admin" || !u.companies || !u.companies.length ? "PMT, PSPL" : u.companies.join(", ")) + " · " + (u.role === "admin" ? "all items" : items.filter((it) => (it.viewers || []).includes(u.email.toLowerCase())).length + " of " + items.length + " items")), el("span", "pill " + (u.role === "admin" ? "st-Done" : "st-Not"), u.active ? u.role : "off")); r.style.cursor = "pointer"; r.onclick = () => { const f = $("f-user"); f.elements.email.value = u.email; f.elements.name.value = u.name || ""; f.elements.role.value = u.role; drawUserItems(u.email, u.role); ["PMT", "PSPL"].forEach((c) => { f.elements["co_" + c].checked = !u.companies || !u.companies.length || u.companies.indexOf(c) >= 0; }); }; l.append(r); });
+  us.forEach((u) => { const r = el("div", "urow"); r.append(el("span", "", (u.name ? u.name + " · " : "") + u.email + " · " + (u.role === "admin" ? "all items" : items.filter((it) => cosFor(it, u.email).length).length + " of " + items.length + " items")), el("span", "pill " + (u.role === "admin" ? "st-Done" : "st-Not"), u.active ? u.role : "off")); r.style.cursor = "pointer"; r.onclick = () => { const f = $("f-user"); f.elements.email.value = u.email; f.elements.name.value = u.name || ""; f.elements.role.value = u.role; drawUserItems(u.email, u.role); }; l.append(r); });
 }
 async function saveUser(ev){
   ev.preventDefault();
-  const f = $("f-user"); const user = { email: f.elements.email.value.trim(), name: f.elements.name.value.trim(), role: f.elements.role.value, companies: ["PMT", "PSPL"].filter((c) => f.elements["co_" + c].checked) };
-  if (!user.companies.length) { toast("Tick at least one company."); return; }
+  const f = $("f-user"); const user = { email: f.elements.email.value.trim(), name: f.elements.name.value.trim(), role: f.elements.role.value, companies: COS.slice() };
   const ids = [...$("u-items").querySelectorAll("input[type=checkbox]")].filter((c) => c.checked).map((c) => c.value);
   try {
     const j = await api("saveUser", { user }); people = j.users;

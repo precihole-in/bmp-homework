@@ -70,6 +70,8 @@ textarea{min-height:84px;resize:vertical}
 .pipe{display:flex;gap:4px;margin-top:10px}
 .pipe div{flex:1;text-align:center;font-size:11px;color:#c9d1e0}
 .pipe div b{display:block;font-size:17px;color:#fff;margin-bottom:2px}
+.who{display:flex;align-items:center;gap:12px;background:#f1f6ff;border:1px solid #cfe0ff;border-radius:14px;padding:12px 14px}.who img{width:38px;height:38px;border-radius:50%}.who b{display:block}.who span{color:var(--mut);font-size:13px}.who a{margin-left:auto;font-size:13px;color:var(--b);cursor:pointer}
+.mine{margin-top:12px}.mine .it{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px}.mine .it b{color:#fff}.mine .st{float:right;font-weight:700;color:var(--gold2)}
 .gate{color:#fff;text-align:center;padding:60px 10px;line-height:1.6}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
 @media(max-width:560px){.fl{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:25px}.body,.foot{padding-left:18px;padding-right:18px}}
@@ -88,17 +90,19 @@ textarea{min-height:84px;resize:vertical}
       <circle cx="150" cy="50" r="12" fill="#e2b440"/><path d="M144.5 50.5l3.6 3.6 7.4-7.6" fill="none" stroke="#14213d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     <h1>Request a hire</h1>
-    <p>Tell us who you need. A Director approves it, then HR finds and brings the right person to your team. It takes about two minutes.</p>
+    <p>Tell us who you need. A Director approves it, then HR finds and brings the right person to your team. Sign in with your company Google account; it takes about two minutes.</p>
     <div class="road"><span><b style="background:#7c5cff">1</b>You ask</span><i></i><span><b style="background:#3b7bf6">2</b>Director approves</span><i></i><span><b style="background:#10a37f">3</b>HR finds people</span><i></i><span><b style="background:#e2b440;color:#14213d">4</b>They join</span></div>
   </div>
   <div id="app"><div class="gate">Loading…</div></div>
   <div class="track" id="track" hidden>
-    <h3>Already asked? Check where your request is</h3>
+    <div class="mine" id="mine"></div>
+    <h3 style="margin-top:12px">Check a request by its reference</h3>
     <form id="tf"><input id="tref" placeholder="Reference, e.g. R2612081430225" autocomplete="off"><button class="btn gold" type="submit">Check</button></form>
     <div class="res" id="tres"></div>
   </div>
 </div>
 <canvas id="confetti"></canvas>
+<script src="https://accounts.google.com/gsi/client" async></script>
 <script>
 (function(){
 "use strict";
@@ -119,9 +123,34 @@ async function call(action, payload){
     } catch (e) { if (e.code || i) throw e; }
   }
 }
+let TOKEN = "", WHO = null, CLIENT_ID = "";
+const DOMAINS = ["precihole.com", "preciholesports.com"];
+function jwt(t){ try { return JSON.parse(decodeURIComponent(escape(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); } catch (e) { return null; } }
+function signedIn(cred){
+  const p = jwt(cred); if (!p) return;
+  if (!DOMAINS.includes(String(p.email).split("@")[1])) { WHO = null; TOKEN = ""; render(); err("Please sign in with your @precihole.com or @preciholesports.com account. " + p.email + " can't raise requests."); return; }
+  TOKEN = cred; WHO = { email: p.email, name: p.name || p.email, pic: p.picture || "", exp: p.exp };
+  try { sessionStorage.setItem("hire-tok", cred); } catch (e) {}
+  ST.d.name = WHO.name; render(); loadMine();
+}
+try { const t = sessionStorage.getItem("hire-tok"); const p = t && jwt(t); if (p && p.exp * 1000 > Date.now() + 60000) { TOKEN = t; WHO = { email: p.email, name: p.name || p.email, pic: p.picture || "", exp: p.exp }; } } catch (e) {}
+function signOut(){ TOKEN = ""; WHO = null; try { sessionStorage.removeItem("hire-tok"); google.accounts.id.disableAutoSelect(); } catch (e) {} document.getElementById("mine").replaceChildren(); ST.step = 0; render(); }
+function gsiButton(host){
+  const go = () => { if (!window.google || !google.accounts || !CLIENT_ID) return setTimeout(go, 300); google.accounts.id.initialize({ client_id: CLIENT_ID, callback: (r) => signedIn(r.credential), auto_select: true }); google.accounts.id.renderButton(host, { theme: "filled_blue", size: "large", text: "signin_with", shape: "pill" }); };
+  go();
+}
+async function loadMine(){
+  const box = document.getElementById("mine"); if (!TOKEN) return;
+  try {
+    const j = await call("hireMine", { idToken: TOKEN }); box.replaceChildren();
+    if (!j.reqs.length) return;
+    box.append(el("h3", "", "Your requests"));
+    j.reqs.slice(0, 8).forEach((r) => { const d = el("div", "it"); const done = Object.entries(r.stages || {}).filter(([k]) => k !== "Rejected" && k !== "Withdrawn").reduce((a, [, v]) => a + v, 0); d.innerHTML = `<span class="st">${esc(r.status)}</span><b>${esc(r.title)}</b> · ${esc(r.dept)} (${esc(r.company)})<br><span style="color:#c9d1e0">${esc(r.id)}${r.requestedOn ? " · " + esc(new Date(r.requestedOn).toLocaleDateString("en-IN", { day: "numeric", month: "short" })) : ""}${r.status === "Approved" ? " · " + done + " candidate" + (done === 1 ? "" : "s") + " in play" : ""}</span>`; box.append(d); });
+  } catch (e) {}
+}
 const ST = { step: 0, d: { company: (P.get("co") || "").toUpperCase(), positions: 1, collar: "White collar", type: "New position", priority: "Normal", location: "" } };
 let depts = {};
-try { const saved = JSON.parse(localStorage.getItem("hire-me") || "{}"); if (saved.name) { ST.d.name = saved.name; ST.d.contact = saved.contact; } if (saved.company && !ST.d.company) ST.d.company = saved.company; } catch (e) {}
+try { const saved = JSON.parse(localStorage.getItem("hire-me") || "{}"); if (saved.phone) ST.d.contact = saved.phone; if (saved.company && !ST.d.company) ST.d.company = saved.company; } catch (e) {}
 
 function field(lbl, name, type, opts, wide, ph){
   const l = el("label", wide ? "w2" : ""); l.append(document.createTextNode(lbl));
@@ -139,13 +168,17 @@ function chips(name, opts){
   return w;
 }
 const STEPS = [
-  { h: "Who is asking?", hint: "So HR knows whom to call. We remember it on this phone for next time.", f(){
+  { h: "Who is asking?", hint: "Sign in with your company Google account, so every request carries your name.", f(){
     const fl = el("div", "fl");
+    const w = el("div", "w2");
+    if (WHO) { w.className = "w2 who"; w.innerHTML = `${WHO.pic ? `<img src="${esc(WHO.pic)}" alt="" referrerpolicy="no-referrer">` : ""}<div><b>${esc(WHO.name)}</b><span>${esc(WHO.email)}</span></div>`; const a = el("a", "", "Not you?"); a.onclick = signOut; w.append(a); }
+    else { w.style.minHeight = "44px"; gsiButton(w); }
+    fl.append(w);
     const c = el("label", "w2"); c.append(document.createTextNode("For which company"));
     const cs = el("div", "cos");
     [["PMT", "Precihole Machine Tools"], ["PSPL", "Precihole Sports"]].forEach(([k, n]) => { const b = el("button", ST.d.company === k ? "on" : ""); b.type = "button"; b.innerHTML = `<b>${k}</b><span>${n}</span>`; b.onclick = () => { ST.d.company = k; cs.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); }; cs.append(b); });
     c.append(cs); fl.append(c);
-    fl.append(field("Your name", "name", "text", null, false, "Head of department"), field("Your phone or email", "contact", "text", null, false, "So HR can reach you"));
+    fl.append(field("Your phone (optional)", "contact", "tel", null, true, "So HR can call you"));
     return fl; } },
   { h: "What role do you need?", hint: "One request per role. Ask for several people of the same role in one go.", f(){
     const fl = el("div", "fl");
@@ -185,18 +218,19 @@ function render(){
   const next = el("button", "btn " + (ST.step === STEPS.length - 1 ? "gold" : "ink"), ST.step === STEPS.length - 1 ? "Send for approval" : "Next"); next.type = "button";
   next.onclick = async () => {
     collect();
-    if (ST.step === 0) { if (!ST.d.company) return err("Choose the company."); if (!ST.d.name || !ST.d.contact) return err("Add your name and a phone or email."); }
+    if (ST.step === 0) { if (!ST.d.company) return err("Choose the company."); if (!TOKEN || !WHO) return err("Sign in with your company Google account first."); if (WHO.exp * 1000 < Date.now() + 30000) { signOut(); return err("Your sign-in expired. Sign in again."); } }
     if (ST.step === 1 && (!ST.d.title || !ST.d.dept)) return err("Add the role and your department.");
     if (ST.step === 2 && !ST.d.reason) return err("Say in a line why the role is needed.");
     if (ST.step < STEPS.length - 1) { ST.step++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     next.disabled = true; next.textContent = "Sending…"; err("");
     try {
-      const j = await call("hireRequest", { company: ST.d.company, data: ST.d });
-      try { localStorage.setItem("hire-me", JSON.stringify({ name: ST.d.name, contact: ST.d.contact, company: ST.d.company })); } catch (e) {}
-      done(j.id);
+      const j = await call("hireRequest", { company: ST.d.company, data: ST.d, idToken: TOKEN });
+      try { localStorage.setItem("hire-me", JSON.stringify({ phone: ST.d.contact, company: ST.d.company })); } catch (e) {}
+      done(j.id); loadMine();
     } catch (e) {
       next.disabled = false; next.textContent = "Try again";
-      err({ bad_link: "This form link is not valid any more. Ask HR for the new one.", busy: "Too many requests just now. Try again in a few minutes." }[e.code] || "It didn't go through (" + (e.code || "no connection") + "). Try again.");
+      if (String(e.code).startsWith("auth:")) { signOut(); }
+      err({ bad_link: "This form link is not valid any more. Ask HR for the new one.", busy: "Too many requests just now. Try again in a few minutes.", wrong_domain: "Use your @precihole.com or @preciholesports.com account.", "auth:expired": "Your sign-in expired. Sign in again and press Send.", "auth:bad_token": "Sign in again and press Send." }[e.code] || "It didn't go through (" + (e.code || "no connection") + "). Try again.");
     }
   };
   f.append(back, next); c.append(f); app.append(c);
@@ -238,10 +272,10 @@ function confetti(){
 }
 (async function(){
   if (!KEY) { app.innerHTML = '<div class="gate">This form opens from the link HR shares. Ask HR for it.</div>'; return; }
-  try { const j = await call("hireForm"); depts = j.depts || {}; }
+  try { const [j, c] = await Promise.all([call("hireForm"), call("config")]); depts = j.depts || {}; CLIENT_ID = c.clientId || ""; }
   catch (e) { app.innerHTML = '<div class="gate">' + (e.code === "bad_link" ? "This form link is not valid any more. Ask HR for the new one." : "Couldn't reach the server. Check your connection and reload.") + "</div>"; return; }
   document.getElementById("track").hidden = false;
-  render();
+  render(); loadMine();
 })();
 })();
 </script>
