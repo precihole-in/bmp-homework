@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Request a hire · Precihole</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--mut:#5b6478;--line:#e3e7ef;--bg:#f4f6fb;--gold:#e2b440;--gold2:#f3d36b;--a:#7c5cff;--b:#3b7bf6;--g:#10a37f;--red:#c8364b;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Source Serif 4",Georgia,serif;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,#2a3e72 0,var(--ink) 55%) fixed;color:var(--ink);font-family:var(--sans);font-size:15px;-webkit-font-smoothing:antialiased;padding:24px 16px 40px}
+.wrap{max-width:620px;margin:0 auto}
+.brand{color:var(--gold2);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:center;margin-bottom:10px}
+.hero{color:#fff;text-align:center;margin:0 0 18px}
+.hero svg{width:120px;height:auto;display:block;margin:0 auto 6px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:30px;margin:0 0 6px}
+.hero p{margin:0 auto;color:#c9d1e0;max-width:460px;line-height:1.5;font-size:14px}
+.road{display:flex;justify-content:center;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+.road span{font-size:11.5px;color:#c9d1e0;display:inline-flex;align-items:center;gap:6px}
+.road b{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:11px}
+.road i{width:14px;height:2px;background:rgba(255,255,255,.3)}
+.card{background:#fff;border-radius:24px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6);overflow:hidden;animation:up .6s var(--spring)}
+@keyframes up{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+.steps{display:flex;gap:6px;padding:18px 22px 0}
+.steps i{flex:1;height:5px;border-radius:5px;background:#e9edf4;overflow:hidden;position:relative}
+.steps i b{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .5s var(--ease)}
+.steps i.on b{width:100%}
+.body{padding:18px 22px 6px}
+.body h2{font-family:var(--serif);font-size:21px;margin:0 0 4px}
+.body .hint{color:var(--mut);margin:0 0 14px;font-size:13.5px}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut);font-weight:500}
+label.w2{grid-column:1/-1}
+input,select,textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfcfe;transition:border-color .2s,box-shadow .2s;width:100%}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--b);box-shadow:0 0 0 3px rgba(59,123,246,.15);background:#fff}
+textarea{min-height:84px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);transition:all .2s var(--spring)}
+.chips button:hover{transform:translateY(-1px)}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cos button{font:inherit;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px;cursor:pointer;text-align:left;transition:all .25s var(--spring)}
+.cos button b{display:block;font-size:16px}
+.cos button span{color:var(--mut);font-size:12.5px}
+.cos button.on{border-color:var(--b);background:#f1f6ff;transform:translateY(-2px);box-shadow:0 10px 22px -14px var(--b)}
+.foot{display:flex;justify-content:space-between;gap:10px;padding:14px 22px 22px}
+.btn{font:inherit;border:0;border-radius:999px;padding:12px 22px;font-weight:600;cursor:pointer;transition:transform .25s var(--spring)}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.6;transform:none;cursor:default}
+.ink{background:var(--ink);color:#fff}
+.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink);box-shadow:0 10px 24px -10px rgba(226,180,64,.8)}
+.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.err{color:var(--red);font-size:13px;min-height:18px;padding:0 22px}
+.done{text-align:center;padding:30px 24px 30px}
+.tick{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,var(--g),#2fb344);display:grid;place-items:center;color:#fff;animation:pop .6s var(--spring)}
+.tick svg{width:48px;height:48px}.tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .25s var(--ease) forwards}
+@keyframes pop{from{transform:scale(.3)}to{transform:none}}@keyframes draw{to{stroke-dashoffset:0}}
+.done h2{font-family:var(--serif);font-size:26px;margin:0 0 6px}
+.done p{color:var(--mut);line-height:1.55;margin:0 auto 14px;max-width:430px}
+.ref{display:inline-flex;gap:10px;align-items:center;background:#f4f6fb;border:1px dashed #c9d1e0;border-radius:14px;padding:10px 16px;font-weight:700;font-size:18px;letter-spacing:.04em}
+.track{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:14px 16px;color:#fff}
+.track h3{margin:0 0 8px;font-size:14px;font-weight:600}
+.track form{display:flex;gap:8px}
+.track input{background:rgba(255,255,255,.95)}
+.track .res{margin-top:12px;font-size:13.5px;line-height:1.5;color:#e7ebf4}
+.pipe{display:flex;gap:4px;margin-top:10px}
+.pipe div{flex:1;text-align:center;font-size:11px;color:#c9d1e0}
+.pipe div b{display:block;font-size:17px;color:#fff;margin-bottom:2px}
+.gate{color:#fff;text-align:center;padding:60px 10px;line-height:1.6}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media(max-width:560px){.fl{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:25px}.body,.foot{padding-left:18px;padding-right:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Precihole Group · HR</div>
+  <div class="hero">
+    <svg viewBox="0 0 160 90" aria-hidden="true">
+      <defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#10a37f"/><stop offset="1" stop-color="#e2b440"/></linearGradient></defs>
+      <path d="M10 70 C 45 70, 50 30, 80 30 S 120 70, 150 50" fill="none" stroke="url(#gr)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+      <circle cx="10" cy="70" r="9" fill="#7c5cff"/><path d="M6 70h8M10 66v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="80" cy="30" r="11" fill="#10a37f"/><circle cx="80" cy="27" r="3.4" fill="#fff"/><path d="M73.5 37c1-3.6 3.6-5.4 6.5-5.4s5.5 1.8 6.5 5.4" fill="#fff"/>
+      <circle cx="150" cy="50" r="12" fill="#e2b440"/><path d="M144.5 50.5l3.6 3.6 7.4-7.6" fill="none" stroke="#14213d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>Request a hire</h1>
+    <p>Tell us who you need. A Director approves it, then HR finds and brings the right person to your team. It takes about two minutes.</p>
+    <div class="road"><span><b style="background:#7c5cff">1</b>You ask</span><i></i><span><b style="background:#3b7bf6">2</b>Director approves</span><i></i><span><b style="background:#10a37f">3</b>HR finds people</span><i></i><span><b style="background:#e2b440;color:#14213d">4</b>They join</span></div>
+  </div>
+  <div id="app"><div class="gate">Loading…</div></div>
+  <div class="track" id="track" hidden>
+    <h3>Already asked? Check where your request is</h3>
+    <form id="tf"><input id="tref" placeholder="Reference, e.g. R2612081430225" autocomplete="off"><button class="btn gold" type="submit">Check</button></form>
+    <div class="res" id="tres"></div>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+<script>
+(function(){
+"use strict";
+const API_URL = "https://script.google.com/macros/s/AKfycbwAqUEK_DWPKlGESLaeDCfuBu-rWDOSzWg-0MxuF7RO5C9p5KJG4wLiTA5hOkVZGkOZ/exec";
+const P = new URLSearchParams(location.search);
+const KEY = P.get("k") || "";
+const app = document.getElementById("app");
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+async function call(action, payload){
+  for (let i = 0; i < 2; i++) {
+    try {
+      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 45000);
+      const r = await fetch(API_URL, { method: "POST", body: JSON.stringify(Object.assign({ action, key: KEY }, payload || {})), signal: ac.signal, cache: "no-store" });
+      clearTimeout(to); const j = await r.json();
+      if (!j.ok) { const e = new Error(j.error); e.code = j.error; throw e; }
+      return j;
+    } catch (e) { if (e.code || i) throw e; }
+  }
+}
+const ST = { step: 0, d: { company: (P.get("co") || "").toUpperCase(), positions: 1, collar: "White collar", type: "New position", priority: "Normal", location: "" } };
+let depts = {};
+try { const saved = JSON.parse(localStorage.getItem("hire-me") || "{}"); if (saved.name) { ST.d.name = saved.name; ST.d.contact = saved.contact; } if (saved.company && !ST.d.company) ST.d.company = saved.company; } catch (e) {}
+
+function field(lbl, name, type, opts, wide, ph){
+  const l = el("label", wide ? "w2" : ""); l.append(document.createTextNode(lbl));
+  let i;
+  if (type === "select") { i = el("select"); (opts || []).forEach((o) => i.append(new Option(o || "Choose", o))); }
+  else if (type === "area") i = el("textarea");
+  else { i = el("input"); i.type = type || "text"; if (type === "number") { i.min = "1"; i.inputMode = "numeric"; } }
+  i.name = name; if (ph) i.placeholder = ph;
+  i.value = ST.d[name] == null ? "" : ST.d[name];
+  l.append(i); return l;
+}
+function chips(name, opts){
+  const w = el("div", "chips"); w.dataset.name = name;
+  opts.forEach((o) => { const b = el("button", ST.d[name] === o ? "on" : "", o); b.type = "button"; b.onclick = () => { ST.d[name] = o; w.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); if (w.onpick) w.onpick(o); }; w.append(b); });
+  return w;
+}
+const STEPS = [
+  { h: "Who is asking?", hint: "So HR knows whom to call. We remember it on this phone for next time.", f(){
+    const fl = el("div", "fl");
+    const c = el("label", "w2"); c.append(document.createTextNode("For which company"));
+    const cs = el("div", "cos");
+    [["PMT", "Precihole Machine Tools"], ["PSPL", "Precihole Sports"]].forEach(([k, n]) => { const b = el("button", ST.d.company === k ? "on" : ""); b.type = "button"; b.innerHTML = `<b>${k}</b><span>${n}</span>`; b.onclick = () => { ST.d.company = k; cs.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); }; cs.append(b); });
+    c.append(cs); fl.append(c);
+    fl.append(field("Your name", "name", "text", null, false, "Head of department"), field("Your phone or email", "contact", "text", null, false, "So HR can reach you"));
+    return fl; } },
+  { h: "What role do you need?", hint: "One request per role. Ask for several people of the same role in one go.", f(){
+    const fl = el("div", "fl");
+    fl.append(field("Role or designation", "title", "text", null, true, "e.g. CNC Operator, Design Engineer"));
+    const list = depts[ST.d.company] || [];
+    const dl = field("Department", "dept", "text", null, false, "Your department"); const di = dl.querySelector("input"); di.setAttribute("list", "deptl"); const dd = el("datalist"); dd.id = "deptl"; list.forEach((x) => dd.append(new Option(x))); dl.append(dd); fl.append(dl);
+    fl.append(field("How many people", "positions", "number"));
+    if (ST.d.company === "PMT") fl.append(field("Division", "division", "select", ["", "Machine Tools", "Components", "Common"]));
+    fl.append(field("Location", "location", "text", null, ST.d.company !== "PMT", ST.d.company === "PMT" ? "Thane or Kalyan" : "Thane or Dapode"));
+    const k = el("label", "w2"); k.append(document.createTextNode("Kind of role")); k.append(chips("collar", ["White collar", "Blue collar"])); fl.append(k);
+    return fl; } },
+  { h: "Why do you need them?", hint: "A line or two helps the Director approve quickly.", f(){
+    const fl = el("div", "fl");
+    const k = el("label", "w2"); k.append(document.createTextNode("This is a"));
+    const rep = field("Replacing whom", "replacing", "text", null, true, "Name of the person who left or is leaving");
+    rep.style.display = ST.d.type === "Replacement" ? "" : "none";
+    const ch = chips("type", ["New position", "Replacement"]); ch.onpick = (v) => { rep.style.display = v === "Replacement" ? "" : "none"; };
+    k.append(ch); fl.append(k, rep, field("What will they do, and why now", "reason", "area", null, true));
+    return fl; } },
+  { h: "Who is the right person?", hint: "Fill what you know. HR will ask you for the rest.", f(){
+    const fl = el("div", "fl");
+    fl.append(field("Experience", "exp", "text", null, false, "e.g. 2 to 5 years"), field("Salary budget (optional)", "budget", "text", null, false, "e.g. 25,000 a month"),
+      field("Key skills", "skills", "area", null, true, "Machines, software, licences, languages…"), field("Needed by", "needBy", "date"));
+    const k = el("label"); k.append(document.createTextNode("How urgent")); k.append(chips("priority", ["Urgent", "High", "Normal"])); fl.append(k);
+    return fl; } }
+];
+function collect(){ app.querySelectorAll(".body [name]").forEach((i) => { ST.d[i.name] = i.value.trim(); }); }
+function err(m){ const e = app.querySelector(".err"); if (e) e.textContent = m || ""; }
+function render(){
+  app.replaceChildren();
+  const c = el("div", "card");
+  const sp = el("div", "steps"); STEPS.forEach((s, i) => { const b = el("i", i <= ST.step ? "on" : ""); b.append(el("b")); sp.append(b); }); c.append(sp);
+  const b = el("div", "body"); b.append(el("h2", "", STEPS[ST.step].h), el("p", "hint", STEPS[ST.step].hint), STEPS[ST.step].f()); c.append(b);
+  c.append(el("div", "err"));
+  const f = el("div", "foot");
+  const back = el("button", "btn line", "Back"); back.type = "button"; back.style.visibility = ST.step ? "visible" : "hidden"; back.onclick = () => { collect(); ST.step--; render(); };
+  const next = el("button", "btn " + (ST.step === STEPS.length - 1 ? "gold" : "ink"), ST.step === STEPS.length - 1 ? "Send for approval" : "Next"); next.type = "button";
+  next.onclick = async () => {
+    collect();
+    if (ST.step === 0) { if (!ST.d.company) return err("Choose the company."); if (!ST.d.name || !ST.d.contact) return err("Add your name and a phone or email."); }
+    if (ST.step === 1 && (!ST.d.title || !ST.d.dept)) return err("Add the role and your department.");
+    if (ST.step === 2 && !ST.d.reason) return err("Say in a line why the role is needed.");
+    if (ST.step < STEPS.length - 1) { ST.step++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    next.disabled = true; next.textContent = "Sending…"; err("");
+    try {
+      const j = await call("hireRequest", { company: ST.d.company, data: ST.d });
+      try { localStorage.setItem("hire-me", JSON.stringify({ name: ST.d.name, contact: ST.d.contact, company: ST.d.company })); } catch (e) {}
+      done(j.id);
+    } catch (e) {
+      next.disabled = false; next.textContent = "Try again";
+      err({ bad_link: "This form link is not valid any more. Ask HR for the new one.", busy: "Too many requests just now. Try again in a few minutes." }[e.code] || "It didn't go through (" + (e.code || "no connection") + "). Try again.");
+    }
+  };
+  f.append(back, next); c.append(f); app.append(c);
+  setTimeout(() => { const i = app.querySelector(".body input:not([type=date]), .body textarea"); if (i && !i.value && innerWidth > 700) i.focus(); }, 300);
+}
+function done(id){
+  app.replaceChildren();
+  const c = el("div", "card"); const d = el("div", "done");
+  d.innerHTML = `<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Sent for approval</h2><p>${esc(ST.d.positions > 1 ? ST.d.positions + " × " : "")}${esc(ST.d.title)} for ${esc(ST.d.dept)} is on its way to a Director. HR will call you once it is approved. Keep this reference to check on it.</p>`;
+  const r = el("div", "ref"); r.innerHTML = `<span>${esc(id)}</span>`;
+  const cp = el("button", "btn line", "Copy"); cp.type = "button"; cp.style.padding = "6px 12px"; cp.onclick = () => { try { navigator.clipboard.writeText(id); cp.textContent = "Copied"; } catch (e) {} }; r.append(cp);
+  d.append(r);
+  const again = el("div"); again.style.marginTop = "18px"; const a = el("button", "btn ink", "Request another role"); a.type = "button";
+  a.onclick = () => { const keep = { company: ST.d.company, name: ST.d.name, contact: ST.d.contact }; ST.d = Object.assign({ positions: 1, collar: "White collar", type: "New position", priority: "Normal", location: "" }, keep); ST.step = 1; render(); };
+  again.append(a); d.append(again); c.append(d); app.append(c);
+  document.getElementById("tref").value = id;
+  confetti();
+}
+const SNAME = { Screening: "Screening", Interview: "Interview", Selected: "Selected", Offer: "Offer", Accepted: "Joining", Joined: "Joined" };
+document.getElementById("tf").onsubmit = async (e) => {
+  e.preventDefault();
+  const out = document.getElementById("tres"); const ref = document.getElementById("tref").value.trim();
+  if (!ref) return; out.textContent = "Looking…";
+  try {
+    const j = await call("hireStatus", { ref });
+    const r = j.req;
+    const say = { Requested: "Waiting for a Director to approve it.", "Sent back": "Sent back to you: " + (r.note || "please check with HR."), Approved: "Approved" + (r.approvedOn ? " on " + new Date(r.approvedOn).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "") + ". HR is finding people.", Rejected: "Declined" + (r.note ? ": " + r.note : "."), "On hold": "On hold" + (r.note ? ": " + r.note : "."), Closed: "Closed" + (r.note ? ": " + r.note : ".") }[r.status] || r.status;
+    out.innerHTML = `<b>${esc(r.title)}</b> for ${esc(r.dept)} (${esc(j.company)}): ${esc(say)}`;
+    if (r.status === "Approved") { const p = el("div", "pipe"); Object.keys(SNAME).forEach((k) => { const d = el("div"); d.innerHTML = `<b>${j.stages[k] || 0}</b>${SNAME[k]}`; p.append(d); }); out.append(p); }
+  } catch (er) { out.textContent = er.code === "not_found" ? "No request with that reference." : "Couldn't check (" + (er.code || "no connection") + ")."; }
+};
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.getElementById("confetti"), cx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  const C = ["#f3d36b", "#e2b440", "#3b7bf6", "#10a37f", "#7c5cff", "#f0742c"];
+  const Q = Array.from({ length: 80 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 160, y: innerHeight * .35, vx: (Math.random() - .5) * 11, vy: -Math.random() * 11 - 4, s: Math.random() * 7 + 4, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: C[Math.floor(Math.random() * C.length)] }));
+  const t0 = performance.now();
+  (function f(t){ cx.clearRect(0, 0, cv.width, cv.height); Q.forEach((p) => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); }); if (t - t0 < 2200) requestAnimationFrame(f); else cx.clearRect(0, 0, cv.width, cv.height); })(t0);
+}
+(async function(){
+  if (!KEY) { app.innerHTML = '<div class="gate">This form opens from the link HR shares. Ask HR for it.</div>'; return; }
+  try { const j = await call("hireForm"); depts = j.depts || {}; }
+  catch (e) { app.innerHTML = '<div class="gate">' + (e.code === "bad_link" ? "This form link is not valid any more. Ask HR for the new one." : "Couldn't reach the server. Check your connection and reload.") + "</div>"; return; }
+  document.getElementById("track").hidden = false;
+  render();
+})();
+})();
+</script>
+</body>
+</html>

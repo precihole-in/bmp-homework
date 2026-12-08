@@ -268,6 +268,7 @@ svg text{font-family:var(--sans)}
       <div class="acts">
         <button class="btn btn-gold" id="bReq" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Request a hire</button>
         <button class="btn btn-ghost" id="bCand" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5M19 8v6M16 11h6"/></svg>Add candidate</button>
+        <button class="btn btn-ghost" id="bLink" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Form link for HODs</button>
         <button class="btn btn-ghost" id="bImp" type="button" hidden>Import old sheet</button>
       </div>
     </div>
@@ -616,7 +617,7 @@ function openReq(id){
     }
     const s2 = el("div", "sec"); s2.innerHTML = "<h4>The request</h4>";
     const kv = el("dl", "kv");
-    [["Seats", (+r.positions || 1) + (r.status === "Approved" ? " (" + reqFilled(r) + " filled)" : "")], ["Department", r.dept], ["Division", r.division], ["Collar", r.collar], ["Why", r.type + (r.replacing ? ", replacing " + r.replacing : "")], ["Location", r.location], ["Experience", r.exp], ["Skills", r.skills], ["Budget", r.budget], ["Needed by", fmtDY(r.needBy)], ["Priority", r.priority], ["Reason", r.reason], ["Raised by", (r.raisedBy || "") + (r.requestedOn ? " on " + fmtDY(r.requestedOn) : "")], ["Decision", r.approvedBy ? r.status + " by " + r.approvedBy + (r.approvedOn ? " on " + fmtDY(r.approvedOn) : "") : ""], ["Note", r.decisionNote]]
+    [["Seats", (+r.positions || 1) + (r.status === "Approved" ? " (" + reqFilled(r) + " filled)" : "")], ["Department", r.dept], ["Division", r.division], ["Collar", r.collar], ["Why", r.type + (r.replacing ? ", replacing " + r.replacing : "")], ["Location", r.location], ["Experience", r.exp], ["Skills", r.skills], ["Budget", r.budget], ["Needed by", fmtDY(r.needBy)], ["Priority", r.priority], ["Reason", r.reason], ["Raised by", (r.raisedBy || "") + (r.raisedContact ? " (" + r.raisedContact + ")" : "") + (r.requestedOn ? " on " + fmtDY(r.requestedOn) : "") + (r.via === "form" ? ", from the HOD form" : "")], ["Decision", r.approvedBy ? r.status + " by " + r.approvedBy + (r.approvedOn ? " on " + fmtDY(r.approvedOn) : "") : ""], ["Note", r.decisionNote]]
       .filter(([, v]) => v).forEach(([k, v]) => { kv.append(el("dt", "", k), el("dd", "", String(v))); });
     s2.append(kv); b.append(s2);
     const mineEditable = r.raisedEmail === S.me.email && (r.status === "Requested" || r.status === "Sent back");
@@ -1091,11 +1092,11 @@ async function start(){
     if (e.code === "auth:no_access") { gate("Recruitment has not been shared with you. Ask Azhar if you need it.", false); return; }
     gate("Recruitment did not load (" + (e.code || e.message) + "). Reload to try again.", false); return;
   }
-  S.docs = j.docs; S.log = j.log; S.roles = j.roles || {}; S.me = j.me || {};
+  S.docs = j.docs; S.log = j.log; S.roles = j.roles || {}; S.me = j.me || {}; S.formKey = j.formKey || "";
   try { S.hr = j.hr ? JSON.parse(j.hr) : null; } catch (e) { S.hr = null; }
   $("eb").textContent = CO_NAME[co] + " · Recruitment";
   $("asof").textContent = S.hr ? "Employees from ERPNext, " + new Date(S.hr.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
-  $("bCand").hidden = !S.roles.hr; $("bImp").hidden = !S.roles.admin;
+  $("bCand").hidden = !S.roles.hr; $("bImp").hidden = !S.roles.admin; $("bLink").hidden = !S.formKey;
   $("gate").hidden = true;
   const want = (location.hash || "").replace("#", "");
   const tb = document.querySelector('.tabs button[data-p="' + (["flow", "status", "history"].includes(want) ? want : "flow") + '"]');
@@ -1104,6 +1105,18 @@ async function start(){
 $("bReq").onclick = () => reqForm();
 $("bCand").onclick = () => { if (!S.docs.req.some((r) => r.status === "Approved")) { toast("Approve a request first: candidates are added against a seat.", true); return; } candForm(); };
 $("bImp").onclick = importForm;
+$("bLink").onclick = () => {
+  const url = location.origin + location.pathname.replace(/recruit\.html$/, "") + "hire.html?k=" + S.formKey;
+  const box = $("mbox"); box.replaceChildren();
+  const h = el("div", "mh"); h.innerHTML = `<span class="ill">${IC.ask}</span><div><h3>The hire request form for HODs</h3><p>Share this link with heads of department. They fill the form on any phone without signing in; each request lands in Requested for a Director to approve.</p></div>`;
+  const x = el("button", "x"); x.type = "button"; x.innerHTML = IC.x; x.onclick = closeModal; h.append(x); box.append(h);
+  const mb = el("div", "mb"); const fl = el("div", "fl"); const l = field("Link", "url", url, "text", null, true); l.querySelector("input").readOnly = true; fl.append(l); mb.append(fl);
+  mb.insertAdjacentHTML("beforeend", '<p class="ps" style="color:var(--mut);font-size:12.5px;margin-top:10px">Anyone with this link can send a request, so share it only with HODs. HODs can check a request with the reference shown after sending.</p>');
+  box.append(mb);
+  const mf = el("div", "mf"); const op = el("a", "btn btn-line", "Open the form"); op.href = url; op.target = "_blank"; op.rel = "noopener";
+  const cp = el("button", "btn btn-ink", "Copy link"); cp.type = "button"; cp.onclick = () => { try { navigator.clipboard.writeText(url); toast("Link copied"); } catch (e) { l.querySelector("input").select(); } };
+  mf.append(op, cp); box.append(mf); openModal();
+};
 
 function cosBar(){
   const box = $("cos"); box.replaceChildren();
