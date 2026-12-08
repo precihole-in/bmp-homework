@@ -116,6 +116,30 @@ main{max-width:1320px;margin:0 auto;padding:20px 22px 70px}
 .prog i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--s4),var(--s5));transition:width .6s var(--ease)}
 .card .nx{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut);margin-top:8px}
 .card .nx svg{width:13px;height:13px}
+.col{max-height:78vh;overflow-y:auto;overscroll-behavior:contain}
+.grp{background:#fff;border:1px solid color-mix(in srgb,var(--c) 20%,#fff);border-radius:12px}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:7px 9px;font-size:12.5px;font-weight:600;border-radius:12px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary:hover{background:color-mix(in srgb,var(--c) 7%,#fff)}
+.grp>summary .gt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp>summary .gn{background:var(--c);color:#fff;border-radius:999px;padding:0 7px;font-size:11px;line-height:18px}
+.grp>summary .gav{display:flex}.grp>summary .gav span{width:18px;height:18px;border-radius:6px;background:color-mix(in srgb,var(--c) 75%,#fff);color:#fff;font-size:8.5px;display:grid;place-items:center;margin-left:-5px;border:1.5px solid #fff;font-weight:700}
+.grp>summary .chev{width:14px;height:14px;transition:transform .2s;color:var(--mut)}
+.grp[open]>summary .chev{transform:rotate(90deg)}
+.grp[open]>summary .gav{display:none}
+.grp .gb{display:flex;flex-direction:column;gap:6px;padding:0 6px 6px}
+.card.mini{padding:7px 9px;border-radius:11px;box-shadow:none}
+.card.mini:hover{transform:none;box-shadow:var(--sh)}
+.card.mini .k{align-items:center;gap:8px}
+.card.mini .av{width:26px;height:26px;border-radius:8px;font-size:10.5px}
+.card.mini .av svg{width:14px;height:14px}
+.card.mini .t{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.mini .k>div{min-width:0;flex:1}
+.card.mini .s{font-size:11px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.mini .age{font-size:10.5px;color:var(--mut);white-space:nowrap;font-weight:600}
+.card.mini .age.old{color:var(--red)}
+.card.mini .prog{height:4px;margin-top:6px}
+.seg.view button{display:inline-flex;align-items:center;gap:5px}
 .off{margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
 .off summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
 .off summary::-webkit-details-marker{display:none}
@@ -372,7 +396,7 @@ const CAND_STAGES = ["Screening", "Interview", "Selected", "Offer", "Accepted", 
 const OFF = [{ k: "Rejected", t: "Not taken", c: "#c8364b" }, { k: "Withdrawn", t: "Dropped out", c: "#8a93a6" }, { k: "On hold", t: "On hold", c: "#c98a06" }];
 const SOURCES = ["Indeed", "Naukri", "LinkedIn", "Referral", "Consultant", "Walk-in", "Website", "Internal", "Other"];
 const PRIOS = ["Urgent", "High", "Normal"];
-const S = { docs: { req: [], cand: [] }, log: [], roles: {}, me: {}, hr: null, hrAt: "", page: "flow", focus: "", q: "", dept: "", collar: "", div: "" };
+const S = { docs: { req: [], cand: [] }, log: [], roles: {}, me: {}, hr: null, hrAt: "", page: "flow", focus: "", q: "", dept: "", collar: "", div: "", detail: false, openG: new Set() };
 
 function reqFilled(r){ return (+r.filledPrev || 0) + S.docs.cand.filter((c) => c.reqId === r.id && c.stage === "Joined").length; }
 function reqOpen(r){ return Math.max(0, (+r.positions || 1) - reqFilled(r)); }
@@ -437,7 +461,26 @@ function drawFlow(){
     const h = el("div", "ch"); h.innerHTML = `<i>${s.ic}</i><b>${s.t}</b><span>${lanes[s.k].length}</span>`; col.append(h);
     const items = lanes[s.k].sort((a, b2) => sortKey(a) - sortKey(b2));
     if (!items.length) col.append(el("div", "empty", s.k === "req" ? "No requests waiting" : s.k === "src" ? "Nothing being sourced" : "Drop a candidate here"));
-    items.forEach((x) => col.append(x.type === "req" ? reqCard(x.o, s) : candCard(x.o, s)));
+    const mini = !S.detail;
+    const mk = (x) => x.type === "req" ? reqCard(x.o, s, false, mini) : candCard(x.o, s, false, mini);
+    if (items.length <= 5) items.forEach((x) => col.append(mk(x)));
+    else {
+      const groups = new Map();
+      items.forEach((x) => { const k = x.type === "req" ? (x.o.dept || "No department") : (x.o.title || (candReq(x.o) || {}).title || "No role"); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
+      [...groups.entries()].sort((a, b2) => b2[1].length - a[1].length || a[0].localeCompare(b2[0])).forEach(([k, xs]) => {
+        const id = s.k + "|" + k, d = el("details", "grp");
+        d.open = !!S.q || S.openG.has(id);
+        const sm = el("summary");
+        sm.innerHTML = `<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span class="gt" title="${esc(k)}">${esc(k)}</span><span class="gav">${xs.slice(0, 3).map((x) => `<span>${esc(initials(x.type === "req" ? x.o.title : x.o.name))}</span>`).join("")}</span><span class="gn">${xs.length}</span>`;
+        d.append(sm);
+        const gb = el("div", "gb"); d.append(gb);
+        let filled = false;
+        const fill = () => { if (filled) return; filled = true; xs.forEach((x) => gb.append(mk(x))); };
+        if (d.open) fill();
+        d.addEventListener("toggle", () => { if (d.open) { S.openG.add(id); fill(); } else S.openG.delete(id); });
+        col.append(d);
+      });
+    }
     if (S.roles.hr && CAND_STAGES.includes(s.k)) {
       col.addEventListener("dragover", (e) => { if (dragId) { e.preventDefault(); col.classList.add("drop"); } });
       col.addEventListener("dragleave", () => col.classList.remove("drop"));
@@ -472,12 +515,18 @@ function tagsReq(r){
   if (r.division) t.push(`<span class="tag">${esc(r.division)}</span>`);
   return t.join("");
 }
-function reqCard(r, s, flat){
-  const c = el("div", "card"); c.style.setProperty("--c", s.c);
+function reqCard(r, s, flat, mini){
+  const c = el("div", "card" + (mini ? " mini" : "")); c.style.setProperty("--c", s.c);
   const pos = +r.positions || 1, filled = reqFilled(r), wait = dayN(r.status === "Approved" ? (r.approvedOn || r.requestedOn) : r.requestedOn, todayISO());
   const late = r.needBy && r.needBy < todayISO() && reqOpen(r) > 0;
   const inPipe = S.docs.cand.filter((x) => x.reqId === r.id && CAND_STAGES.includes(x.stage) && x.stage !== "Joined").length;
   const st = r.status === "Sent back" ? "Sent back to " + (r.raisedBy || "the requester") : r.status === "Requested" ? "Raised by " + (r.raisedBy || "HOD") : r.status === "Approved" ? (inPipe ? inPipe + " candidate" + (inPipe === 1 ? "" : "s") + " in play" : "No candidates yet") : r.status;
+  if (mini) {
+    c.innerHTML = `<div class="k"><span class="av pos">${IC.seat}</span><div><div class="t">${esc(r.title || "Position")}${pos > 1 ? " × " + pos : ""}${r.priority === "Urgent" ? ' <span class="tag hi" style="padding:0 6px">Urgent</span>' : ""}</div><div class="s">${esc(st)}${r.status === "Approved" ? " · " + filled + "/" + pos : ""}</div></div>${wait != null && wait >= 0 ? `<span class="age${wait > 30 || late ? " old" : ""}">${wait}d</span>` : ""}</div>${r.status === "Approved" ? `<div class="prog"><i style="width:${Math.min(100, filled / pos * 100)}%"></i></div>` : ""}`;
+    c.title = [r.dept, r.location, r.collar, r.type].filter(Boolean).join(" · ");
+    c.onclick = () => openReq(r.id);
+    return c;
+  }
   c.innerHTML = `<div class="k"><span class="av pos">${IC.seat}</span><div><div class="t">${esc(r.title || "Position")}${pos > 1 ? " × " + pos : ""}</div><div class="s">${esc(r.dept || "")}${r.location ? " · " + esc(r.location) : ""}</div></div></div>
     <div class="tags">${tagsReq(r)}${late ? '<span class="tag late">Past need-by</span>' : ""}</div>
     ${r.status === "Approved" ? `<div class="prog"><i style="width:${Math.min(100, filled / pos * 100)}%"></i></div>` : ""}
@@ -487,8 +536,8 @@ function reqCard(r, s, flat){
   return c;
 }
 let dragId = null;
-function candCard(x, s, flat){
-  const c = el("div", "card"); c.style.setProperty("--c", s.c);
+function candCard(x, s, flat, mini){
+  const c = el("div", "card" + (mini ? " mini" : "")); c.style.setProperty("--c", s.c);
   const r = candReq(x) || {};
   let next = "";
   if (x.stage === "Interview" && x.interviewOn) next = "Interview " + fmtD(x.interviewOn);
@@ -497,7 +546,9 @@ function candCard(x, s, flat){
   else if (x.stage === "Offer" && x.offerOn) next = "Offer sent " + fmtD(x.offerOn);
   else { const d = dayN(x.stageOn || x._at, todayISO()); next = d != null ? d + " day" + (d === 1 ? "" : "s") + " in this stage" : ""; }
   const soon = x.stage === "Accepted" && x.doj && dayN(todayISO(), x.doj) >= 0 && dayN(todayISO(), x.doj) <= 7;
-  c.innerHTML = `<div class="k"><span class="av">${esc(initials(x.name))}</span><div><div class="t">${esc(x.name || "Candidate")}</div><div class="s">${esc(x.title || r.title || "")}${(x.dept || r.dept) ? " · " + esc(x.dept || r.dept) : ""}</div></div></div>
+  const age = dayN(x.stageOn || x._at, todayISO());
+  if (mini) c.innerHTML = `<div class="k"><span class="av">${esc(initials(x.name))}</span><div><div class="t">${esc(x.name || "Candidate")}${soon ? ' <span class="tag soon" style="padding:0 6px">This week</span>' : ""}</div><div class="s">${esc(/in this stage$/.test(next) ? [x.source, x.dept].filter(Boolean).join(" · ") : next)}</div></div>${age != null && age >= 0 ? `<span class="age${age > 30 ? " old" : ""}">${age}d</span>` : ""}</div>`;
+  else c.innerHTML = `<div class="k"><span class="av">${esc(initials(x.name))}</span><div><div class="t">${esc(x.name || "Candidate")}</div><div class="s">${esc(x.title || r.title || "")}${(x.dept || r.dept) ? " · " + esc(x.dept || r.dept) : ""}</div></div></div>
     <div class="tags">${x.source ? `<span class="tag">${esc(x.source)}</span>` : ""}${(x.collar || r.collar) ? `<span class="tag ${(x.collar || r.collar) === "Blue collar" ? "b" : "w"}">${esc(x.collar || r.collar)}</span>` : ""}${soon ? '<span class="tag soon">This week</span>' : ""}${flat ? `<span class="tag">${esc(s.t)}</span>` : ""}</div>
     ${next ? `<div class="nx">${IC.clock}<span>${esc(next)}</span></div>` : ""}`;
   c.onclick = () => openCand(x.id);
@@ -524,6 +575,12 @@ function filterBar(){
     [["", "Both divisions"], ["Machine Tools", "Machine Tools"], ["Components", "Components"]].forEach(([v, t]) => { const b = el("button", S.div === v ? "on" : "", t); b.type = "button"; b.onclick = () => { S.div = v; draw(); }; sd.append(b); });
     f.append(sd);
   }
+  const vw = el("div", "seg view");
+  [[false, "Compact"], [true, "Detailed"]].forEach(([v, t]) => { const b = el("button", S.detail === v ? "on" : "", t); b.type = "button"; b.onclick = () => { S.detail = v; draw(); }; vw.append(b); });
+  const ex = el("button", "", "Expand all"); ex.type = "button"; ex.onclick = () => { document.querySelectorAll(".board .grp").forEach((d) => { d.open = true; }); };
+  const cl = el("button", "", "Collapse all"); cl.type = "button"; cl.onclick = () => { S.openG.clear(); document.querySelectorAll(".board .grp").forEach((d) => { d.open = false; }); };
+  vw.append(ex, cl);
+  f.append(vw);
   return f;
 }
 
