@@ -178,7 +178,8 @@ function showStory(html){
   const f = $("story");
   const trap = "<script>addEventListener('error',function(e){parent.postMessage({auditError:String(e.message)+' (line '+e.lineno+')'},'*')});" +
     "addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^=\"#\"]');if(!a)return;e.preventDefault();var t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(t)parent.postMessage({auditScroll:t.getBoundingClientRect().top+scrollY},'*')},true)<\/script>";
-  f.srcdoc = html.replace(/<head>/i, "<head>" + trap).replace(/<\/body>/i, fit + "</body>");
+  const sizes = "<style>#dn>svg{display:block;width:100%;max-width:190px;height:auto;aspect-ratio:1}#dn>div{min-width:0}.lock>svg{display:block;width:90px;height:100px}.lock>div{min-width:0}.wheel>svg{display:block;width:100%;height:auto;aspect-ratio:1}</style>";
+  f.srcdoc = html.replace(/<head>/i, "<head>" + trap + sizes).replace(/<\/body>/i, fit + "</body>");
   $("sw").hidden = false;
 }
 window.addEventListener("message", (e) => { if (e.source === $("story").contentWindow && e.data && e.data.auditError) console.error("Audit report: " + e.data.auditError); });
