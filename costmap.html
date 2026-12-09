@@ -90,6 +90,7 @@ window.addEventListener("message", (e) => {
   if (!frame() || e.source !== frame().contentWindow) return;
   if (e.data && e.data.mapError) console.error("Cost map: " + e.data.mapError);
 });
+const EXPLAIN = ["explain/glossary.js", "explain/explain.js"].map((f) => '<script src="' + new URL(f + "?v=1", location.href).href + '"><\/script>').join("");
 const SHIM = "<script>addEventListener('error',function(e){parent.postMessage({mapError:String(e.message)+' (line '+e.lineno+')'},'*')});" +
   "addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^=\"#\"]');if(!a)return;var h=a.getAttribute('href');e.preventDefault();var t=h.length>1&&document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:'smooth'})},true);<\/script>";
 
@@ -108,7 +109,7 @@ async function start(){
   $("asof").textContent = "Numbers from ERPNext, " + new Date(j.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
   $("ro").textContent = "";
   const f = frame();
-  f.srcdoc = j.page.replace(/<head>/i, "<head>" + SHIM);
+  f.srcdoc = j.page.replace(/<head>/i, "<head>" + SHIM) + EXPLAIN;
   f.hidden = false;
   $("gate").hidden = true;
 }

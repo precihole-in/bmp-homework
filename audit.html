@@ -76,6 +76,7 @@ main{padding:12px 10px 40px}
 #story{border-radius:10px}
 }
 </style>
+<script src="explain/glossary.js?v=1" defer></script><script src="explain/explain.js?v=1" defer></script>
 </head>
 <body>
 <div class="top">
@@ -179,7 +180,8 @@ function showStory(html){
   const trap = "<script>addEventListener('error',function(e){parent.postMessage({auditError:String(e.message)+' (line '+e.lineno+')'},'*')});" +
     "addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^=\"#\"]');if(!a)return;e.preventDefault();var t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(t)parent.postMessage({auditScroll:t.getBoundingClientRect().top+scrollY},'*')},true)<\/script>";
   const sizes = "<style>#dn>svg{display:block;width:100%;max-width:190px;height:auto;aspect-ratio:1}#dn>div{min-width:0}.lock>svg{display:block;width:90px;height:100px}.lock>div{min-width:0}.wheel>svg{display:block;width:100%;height:auto;aspect-ratio:1}@media(max-width:560px){#dn{grid-template-columns:minmax(0,1fr)!important;justify-items:center}#dn>svg{max-width:170px}#dn>div{width:100%}}</style>";
-  f.srcdoc = html.replace(/<head>/i, "<head>" + trap + sizes).replace(/<\/body>/i, fit + "</body>");
+  const EXPLAIN = ["explain/glossary.js", "explain/explain.js"].map((f) => '<script src="' + new URL(f + "?v=1", location.href).href + '"><\/script>').join("");
+  f.srcdoc = html.replace(/<head>/i, "<head>" + trap + sizes).replace(/<\/body>/i, fit + "</body>") + EXPLAIN;
   $("sw").hidden = false;
 }
 window.addEventListener("message", (e) => { if (e.source === $("story").contentWindow && e.data && e.data.auditError) console.error("Audit report: " + e.data.auditError); });

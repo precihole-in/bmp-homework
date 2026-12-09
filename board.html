@@ -109,6 +109,7 @@ window.addEventListener("message", async (e) => {
   } catch (err) { reply(d.id, false, null, String(err.code || err.message || err)); }
 });
 
+const EXPLAIN = ["explain/glossary.js", "explain/explain.js"].map((f) => '<script src="' + new URL(f + "?v=1", location.href).href + '"><\/script>').join("");
 function shim(docs, can){
   return "<script>(function(){" +
   "var seq=0,wait={},subs={},DOCS=" + JSON.stringify(docs).replace(/</g, "\\u003c") + ";" +
@@ -143,7 +144,7 @@ async function start(){
   $("asof").textContent = "Numbers from ERPNext, " + new Date(at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
   $("ro").textContent = j.canEdit ? "" : "· view only";
   const f = frame();
-  f.srcdoc = j.page.replace(/<head>/i, "<head>" + shim(j.docs, j.canEdit)).replace(/<\/head>/i, "<style>@media(max-width:640px){html body .strip{padding:12px 14px 0}html body .brandbar{font-size:10.5px;letter-spacing:.08em;margin-bottom:8px}html body #brandR{display:none}html body .eb{font-size:11px;letter-spacing:.08em;margin-bottom:4px}html body h1{font-size:22px;line-height:1.2}html body .sub{display:none}html body .top{gap:8px}html body .ctl{font-size:12.5px}html body nav{margin-top:10px;margin-left:-14px;margin-right:-14px;padding:0 8px}html body nav a{flex:none;padding:10px 12px;font-size:14px}html body main{padding:16px 12px 48px}html body .box{padding:14px}html body .cards{grid-template-columns:minmax(0,1fr)}html body nav.story{margin:14px 0 6px;padding:4px 2px 8px}html body nav.story a.st-n{flex:0 0 200px;padding:12px;font-size:inherit}}</style></head>");
+  f.srcdoc = j.page.replace(/<head>/i, "<head>" + shim(j.docs, j.canEdit)).replace(/<\/head>/i, "<style>@media(max-width:640px){html body .strip{padding:12px 14px 0}html body .brandbar{font-size:10.5px;letter-spacing:.08em;margin-bottom:8px}html body #brandR{display:none}html body .eb{font-size:11px;letter-spacing:.08em;margin-bottom:4px}html body h1{font-size:22px;line-height:1.2}html body .sub{display:none}html body .top{gap:8px}html body .ctl{font-size:12.5px}html body nav{margin-top:10px;margin-left:-14px;margin-right:-14px;padding:0 8px}html body nav a{flex:none;padding:10px 12px;font-size:14px}html body main{padding:16px 12px 48px}html body .box{padding:14px}html body .cards{grid-template-columns:minmax(0,1fr)}html body nav.story{margin:14px 0 6px;padding:4px 2px 8px}html body nav.story a.st-n{flex:0 0 200px;padding:12px;font-size:inherit}}</style></head>") + EXPLAIN;
   f.hidden = false;
   $("gate").hidden = true;
 }
