@@ -22,8 +22,10 @@ tr.fw-dig>td{padding:0!important;background:#f6f8fd}
 .fw-dg .sh{display:inline-block;height:6px;border-radius:3px;background:#2b55c7;opacity:.7;vertical-align:middle;margin-right:6px}
 .fw-dg tr.pick{cursor:pointer}.fw-dg tr.pick:hover td{background:#f3f6ff}.fw-dg tr.on td{background:#e8efff;font-weight:600}
 .fw-dg .mut{color:#7a8396}
+.fw-dg div,.fw-dg td{white-space:normal}.fw-dg td.n{white-space:nowrap}
 .fw-dg .note{grid-column:1/-1;color:#5b6478;font-size:12px}
 .fw-dg .rm{color:#5b6478;font-size:11.5px}
+.fw-dg .nar{font-size:10px;color:#8a6d1f;background:#fbf3dc;border-radius:999px;padding:0 6px;white-space:nowrap}
 @media (max-width:760px){.fw-dg{grid-template-columns:minmax(0,1fr)}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.append(st);
   const D = () => (window.WB && WB.inputs && WB.inputs.cutdig) || null;
@@ -34,6 +36,7 @@ tr.fw-dig>td{padding:0!important;background:#f6f8fd}
   const mlab = (m) => MN[+m.slice(5) - 1] || m;
   const fd = (d) => { const p = String(d).split('-'); return p.length === 3 ? +p[2] + ' ' + MN[+p[1] - 1] : d; };
   const open = new Set();
+  const KINDS = /^(Month-end provisions|Provisions reversed|Corrections and transfers|Prepaid cost|Depreciation \(book|Staff reimbursements|Entered and reversed)/;
 
   function panel(acct, o, d, ncols){
     const tr = document.createElement('tr'); tr.className = 'fw-dig'; tr.dataset.acct = acct;
@@ -62,7 +65,7 @@ tr.fw-dig>td{padding:0!important;background:#f6f8fd}
     const billsB = document.createElement('div'); billsB.className = 'box w';
     const drawSup = () => {
       const pos = Math.max(0.0001, ...sup.map((s) => s[1]));
-      supB.innerHTML = `<h5>Who we paid</h5><table><tr><th>Payee</th><th class="n">Amount</th><th class="n">Bills</th></tr>${sup.map((s) => `<tr class="pick${pick === s[0] ? ' on' : ''}" data-s="${esc(s[0])}"><td><span class="sh" style="width:${Math.max(2, Math.max(0, s[1]) / pos * 46)}px"></span>${esc(s[0])}</td><td class="n">${L(s[1])}</td><td class="n">${s[2] || ''}</td></tr>`).join('')}</table><div class="mut" style="margin-top:6px">Tap a payee to see only their items and bills.</div>`;
+      supB.innerHTML = `<h5>Who we paid</h5><table><tr><th>Payee</th><th class="n">Amount</th><th class="n">Bills</th></tr>${sup.map((s) => `<tr class="pick${pick === s[0] ? ' on' : ''}" data-s="${esc(s[0])}"><td><span class="sh" style="width:${Math.max(2, Math.max(0, s[1]) / pos * 46)}px"></span>${KINDS.test(s[0]) ? '<i class="mut">' + esc(s[0]) + '</i>' : esc(s[0])}${s[3] && !KINDS.test(s[0]) ? ' <span class="nar" title="Payee read from the bill narration">from narration</span>' : ''}</td><td class="n">${L(s[1])}</td><td class="n">${s[2] || ''}</td></tr>`).join('')}</table><div class="mut" style="margin-top:6px">Tap a payee to see only their items and bills. Where a bill had no payee, it is read from the narration: a supplier named in it, or the kind of entry (provision, reversal, correction).</div>`;
       supB.querySelectorAll('tr.pick').forEach((r) => r.addEventListener('click', () => { pick = pick === r.dataset.s ? '' : r.dataset.s; drawSup(); drawItems(); drawBills(); }));
     };
     const drawItems = () => {
@@ -72,7 +75,7 @@ tr.fw-dig>td{padding:0!important;background:#f6f8fd}
     };
     const drawBills = () => {
       const bl = (o.bills || []).filter((b) => !pick || b[2] === pick);
-      billsB.innerHTML = `<h5>Biggest bills${d.note ? ` <span class="mut" style="text-transform:none;letter-spacing:0;font-weight:400">(${esc(d.note)})</span>` : ''}</h5><table><tr><th>Date</th><th>Bill</th><th>Paid to</th><th>What for</th><th class="n">Amount</th></tr>${bl.map((b) => `<tr><td>${fd(b[0])}</td><td class="mut">${esc(b[1])}<div class="rm">${esc(b[5] || '')}</div></td><td>${esc(b[2] || '–')}</td><td class="rm">${esc(b[4] || '')}</td><td class="n">${L(b[3])}</td></tr>`).join('') || '<tr><td colspan="5" class="mut">No bills for this payee in the top list.</td></tr>'}</table>${o.nbills > (o.bills || []).length && !pick ? `<div class="mut">Showing the ${o.bills.length} biggest of ${o.nbills}.</div>` : ''}`;
+      billsB.innerHTML = `<h5>Biggest bills${d.note ? ` <span class="mut" style="text-transform:none;letter-spacing:0;font-weight:400">(${esc(d.note)})</span>` : ''}</h5><table><tr><th>Date</th><th>Bill</th><th>Paid to</th><th>What for</th><th class="n">Amount</th></tr>${bl.map((b) => `<tr><td>${fd(b[0])}</td><td class="mut">${esc(b[1])}<div class="rm">${esc(b[5] || '')}</div></td><td>${b[6] === 'kind' ? '<i class="mut">' + esc(b[2]) + '</i>' : (b[6] ? '<span title="Read from the narration">≈ </span>' : '') + esc(b[2] || '–')}</td><td class="rm">${esc(b[4] || '')}</td><td class="n">${L(b[3])}</td></tr>`).join('') || '<tr><td colspan="5" class="mut">No bills for this payee in the top list.</td></tr>'}</table>${o.nbills > (o.bills || []).length && !pick ? `<div class="mut">Showing the ${o.bills.length} biggest of ${o.nbills}.</div>` : ''}`;
     };
     drawSup(); drawItems(); drawBills();
     g.append(supB, itemsB, billsB, ccBox(o));
