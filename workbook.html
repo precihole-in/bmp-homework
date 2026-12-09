@@ -94,10 +94,10 @@ main .fw-t td:first-child,main .fw-t th:first-child{min-width:0;width:44vw;max-w
 const API_URL = "https://script.google.com/macros/s/AKfycbwAqUEK_DWPKlGESLaeDCfuBu-rWDOSzWg-0MxuF7RO5C9p5KJG4wLiTA5hOkVZGkOZ/exec";
 const TK = "bmp-hub-token";
 const FILES = {
-  PMT: ["wb/common/runtime.js", "wb/pmt/calc.js", "wb/pmt/draw.js", "wb/pmt/cut.js", "wb/pmt/x.js", "wb/common/mgmt.js", "wb/common/drawer.js", "wb/common/insights.js", "wb/common/health.js"],
-  PSPL: ["wb/common/runtime.js", "wb/pspl/calc.js", "wb/pspl/draw.js", "wb/pspl/cut.js", "wb/pspl/x.js", "wb/common/mgmt.js", "wb/common/drawer.js", "wb/common/insights.js", "wb/common/health.js"]
+  PMT: ["wb/common/runtime.js", "wb/pmt/calc.js", "wb/pmt/draw.js", "wb/pmt/cut.js", "wb/common/cutdig.js", "wb/pmt/x.js", "wb/common/mgmt.js", "wb/common/drawer.js", "wb/common/insights.js", "wb/common/health.js"],
+  PSPL: ["wb/common/runtime.js", "wb/pspl/calc.js", "wb/pspl/draw.js", "wb/pspl/cut.js", "wb/common/cutdig.js", "wb/pspl/x.js", "wb/common/mgmt.js", "wb/common/drawer.js", "wb/common/insights.js", "wb/common/health.js"]
 };
-const V = "?v=4";
+const V = "?v=5";
 const $ = (id) => document.getElementById(id);
 let idToken = null, transport = "fetch";
 const co = (new URLSearchParams(location.search).get("co") || "PMT").toUpperCase();
