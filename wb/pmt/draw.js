@@ -1,5 +1,5 @@
 (() => {
-  const TABS = ['ins', 'hc', 'fs', 'acc', 'cf', 'afv', 'cfv', 'rec', 'bud', 'cut', 'gp', 'bep', 'bepd', 'roce'];
+  const TABS = ['ins', 'hc', 'now', 'fs', 'acc', 'cf', 'afv', 'cfv', 'rec', 'bud', 'cut', 'gp', 'bep', 'bepd', 'roce'];
   const show = (id) => {
     const t = TABS.includes(id) ? id : 'fs';
     document.querySelectorAll('.fw > section').forEach((s) => { s.hidden = s.id !== t; });

@@ -9,14 +9,11 @@ window.FW = (() => {
   return { NAMES, QTR, lakh, fmtL, fmtP, label, cur };
 })();
 
-dash.calc('mon', {
-  inputs: ['bal', 'heads', 'cashw'],
-  title: 'Month by month figures',
-  description: 'For each closed month: P&L by class, month-end balances (money, receivables, payables, inventory, capital) and cash in and out by kind, in rupees.',
-  fn: (bal, heads, cashw) => {
+const FWAT = () => { const t = new Date((window.WB && window.WB.at) || Date.now()); const s = t.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); return s.slice(0, 7); };
+const PMT_MON = (incl) => (bal, heads, cashw) => {
     const n = new Date();
-    const cur = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0');
-    const months = [...new Set(heads.map((r) => r.month))].filter((m) => m < cur).sort();
+    const cur = incl ? FWAT() : n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0');
+    const months = [...new Set(heads.map((r) => r.month))].filter((m) => (incl ? m <= cur : m < cur)).sort();
     const balMonths = [...new Set(bal.map((r) => r.month))].sort();
     const IN = { 'Advances': 'Advances from customers', 'Cash sales': 'Cash sales', 'Debts received': 'Debts received', 'Loans': 'Loans taken', 'Capital': 'Capital and investments', 'Investments': 'Capital and investments' };
     const OUT = { 'Suppliers': 'Suppliers (TVC)', 'Employees': 'Salaries, statutory and expenses (fixed cost)', 'Expenses paid directly': 'Salaries, statutory and expenses (fixed cost)', 'Statutory and other liabilities': 'Salaries, statutory and expenses (fixed cost)', 'Other': 'Salaries, statutory and expenses (fixed cost)', 'Interest': 'Interest', 'Loans': 'Loan repayments', 'Capital expenditure': 'Capital expenditure', 'Investments': 'Investments', 'Capital': 'Investments', 'Advances': 'Refunds to customers', 'Cash sales': 'Refunds to customers', 'Debts received': 'Refunds to customers', 'Other receipts': 'Salaries, statutory and expenses (fixed cost)' };
@@ -60,7 +57,20 @@ dash.calc('mon', {
       row.debt = row.lt_debt + (-g(c, '22')) + row.cc_debt;
       return row;
     });
-  }
+  };
+
+dash.calc('mon', {
+  inputs: ['bal', 'heads', 'cashw'],
+  title: 'Month by month figures',
+  description: 'For each closed month: P&L by class, month-end balances (money, receivables, payables, inventory, capital) and cash in and out by kind, in rupees.',
+  fn: PMT_MON(false)
+});
+
+dash.calc('monall', {
+  inputs: ['bal', 'heads', 'cashw'],
+  title: 'Month by month figures, including this month so far',
+  description: 'The same figures as the month by month table, with the current part month added as the last row.',
+  fn: PMT_MON(true)
 });
 
 dash.calc('ytd', {

@@ -433,15 +433,12 @@ dash.calc('plweek', {
   }
 });
 
-dash.calc('mon', {
-  inputs: ['heads', 'bs', 'pe_cust', 'pe_supp', 'pe_emp'],
-  title: 'Month by month figures',
-  description: 'For each closed month: P&L by class, month-end balances from the Balance Sheet report, and money in and out. Customer, supplier and employee payment entries are shown as they are; everything else that moved the bank (salaries, statutory dues, loans, transfers) is the net difference to the change in cash and bank, in rupees.',
-  fn: (heads, bs, pe_cust, pe_supp, pe_emp) => {
+const FWAT = () => { const t = new Date((window.WB && window.WB.at) || Date.now()); const s = t.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); return s.slice(0, 7); };
+const PSPL_MON = (incl) => (heads, bs, pe_cust, pe_supp, pe_emp) => {
     const KEYS = ['apr_2026', 'may_2026', 'jun_2026', 'jul_2026', 'aug_2026', 'sep_2026', 'oct_2026', 'nov_2026', 'dec_2026', 'jan_2027', 'feb_2027', 'mar_2027'];
     const ym = (k) => k.slice(4) + '-' + String(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(k.slice(0, 3)) + 1).padStart(2, '0');
     const n = new Date();
-    const cur = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0');
+    const cur = incl ? FWAT() : n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0');
     const G = new Map(bs.filter((r) => r.account).map((r) => [r.account.replace(/ - PSPL$/, ''), r]));
     const prov = bs.find((r) => String(r.account || '').includes('Provisional')) || {};
     const bal = (name, i) => { const r = G.get(name); if (!r) return 0; let v = +(r.opening_balance || 0); for (let j = 0; j <= i; j++) v += +(r[KEYS[j]] || 0); return v; };
@@ -468,7 +465,7 @@ dash.calc('mon', {
     const open = bsAt(-1);
     KEYS.forEach((k, i) => {
       const m = ym(k);
-      if (m >= cur) return;
+      if (incl ? m > cur : m >= cur) return;
       const o = i === 0 ? open : bsAt(i - 1), c = bsAt(i);
       const h = heads.filter((r) => r.month === m);
       const s = (cl) => h.filter((r) => r.cls === cl).reduce((a, r) => a + (+r.amount), 0);
@@ -490,7 +487,20 @@ dash.calc('mon', {
       out.push(row);
     });
     return out;
-  }
+  };
+
+dash.calc('mon', {
+  inputs: ['heads', 'bs', 'pe_cust', 'pe_supp', 'pe_emp'],
+  title: 'Month by month figures',
+  description: 'For each closed month: P&L by class, month-end balances from the Balance Sheet report, and money in and out. Customer, supplier and employee payment entries are shown as they are; everything else that moved the bank (salaries, statutory dues, loans, transfers) is the net difference to the change in cash and bank, in rupees.',
+  fn: PSPL_MON(false)
+});
+
+dash.calc('monall', {
+  inputs: ['heads', 'bs', 'pe_cust', 'pe_supp', 'pe_emp'],
+  title: 'Month by month figures, including this month so far',
+  description: 'The same figures as the month by month table, with the current part month added as the last row.',
+  fn: PSPL_MON(true)
 });
 
 dash.calc('cashw', {

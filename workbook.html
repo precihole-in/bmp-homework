@@ -94,10 +94,10 @@ main .fw-t td:first-child,main .fw-t th:first-child{min-width:0;width:44vw;max-w
 const API_URL = "https://script.google.com/macros/s/AKfycbwAqUEK_DWPKlGESLaeDCfuBu-rWDOSzWg-0MxuF7RO5C9p5KJG4wLiTA5hOkVZGkOZ/exec";
 const TK = "bmp-hub-token";
 const FILES = {
-  PMT: ["wb/common/runtime.js", "wb/pmt/calc.js", "wb/pmt/draw.js", "wb/pmt/cut.js", "wb/common/cutdig.js", "wb/pmt/x.js", "wb/common/mgmt.js", "wb/common/drawer.js", "wb/common/insights.js", "wb/common/health.js"],
-  PSPL: ["wb/common/runtime.js", "wb/pspl/calc.js", "wb/pspl/draw.js", "wb/pspl/cut.js", "wb/common/cutdig.js", "wb/pspl/x.js", "wb/common/mgmt.js", "wb/common/drawer.js", "wb/common/insights.js", "wb/common/health.js"]
+  PMT: ["wb/common/runtime.js", "wb/pmt/calc.js", "wb/pmt/draw.js", "wb/pmt/cut.js", "wb/common/cutdig.js", "wb/pmt/x.js", "wb/common/now.js", "wb/common/mgmt.js", "wb/common/drawer.js", "wb/common/insights.js", "wb/common/health.js"],
+  PSPL: ["wb/common/runtime.js", "wb/pspl/calc.js", "wb/pspl/draw.js", "wb/pspl/cut.js", "wb/common/cutdig.js", "wb/pspl/x.js", "wb/common/now.js", "wb/common/mgmt.js", "wb/common/drawer.js", "wb/common/insights.js", "wb/common/health.js"]
 };
-const V = "?v=6";
+const V = "?v=7";
 const $ = (id) => document.getElementById(id);
 let idToken = null, transport = "fetch";
 const co = (new URLSearchParams(location.search).get("co") || "PMT").toUpperCase();
@@ -157,7 +157,7 @@ async function start(){
     gate("The workbook did not load (" + (e.code || e.message) + "). Reload to try again.", false); return;
   }
   const wb = j.workbook;
-  window.WB = { inputs: wb.inputs, plans: wb.plans || [], canEdit: !!wb.canEdit, company: co,
+  window.WB = { at: wb.at, inputs: wb.inputs, plans: wb.plans || [], canEdit: !!wb.canEdit, company: co,
     savePlan: async (path, data) => { await api("savePlan", { company: co, path, data }, false); } };
   $("asof").textContent = "Data as of " + new Date(wb.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
   $("ro").hidden = !!wb.canEdit;

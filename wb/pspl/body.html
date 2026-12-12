@@ -101,6 +101,12 @@
 .fw-bar-k i{display:block;height:100%;background:var(--royal);border-radius:4px}
 .fw-sm{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 @media print{.fw-ins,.fw-hc-row{break-inside:avoid}.fw-hc-row .fw-hc-body{display:flex}}
+.fw-now-flags{display:flex;flex-direction:column;gap:8px;margin-bottom:var(--cds-gap-md)}
+.fw-now-flag{border:1px solid var(--color-border-line);border-left:6px solid var(--gold);border-radius:var(--cds-radius);padding:10px 12px;background:color-mix(in srgb,#c9a227 7%,var(--color-bg));line-height:1.45}
+.fw-now-flag.r{border-left-color:var(--crimson);background:color-mix(in srgb,#a4243b 6%,var(--color-bg))}
+.fw-now-flag.ok{border-left-color:var(--emerald);background:color-mix(in srgb,#1f7a5a 6%,var(--color-bg))}
+.fw-t tr.fw-now-odd td{background:color-mix(in srgb,#a4243b 7%,var(--color-bg))}
+.fw-tabs .fw-tab-now{border-color:var(--emerald);font-weight:var(--cds-font-weight-medium)}
 </style>
 
 <div class="fw">
@@ -113,6 +119,7 @@
   <nav class="fw-tabs" aria-label="Sheets">
     <button data-tab="ins" class="fw-tab-ins"><span class="n">★</span>Insights</button>
     <button data-tab="hc" class="fw-tab-ins"><span class="n">✚</span>Health check</button>
+    <button data-tab="now" class="fw-tab-now"><span class="n">●</span>Current status</button>
     <button data-tab="fs"><span class="n">1</span>Financial Summary</button>
     <button data-tab="acc"><span class="n">2</span>Accrued Accounts</button>
     <button data-tab="cf"><span class="n">3</span>Cash Flow</button>
@@ -141,6 +148,12 @@
       <div class="fw-hc-secs" data-draw="hc_secs" data-source="health_sum"></div>
     </div>
     <div data-draw="hc_list" data-source="health"></div>
+  </section>
+
+  <section id="now" class="fw-card" hidden>
+    <h2 class="fw-h2">Current status</h2>
+    <p class="fw-sub">Where the year stands right now, including the month in progress, so the totals match what ERPNext shows on its own dashboard. The other sheets stop at the last closed month on purpose; use this one for today's picture and read the part month with care.</p>
+    <div data-draw="now_all" data-source="now"></div>
   </section>
 
   <section id="fs" class="fw-card" hidden>
