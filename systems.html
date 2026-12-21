@@ -10,7 +10,7 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{
-  --navy:#14213d;--royal:#1f3a8a;--royal2:#2c4fae;--gold:#c9a227;--gold2:#e3c565;--ivory:#f7f5ef;--paper:#ffffff;
+  --navy:#0c2458;--royal:#134094;--royal2:#2456b8;--gold:#c9a227;--gold2:#e3c565;--ivory:#f7f5ef;--paper:#ffffff;
   --fg:#1b2333;--mut:#5b6478;--dim:#a3abbb;--line:#e4e1d6;--line2:#d6d2c4;--soft:#f1eee5;
   --ok:#1f7a5a;--warn:#b7791f;--bad:#a4243b;--plum:#6b2d5c;
   --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Source Serif 4",Georgia,serif;--r:14px;
@@ -20,7 +20,7 @@
 html{scroll-behavior:smooth}
 html,body{margin:0;background:var(--ivory);color:var(--fg);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased}
 a{color:var(--royal)}
-.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 28px;background:rgba(20,33,61,.96);backdrop-filter:blur(8px);color:#fff;box-shadow:0 1px 0 rgba(201,162,39,.5)}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 28px;background:rgba(12,36,88,.97);backdrop-filter:blur(8px);color:#fff;box-shadow:0 1px 0 rgba(201,162,39,.5)}
 .top a.back{color:var(--gold2);text-decoration:none;font-weight:600;letter-spacing:.01em}
 .top .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .top .asof{font-size:12px;color:rgba(255,255,255,.7)}
@@ -34,9 +34,16 @@ main{max-width:1320px;margin:0 auto;padding:34px 28px 80px}
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
+/* masthead, like a company letterhead */
+.mast{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 32px;margin-bottom:18px;position:relative;overflow:hidden}
+.mast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--royal),var(--gold) 55%,var(--royal))}
+.mast img{height:62px;width:auto;display:block}
+.mast .mt{text-align:right}
+.mast .mt b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--royal);letter-spacing:.01em}
+.mast .mt span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);font-weight:600}
 /* hero */
 .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:0;margin-bottom:26px;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(20,33,61,.55)}
-.brand{padding:46px 48px 40px;background:linear-gradient(135deg,#14213d 0%,#1f3a8a 70%,#2c4fae 100%);color:#fff;position:relative;overflow:hidden}
+.brand{padding:46px 48px 40px;background:linear-gradient(135deg,#0c2458 0%,#134094 65%,#2456b8 100%);color:#fff;position:relative;overflow:hidden}
 .brand::before{content:"";position:absolute;inset:auto -120px -160px auto;width:460px;height:460px;border-radius:50%;border:1px solid rgba(227,197,101,.25)}
 .brand::after{content:"";position:absolute;inset:auto -60px -100px auto;width:300px;height:300px;border-radius:50%;border:1px solid rgba(227,197,101,.18)}
 .eyebrow{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);font-weight:600}
@@ -69,8 +76,8 @@ main{max-width:1320px;margin:0 auto;padding:34px 28px 80px}
 .journey svg.flow{position:absolute;left:0;right:0;top:34px;width:100%;height:12px;overflow:visible;pointer-events:none}
 .stage{position:relative;z-index:1;text-align:center;cursor:pointer;padding:0 4px}
 .node{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;position:relative;background:var(--paper);border:1.5px solid var(--royal);color:var(--royal);transition:transform .5s var(--ease),background .5s var(--ease),color .5s var(--ease),box-shadow .5s var(--ease)}
-.stage:hover .node{transform:translateY(-4px);box-shadow:0 14px 24px -14px rgba(31,58,138,.6)}
-.stage.sel .node{background:var(--royal);color:#fff;box-shadow:0 14px 24px -12px rgba(31,58,138,.7)}
+.stage:hover .node{transform:translateY(-4px);box-shadow:0 14px 24px -14px rgba(19,64,148,.6)}
+.stage.sel .node{background:var(--royal);color:#fff;box-shadow:0 14px 24px -12px rgba(19,64,148,.7)}
 .node .num{font-family:var(--serif);font-size:26px}
 .node .st{position:absolute;top:-6px;right:-6px;font-size:10px;font-weight:700;background:var(--gold);color:#fff;border-radius:999px;width:20px;height:20px;display:grid;place-items:center;box-shadow:0 0 0 3px var(--paper)}
 .stage .nm{font-size:12.5px;font-weight:600;line-height:1.35;min-height:34px;color:var(--navy)}
@@ -105,7 +112,7 @@ main{max-width:1320px;margin:0 auto;padding:34px 28px 80px}
 /* table */
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
 .tools input{font:inherit;background:var(--ivory);border:1px solid var(--line2);color:var(--fg);border-radius:999px;padding:9px 16px;min-width:260px;outline:none;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
-.tools input:focus{border-color:var(--royal);box-shadow:0 0 0 3px rgba(31,58,138,.12)}
+.tools input:focus{border-color:var(--royal);box-shadow:0 0 0 3px rgba(19,64,148,.12)}
 .chip{font:inherit;font-size:12px;border:1px solid var(--line2);background:var(--paper);color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer;transition:all .3s var(--ease)}
 .chip:hover{border-color:var(--royal);color:var(--royal)}
 .chip.on{color:#fff;background:var(--royal);border-color:var(--royal);font-weight:600}
@@ -120,7 +127,7 @@ td.proc{font-weight:500;min-width:240px;color:var(--navy)}
 td.proc .live{display:inline-block;margin-left:8px;font-size:9.5px;font-weight:700;letter-spacing:.12em;color:var(--ok);background:rgba(31,122,90,.09);padding:2px 7px;border-radius:999px;vertical-align:middle}
 tbody tr:not(.stg){transition:background .3s var(--ease)}
 tbody tr:not(.stg):hover td{background:#faf8f2}
-.lk{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;text-decoration:none;color:var(--royal);border:1px solid rgba(31,58,138,.28);background:rgba(31,58,138,.04);border-radius:999px;padding:4px 11px;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis;transition:all .3s var(--ease)}
+.lk{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;text-decoration:none;color:var(--royal);border:1px solid rgba(19,64,148,.28);background:rgba(19,64,148,.04);border-radius:999px;padding:4px 11px;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis;transition:all .3s var(--ease)}
 .lk:hover{background:var(--royal);color:#fff}
 .lk.t{color:var(--fg);border-color:var(--line2);background:transparent}
 .ok{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(31,122,90,.1);color:var(--ok);font-weight:700;font-size:13px}
@@ -133,7 +140,7 @@ td.who .role{margin:1px 0}
 .sig b{color:var(--gold);font-weight:600}
 body.show .adm,body.show .intonly{display:none!important}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.kpi:nth-child(3){border-right:0}.kpi:nth-child(-n+3){border-bottom:1px solid var(--line)}.proof{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.journey{grid-template-columns:repeat(4,1fr);row-gap:24px}.journey svg.flow{display:none}}
-@media (max-width:620px){main{padding:18px 12px 50px}.top{padding:9px 14px}.brand{padding:28px 22px}.sec{padding:22px 16px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)}.kpi:nth-child(2n){border-right:0!important}.journey{grid-template-columns:repeat(2,1fr)}.tools input{min-width:0;flex:1}.trend{gap:5px}.trend .b span{font-size:9px}.big{font-size:46px}.dr{grid-template-columns:92px 1fr 40px}.sec h2{font-size:22px}}
+@media (max-width:620px){.mast{padding:18px;justify-content:center;text-align:center}.mast img{height:44px}.mast .mt{text-align:center}.mast .mt b{font-size:22px}main{padding:18px 12px 50px}.top{padding:9px 14px}.brand{padding:28px 22px}.sec{padding:22px 16px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)}.kpi:nth-child(2n){border-right:0!important}.journey{grid-template-columns:repeat(2,1fr)}.tools input{min-width:0;flex:1}.trend{gap:5px}.trend .b span{font-size:9px}.big{font-size:46px}.dr{grid-template-columns:92px 1fr 40px}.sec h2{font-size:22px}}
 @media print{.top,.tools{display:none}.rv{opacity:1;transform:none}.wrap{max-height:none;overflow:visible}body{background:#fff}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
@@ -149,7 +156,7 @@ body.show .adm,body.show .intonly{display:none!important}
   </div>
 </div>
 <main>
-  <div id="gate"><h2 style="margin-top:0">Systems Master</h2><p id="gate-msg">Connecting…</p><div id="gbtn" hidden></div></div>
+  <div id="gate"><img src="img/precihole-logo.png" alt="Precihole" style="height:44px;margin-bottom:6px"><h2 style="margin-top:0">Systems Master</h2><p id="gate-msg">Connecting…</p><div id="gbtn" hidden></div></div>
   <div id="app" hidden></div>
 </main>
 <script>
@@ -231,7 +238,7 @@ function whoCell(kind, r){
 }
 function ring(pct, size, stroke, color){
   const R = (size - stroke) / 2, C = 2 * Math.PI * R, off = C * (1 - (pct || 0) / 100);
-  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + " " + size + '"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3a8a"/><stop offset="1" stop-color="' + (color || "#c9a227") + '"/></linearGradient></defs>' +
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + " " + size + '"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#134094"/><stop offset="1" stop-color="' + (color || "#c9a227") + '"/></linearGradient></defs>' +
     '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + R + '" fill="none" stroke="#eeeae0" stroke-width="' + stroke + '"/>' +
     '<circle class="rg" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + R + '" fill="none" stroke="url(#rg)" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '" data-off="' + off + '" transform="rotate(-90 ' + size / 2 + " " + size / 2 + ')" style="transition:stroke-dashoffset 1.8s cubic-bezier(.22,.61,.36,1)"/>' +
     '<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#14213d" font-family="Source Serif 4,Georgia,serif" font-size="' + size * 0.24 + '" font-weight="400">' + (pct == null ? "n/a" : Math.round(pct) + "%") + "</text></svg>";
@@ -251,18 +258,19 @@ function render(){
   const stages = (D.stages || []).concat([...new Set(rows.map((r) => r.stage).filter((s) => s && !(D.stages || []).includes(s)))]);
   const lw = P.lastWeek, tw = P.thisWeek;
   let h = "";
-  h += '<section class="hero rv"><div class="brand"><div class="eyebrow">Precihole Machine Tools · Systems Master</div>' +
+  h += '<header class="mast rv"><img src="img/precihole-logo.png" alt="Precihole: Inspire, Innovate, Deliver"><div class="mt"><b>Systems Master</b><span>Precihole Machine Tools</span></div></header>';
+  h += '<section class="hero rv"><div class="brand"><div class="eyebrow">Business on Autopilot</div>' +
     "<h1>Every process.<br><em>A system behind it.</em></h1>" +
     "<p>Our Systems Master maps how the whole company runs, from the moment an order arrives to the support functions behind it. Each process has a flowchart, a tracked FMS or a checklist, a coordinator who follows it up and a problem solver who unblocks it, and the work is scored every week.</p>" +
     '<div class="purpose"><small>Our core purpose</small>To enable industry to build a more capable world.</div>' +
     '<div class="pulse"><i></i>' + nf(P.sources && P.sources.all) + " systems running live right now</div></div>" +
     '<div class="ringbox">' + ring(cov, 168, 8) + '<div><div class="k">System coverage</div><div class="v"><b>' + rows.filter(sysd).length + "</b> of <b>" + rows.length + "</b> processes already run on a system (FMS, checklist or another tracked tool).<br>" + cnt("Flowchart") + " mapped as flowcharts, " + cnt("Training Video") + " with a training video.</div></div></div></section>";
-  const K = [[rows.length, "Processes", "#14213d"], [depts.length, "Departments", "#6b2d5c"], [fmsN, "F.M.S.", "#1f3a8a"], [cnt("Checklist"), "Checklists", "#1f7a5a"], [cnt("Flowchart"), "Flowcharts", "#c9a227"], [cnt("Training Video"), "Training videos", "#a4243b"]];
+  const K = [[rows.length, "Processes", "#14213d"], [depts.length, "Departments", "#6b2d5c"], [fmsN, "F.M.S.", "#134094"], [cnt("Checklist"), "Checklists", "#1f7a5a"], [cnt("Flowchart"), "Flowcharts", "#c9a227"], [cnt("Training Video"), "Training videos", "#a4243b"]];
   h += '<section class="kpis rv">' + K.map((k) => '<div class="kpi" style="--c:' + k[2] + '"><div class="n" data-count="' + k[0] + '">0</div><div class="l">' + k[1] + "</div></div>").join("") + "</section>";
 
   // journey
   h += '<section class="sec rv"><h2>The order journey <span class="tag">Order of the master</span></h2><p class="sub">The eight stages an order passes through, and the processes that carry it. The number is processes in each stage; the bar is how many of them already run on a system. Tap a stage to filter the master below.</p><div class="journey">' +
-    '<svg class="flow" viewBox="0 0 1000 12" preserveAspectRatio="none"><defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#1f3a8a" stop-opacity=".35"/><stop offset=".5" stop-color="#1f3a8a" stop-opacity=".55"/><stop offset="1" stop-color="#c9a227" stop-opacity=".6"/></linearGradient><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#c9a227" stop-opacity="0"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/></linearGradient></defs><line x1="60" y1="6" x2="940" y2="6" stroke="url(#fl)" stroke-width="1.5"/><rect y="5" height="2" width="140" fill="url(#fg)"><animate attributeName="x" from="-60" to="940" dur="7s" repeatCount="indefinite"/></rect></svg>' +
+    '<svg class="flow" viewBox="0 0 1000 12" preserveAspectRatio="none"><defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#134094" stop-opacity=".35"/><stop offset=".5" stop-color="#134094" stop-opacity=".55"/><stop offset="1" stop-color="#c9a227" stop-opacity=".6"/></linearGradient><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#c9a227" stop-opacity="0"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/></linearGradient></defs><line x1="60" y1="6" x2="940" y2="6" stroke="url(#fl)" stroke-width="1.5"/><rect y="5" height="2" width="140" fill="url(#fg)"><animate attributeName="x" from="-60" to="940" dur="7s" repeatCount="indefinite"/></rect></svg>' +
     stages.slice(0, 8).map((s) => {
       const rs = rows.filter((r) => r.stage === s), sy = rs.filter(sysd).length, p = rs.length ? Math.round(sy * 100 / rs.length) : 0;
       return '<div class="stage' + (S.stage === s ? " sel" : "") + '" data-stage="' + esc(s) + '"><div class="node"><span class="num">' + rs.length + '</span><span class="st">' + stageNo(s) + '</span></div><div class="nm">' + esc(shortStage(s)) + '</div><div class="bar"><i data-w="' + p + '"></i></div><div class="cv">' + sy + " on a system</div></div>";
