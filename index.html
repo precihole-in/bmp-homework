@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Precihole Autopilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--royal:#1f3a8a;--gold:#c9a227;--plum:#6b2d5c;--emerald:#1f7a5a;--crimson:#a4243b;--navy:#14213d;--sky:#2f6fb5;
 --bg:#f6f7fb;--panel:#fff;--line:#e2e6ef;--fg:#18203a;--mute:#5d6782;--r:14px}
@@ -140,13 +142,85 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
 .ix .go a.btn{flex:1;text-align:center;padding:8px 12px;font-size:14px}
 .ix .go button.btn{padding:8px 14px;font-size:14px}
 }
+
+/* ===== 21 Dec 2026 redesign: Precihole letterhead, navy and gold ===== */
+:root{--navy2:#0c2458;--brand:#134094;--brand2:#2456b8;--gold2:#e3c565;--ivory:#f6f4ee;--line2:#e6e2d7;--ease:cubic-bezier(.22,.61,.36,1)}
+body{background:var(--ivory);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14.5px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;padding:26px 28px 80px}
+.gate{background:radial-gradient(900px 500px at 85% -10%,rgba(36,86,184,.85),transparent 60%),linear-gradient(140deg,#081b45,#0c2458 50%,#134094)}
+.gate-in{border-radius:22px;padding:38px 34px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.gate-in img{height:54px}
+.gate-in .eyebrow{color:#9a7a14;letter-spacing:.26em;font-size:11px}
+.gate h1,.hero h1,.ix .t{font-family:"Source Serif 4",Georgia,serif}
+.gate h1{color:var(--brand);font-size:32px;margin:0}
+.gate h1 em{font-style:italic;color:var(--gold)}
+#gate-msg{color:var(--mute);margin:0}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:0 2px 22px}
+.mast img{height:52px;display:block}
+.me{gap:10px;font-size:13px}
+.me #me-name{font-weight:600;color:var(--fg)}
+.me .pill{background:rgba(19,64,148,.08)!important;color:var(--brand)!important;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px}
+.btn{background:var(--brand);border-color:var(--brand);border-radius:999px;transition:all .3s var(--ease)}
+.btn.ghost{background:transparent;color:var(--brand);border-color:rgba(19,64,148,.35)}
+.btn.ghost:hover{background:var(--brand);color:#fff}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:46px 52px 42px;color:#fff;background:radial-gradient(1000px 420px at 90% -30%,rgba(36,86,184,.9),transparent 60%),linear-gradient(140deg,#081b45 0%,#0c2458 45%,#134094 100%);box-shadow:0 40px 80px -50px rgba(8,27,69,.9)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(227,197,101,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(227,197,101,.07) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);mask-image:linear-gradient(90deg,transparent 35%,#000);pointer-events:none}
+.hero .eb{position:relative;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-weight:600}
+.hero h1{position:relative;font-weight:400;color:#fff;font-size:clamp(38px,5.4vw,72px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 0}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero .hi{position:relative;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;margin-top:26px;font-size:14px;color:rgba(255,255,255,.78)}
+.hero .hi b{color:#fff;font-weight:600}
+.hero .hi .lv{display:inline-flex;align-items:center;gap:8px}
+.hero .hi .lv i{width:8px;height:8px;border-radius:50%;background:#4fd39f;animation:pl 2.4s var(--ease) infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(79,211,159,.6)}70%{box-shadow:0 0 0 9px rgba(79,211,159,0)}100%{box-shadow:0 0 0 0 rgba(79,211,159,0)}}
+.bar2{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:48px 2px 18px}
+.bar2 h2{margin:0;font-family:"Source Serif 4",Georgia,serif;color:var(--navy2);font-size:30px;letter-spacing:-.01em}
+.bar2 h2 small{display:block;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+#admtools{margin:0}
+.ix{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;counter-reset:none}
+.ix li{position:relative;counter-increment:none;background:#fff;border:1px solid var(--line2);border-radius:20px;padding:24px 24px 20px;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:0;min-height:230px;overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease)}
+.ix.shown li{opacity:1;transform:none}
+.ix li::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;width:auto;border-radius:0;background:linear-gradient(90deg,var(--brand),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease);grid-row:auto;display:block}
+.ix li:hover{box-shadow:0 26px 46px -30px rgba(8,27,69,.55);border-color:rgba(19,64,148,.25);transform:translateY(-4px)}
+.ix li:hover::before{transform:scaleX(1)}
+.ix .ic{align-self:flex-start;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(140deg,#0c2458,#134094);color:var(--gold2);box-shadow:0 12px 22px -14px rgba(8,27,69,.9);margin-bottom:20px}
+.ix .ic svg{width:25px;height:25px}
+.ix .no{position:absolute;top:22px;right:24px;font-family:"Source Serif 4",Georgia,serif;font-size:15px;color:#c9c3b2}
+.ix .t{font-size:23px;font-weight:400;color:var(--navy2);line-height:1.15;letter-spacing:-.005em}
+.ix .a{grid-column:auto;color:var(--mute);font-size:13.5px;line-height:1.5;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ix .go{grid-row:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;align-items:center;margin-top:auto;padding-top:20px}
+.ix .go a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:13px;padding:8px 16px;background:transparent;color:var(--brand);border:1px solid rgba(19,64,148,.3)}
+.ix .go a.btn::after{content:"→";transition:transform .3s var(--ease)}
+.ix .go a.btn:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.ix .go a.btn:hover::after{transform:translateX(3px)}
+.ix .go button.btn{margin-left:auto;border:0;background:none;color:var(--mute);font-size:12.5px;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+.ix .who{grid-column:auto;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);font-size:12px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ix .who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ix .who button{flex:none;color:var(--brand);font-weight:600}
+.ix li.empty{min-height:0;opacity:1;transform:none}
+.foot{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;border-top:0;margin-top:70px;text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.foot img{height:24px;opacity:.85}
+.foot small{display:block;width:100%;letter-spacing:0;text-transform:none;font-size:12px;color:#8a92a3;margin-top:6px}
+dialog{border-radius:20px}
+.dlg h3{font-family:"Source Serif 4",Georgia,serif;color:var(--brand)}
+@media (max-width:700px){
+.wrap{padding:16px 14px 50px}.mast img{height:40px}
+.hero{padding:30px 22px 28px;border-radius:20px}.hero .hi{gap:8px 18px;font-size:13px}
+.bar2{margin-top:34px}.bar2 h2{font-size:24px}
+.ix{grid-template-columns:1fr;gap:12px}.ix li{min-height:0;padding:20px}
+.ix .ic{width:44px;height:44px;margin-bottom:14px}.ix .t{font-size:21px}
+.ix .go a.btn{flex:1;justify-content:center}
+.ix li>*{order:0!important}.ix .go{margin-top:16px;padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){.ix li{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 
 <section class="gate" id="gate" aria-label="Sign in">
   <div class="gate-in">
-    <div class="eyebrow">Precihole Group</div>
+    <img src="img/precihole-logo.png" alt="Precihole: Inspire, Innovate, Deliver">
+    <div class="eyebrow">Business on Autopilot</div>
     <h1>Precihole <em>Autopilot</em></h1>
     <p id="gate-msg">Connecting…</p>
     <div id="gbtn" hidden></div>
@@ -155,14 +229,15 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
 </section>
 
 <main class="wrap" id="app" hidden>
-  <header class="top">
-    <div>
-      <div class="eyebrow">Precihole Group</div>
-      <h1>Precihole <em>Autopilot</em></h1>
-      <p class="lede">One place for the systems that run Precihole. You see the items you have been given access to.</p>
-    </div>
+  <header class="mast">
+    <img src="img/precihole-logo.png" alt="Precihole: Inspire, Innovate, Deliver">
     <div class="me"><span id="me-name"></span><span class="pill" id="me-role"></span><button class="btn small ghost" id="signout">Sign out</button></div>
   </header>
+  <section class="hero">
+    <div class="eb">Precihole Group · Business on Autopilot</div>
+    <h1 id="hello">Precihole <em>Autopilot</em></h1>
+    <div class="hi"><span class="lv"><i></i><span id="hcount">Your systems</span></span><span id="hdate"></span><span>Numbers refresh every evening at <b>7:15 pm</b></span></div>
+  </section>
 
   <h2 hidden>Today's digest</h2>
   <p class="sub" hidden>Worked out from ERPNext every evening at 7:15 pm, and whenever Azhar asks for a refresh. Changes are against the digest before it.</p>
@@ -174,13 +249,14 @@ dialog::backdrop{background:rgba(20,33,61,.35)}
     <div class="cos" id="cos"></div>
   </div>
 
+  <div class="bar2"><h2><small>Your systems</small>Everything that runs Precihole.</h2>
   <div class="tools" id="admtools" hidden>
     <button class="btn small" id="add">+ Add item</button>
     <button class="btn small ghost" id="people">People</button>
-  </div>
+  </div></div>
   <ol class="ix" id="index"></ol>
 
-  <p class="foot">The Financial Workbooks refresh every evening at 7:15 pm from ERPNext. Only people on the list can sign in, and each person sees only the items shared with them. The data stays in Precihole's Google account.</p>
+  <div class="foot"><img src="img/precihole-logo.png" alt=""> Business on Autopilot<small>Only people on the list can sign in, and each person sees only what is shared with them. Data stays in Precihole's Google account.</small></div>
 </main>
 
 <dialog id="dlg-item"><form class="dlg" method="dialog" id="f-item">
@@ -378,27 +454,57 @@ function tokFor(email, cos){ return cos.length === COS.length ? [email] : cos.ma
 function coChecks(prefix, on, label){ const w = el("span", "cochk2"); COS.forEach((c) => { const l = el("label"); const x = el("input"); x.type = "checkbox"; x.value = prefix + ":" + c; x.checked = on.includes(c); l.append(x, document.createTextNode(" " + c)); w.append(l); }); const row = el("div", "corow"); row.append(el("span", "", label), w); return row; }
 async function loadPeople(){ if (!people) { const j = await api("users"); people = j.users || []; } return people; }
 function nameOf(email){ const u = (people || []).find((x) => x.email.toLowerCase() === email); return u && u.name ? u.name : email; }
+const ICONS = {
+  hub: '<path d="M4 6.5l2 2 3.5-4M4 13.5l2 2 3.5-4M12.5 6h7.5M12.5 13h7.5M12.5 19.5h7.5M4 20l2 0"/>',
+  workbook: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  audit: '<path d="M12 2.5l7.5 3v6c0 4.7-3.2 8.6-7.5 10-4.3-1.4-7.5-5.3-7.5-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  board: '<rect x="3" y="3.5" width="18" height="12" rx="1.5"/><path d="M12 15.5V20M8 21h8M7 11l3-3 2.5 2.5L17 6"/>',
+  costmap: '<circle cx="5" cy="6" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7 6.5c5 0 5 5 10 5.5M7 17.5c5 0 5-5 10-5.5"/>',
+  stock: '<path d="M3 8l9-4.5L21 8v8.5L12 21l-9-4.5z"/><path d="M3 8l9 4.5L21 8M12 12.5V21"/>',
+  systems: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/>',
+  recruit: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 8v6M14 11h6"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
+  other: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'
+};
+function iconOf(it){
+  const l = String(it.link || ""), t = String(it.title || "").toLowerCase();
+  const k = ICONS[l] ? l : /task.?hub/.test(l + t) ? "hub" : /12 week|12wy/.test(t) ? "target" : /board/.test(t) ? "board" : "other";
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ICONS[k] + "</svg>";
+}
+function hello(){
+  const h = +new Date().toLocaleString("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" });
+  const part = h < 12 ? "morning" : h < 17 ? "afternoon" : "evening";
+  const first = String((me && me.name) || "").split(/\s+/)[0];
+  $("hello").innerHTML = "Good " + part + (first ? ", " + first.replace(/[&<>]/g, "") : "") + ".<br><em>Precihole on Autopilot.</em>";
+  $("hcount").textContent = items.length + (items.length === 1 ? " system" : " systems") + " open to you";
+  $("hdate").textContent = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+}
 function renderIndex(){
-  const box = $("index"); box.replaceChildren();
+  const box = $("index"); box.replaceChildren(); box.classList.remove("shown");
   const adm = me.role === "admin";
+  hello();
   if (!items.length) { box.append(el("li", "card empty", adm ? "Nothing here yet. Add the first item." : "Nothing has been shared with you yet. Ask Azhar.")); return; }
-  items.forEach((it) => {
-    const li = el("li");
+  items.forEach((it, n) => {
+    const li = el("li"); li.style.transitionDelay = Math.min(n * 60, 600) + "ms";
+    const ic = el("div", "ic"); ic.innerHTML = iconOf(it); li.append(ic);
+    li.append(el("div", "no", String(n + 1).padStart(2, "0")));
     li.append(el("div", "t", it.title));
+    if (it.about) { const a = el("div", "a", it.about); a.title = it.about; li.append(a); }
     const go = el("div", "go");
     if (["workbook", "audit", "board", "costmap", "stock", "systems", "recruit"].includes(it.link)) {
       (it.cos || me.companies).filter((c) => me.companies.includes(c) && (it.link !== "systems" || c === "PMT")).forEach((c) => { const a = el("a", "btn small", c); a.href = it.link + ".html?co=" + c; go.append(a); });
     } else if (it.link) { const a = el("a", "btn small", "Open"); a.href = it.link; a.target = "_blank"; a.rel = "noopener"; go.append(a); }
     if (adm) { const e = el("button", "btn small ghost", "Edit"); e.onclick = () => openItem(it); go.append(e); }
     li.append(go);
-    if (it.about) li.append(el("div", "a", it.about));
     if (adm) {
       const w = el("div", "who"); const v = it.viewers || [];
-      w.append(document.createTextNode(v.length ? "Can view: " + v.map((t) => { const [e, c] = t.split(":"); return nameOf(e) + (c && CO_LINKS.includes(it.link) ? " (" + c + ")" : ""); }).join(", ") : "Only admins can view"));
+      const names = v.map((t) => { const [e, c] = t.split(":"); return nameOf(e) + (c && CO_LINKS.includes(it.link) ? " (" + c + ")" : ""); });
+      const sp = el("span", "", v.length ? "Shared with " + names.length + (names.length === 1 ? " person" : " people") : "Admins only"); sp.title = names.join(", "); w.append(sp);
       const b = el("button", "", "Access"); b.onclick = () => openItem(it, true); w.append(b); li.append(w);
     }
     box.append(li);
   });
+  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("shown")));
 }
 async function openItem(r, focusAccess){
   const f = $("f-item"); f.reset();
