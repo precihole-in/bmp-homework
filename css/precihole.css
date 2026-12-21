@@ -1,0 +1,59 @@
+/* Precihole Autopilot: one look for every page (21 Dec 2026).
+   Brand blue #134094 is taken from the registered logo. Change a colour here and every page follows.
+   Pages keep their own layout; this file maps their colour names onto the brand and styles the shared
+   top bar and sign-in card. Loaded last in each page's <head>. */
+html:root{
+  color-scheme:light;
+  --ph-navy:#0c2458;--ph-blue:#134094;--ph-blue2:#2456b8;--ph-gold:#c9a227;--ph-gold2:#e3c565;
+  --ph-ivory:#f6f4ee;--ph-line:#e6e2d7;--ph-ink:#16203a;--ph-mut:#626b80;
+  --ph-sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--ph-serif:"Source Serif 4",Georgia,serif;
+  --ph-ease:cubic-bezier(.22,.61,.36,1);
+  /* Financial Workbook (Claude workbook names) */
+  --font-anthropic-sans:var(--ph-sans);--font-anthropic-serif:var(--ph-serif);
+  --color-fg:var(--ph-ink);--color-fg-muted:var(--ph-mut);--color-bg:#fff;--color-panel:#fff;--color-border-line:var(--ph-line);
+  --cds-text-secondary:var(--ph-mut);--cds-chart-axis:#cfcab9;--cds-surface-popover:#fff;--cds-border:var(--ph-line);
+  /* Recruitment board and hire form */
+  --ink:var(--ph-navy);--ink2:#1f3a7a;--line:var(--ph-line);--gold:var(--ph-gold);--gold2:var(--ph-gold2);
+  --sans:var(--ph-sans);--serif:var(--ph-serif)
+}
+body.ph-page{background:var(--ph-ivory);font-family:var(--ph-sans);-webkit-font-smoothing:antialiased}
+body.ph-page.ph-recruit{--bg:var(--ph-ivory)}
+
+/* shared top bar */
+html body .top{background:linear-gradient(90deg,#081b45 0%,#0c2458 45%,#134094 100%);color:#fff;padding:9px 24px;gap:12px;box-shadow:0 1px 0 rgba(201,162,39,.6);position:relative;z-index:5}
+html body .top > a:first-child{display:inline-flex;align-items:center;gap:12px;color:var(--ph-gold2);font-weight:600;text-decoration:none;letter-spacing:.01em}
+html body .top a{color:var(--ph-gold2)}
+.ph-chip{display:inline-flex;align-items:center;background:#fff;border-radius:9px;padding:4px 9px;height:32px;box-shadow:0 4px 10px -6px rgba(0,0,0,.5)}
+.ph-chip img{height:22px;display:block}
+html body .top .cos button{font:inherit;font-size:12.5px;font-weight:600;border:1px solid rgba(227,197,101,.6);background:transparent;color:#fff;border-radius:999px;padding:5px 15px;transition:background .3s var(--ph-ease),color .3s var(--ph-ease)}
+html body .top .cos button:hover{background:rgba(227,197,101,.15)}
+html body .top .cos button.on{background:var(--ph-gold2);color:var(--ph-navy);border-color:var(--ph-gold2)}
+html body .top .asof{color:rgba(255,255,255,.7)}
+
+/* sign-in card */
+html body #gate{background:#fff;border:1px solid var(--ph-line);border-radius:20px;box-shadow:0 30px 60px -38px rgba(8,27,69,.55);padding:34px 30px}
+html body #gate h2{font-family:var(--ph-serif);font-weight:400;color:var(--ph-blue);font-size:26px;margin:6px 0 4px}
+html body #gate p{color:var(--ph-mut)}
+.ph-glogo{height:46px;display:block;margin:0 auto 6px}
+
+/* framed pages sit on ivory */
+html body #board{background:var(--ph-ivory)}
+
+/* Financial Workbook inside */
+html body .fw{--royal:var(--ph-blue);--navy:var(--ph-navy);--gold:var(--ph-gold)}
+html body .fw-card{background:#fff;border-color:var(--ph-line);border-top-color:var(--ph-blue);border-radius:16px}
+html body .fw-title{letter-spacing:-.01em}
+html body .fw-tabs{background:var(--ph-ivory);border-bottom-color:var(--ph-blue)}
+html body .fw-tabs button{background:#fff;border-color:var(--ph-line)}
+html body .fw-tabs button.on{background:var(--ph-blue);border-color:var(--ph-blue)}
+
+/* Recruitment board */
+html body.ph-recruit{--s1:#134094;--s2:#2456b8}
+
+/* hire form: brand navy behind the card, blue and gold accents */
+html body.ph-hire{--a:var(--ph-blue);--b:var(--ph-blue2);background:radial-gradient(120% 60% at 50% -10%,#2456b8 0,#0c2458 55%,#081b45 100%) fixed}
+.ph-hlogo{display:block;margin:0 auto 14px;background:#fff;border-radius:12px;padding:6px 12px;width:max-content}
+.ph-hlogo img{height:30px;display:block}
+
+@media (max-width:640px){html body .top{padding:8px 14px}.ph-chip{height:28px;padding:3px 7px}.ph-chip img{height:18px}}
+@media print{html body .top{background:none;color:#000;box-shadow:none}}

@@ -1,0 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+/* Precihole look for the framed pages (Board Review, Cost Flow Map, Stock Dashboard, Audit story).
+   Only fonts and brand colours change; layouts and charts are left as built. The frame sets
+   data-ph on <html> to say which page it is. */
+html[data-ph]{color-scheme:light}
+html[data-ph] body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+html[data-ph] body *:not(code):not(pre):not(kbd):not(samp){font-family:inherit}
+html[data-ph] :is(h1,h2,h3,.serif,.title){font-family:"Source Serif 4",Georgia,serif!important;letter-spacing:-.005em}
+html[data-ph=board]{--bg:#f6f4ee;--hd:#0c2458;--co:#134094;--co2:#0c2458;--ty:#134094;--ink:#16203a;--line:#e6e2d7}
+html[data-ph=costmap]{--ink:#0c2458;--bg:#f6f4ee;--rule:#e6e2d7;--fac:#c9a227}
+html[data-ph=costmap] body{background:#f6f4ee}
+html[data-ph=stock]{--indigo:#134094;--plum:#2456b8;--rose:#9a7a14;--coral:#c9a227;--ink:#0c2458;--line:#e6e2d7}
+html[data-ph=stock] .hero h1 .big{background:linear-gradient(100deg,#134094,#2456b8 45%,#c9a227);-webkit-background-clip:text;background-clip:text}
+html[data-ph=stock] body{background:#f6f4ee}
+html[data-ph=audit]{--blue:#134094;--bt:#e7edf8;--bg:#fff;--card:#faf8f2;--line:#e6e2d7;--amb:#a8800e}

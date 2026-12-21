@@ -275,10 +275,11 @@ svg text{font-family:var(--sans)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script src="explain/glossary.js?v=1" defer></script><script src="explain/explain.js?v=1" defer></script>
+<link rel="stylesheet" href="css/precihole.css?v=1">
 </head>
-<body>
+<body class="ph-page ph-recruit">
 <div class="top">
-  <a href="./">&larr; Precihole Autopilot</a>
+  <a href="./"><span class="ph-chip"><img src="img/precihole-logo.png" alt="Precihole"></span>← Autopilot</a>
   <div class="cos" id="cos"></div>
   <span class="asof" id="asof"></span>
 </div>
@@ -305,7 +306,7 @@ svg text{font-family:var(--sans)}
   </div>
 </div>
 <main>
-  <div id="gate"><h2>Recruitment</h2><p id="gate-msg">Connecting…</p><div id="gbtn" hidden></div></div>
+  <div id="gate"><img class="ph-glogo" src="img/precihole-logo.png" alt="Precihole"><h2>Recruitment</h2><p id="gate-msg">Connecting…</p><div id="gbtn" hidden></div></div>
   <section class="pg" id="pg-flow"></section>
   <section class="pg" id="pg-status"></section>
   <section class="pg" id="pg-history"></section>
