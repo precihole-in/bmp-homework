@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMS · Precihole Autopilot</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{
+  --navy:#0c2458;--blue:#134094;--blue2:#2456b8;--gold:#c9a227;--gold2:#e3c565;--ivory:#f6f4ee;--line:#e6e2d7;--ink:#16203a;--mut:#626b80;
+  --red:#d2453b;--redbg:#fbe9e7;--amb:#d99a18;--ambbg:#fdf3dc;--grn:#2f9461;--grnbg:#e4f4ec;--pur:#7a4fb5;--purbg:#efe8f8;--gry:#9aa1b1;--grybg:#eef0f4;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Source Serif 4",Georgia,serif;--ease:cubic-bezier(.22,.61,.36,1)
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 20px}
+.top .cos{display:flex;gap:6px}
+.top .cos button{cursor:pointer}
+.top .asof{font-size:12.5px}
+#gate{max-width:420px;margin:12vh auto;text-align:center}
+#gbtn{display:flex;justify-content:center;margin-top:12px}
+main{max-width:1240px;margin:0 auto;padding:0 22px 70px}
+.hero{padding:48px 0 40px;background:radial-gradient(90% 120% at 100% 0,#2456b8 0,#134094 30%,#0c2458 70%,#081b45 100%);color:#fff;position:relative;overflow:hidden}
+.hero .in{max-width:1240px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+.hero:after{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,rgba(227,197,101,.18),transparent);pointer-events:none}
+.kick{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.06;margin:12px 0 10px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.lead{max-width:640px;color:rgba(255,255,255,.78);line-height:1.6;margin:0}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border-top:1px solid rgba(255,255,255,.16)}
+.hstats div{padding:18px 18px 4px 0}
+.hstats div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.12)}
+.hstats b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05}
+.hstats span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.zbar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin-top:28px;background:rgba(255,255,255,.12)}
+.zbar i{display:block;height:100%;transition:width 1.6s var(--ease)}
+.zkey{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px;font-size:12px;color:rgba(255,255,255,.78)}
+.zkey span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+section{margin-top:46px}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sh .kick{color:var(--gold)}
+.sh h2{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--navy);margin:6px 0 0;letter-spacing:-.01em}
+.sh p{margin:6px 0 0;color:var(--mut);max-width:680px;line-height:1.55}
+.zones{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.zc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;cursor:pointer;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.zc:hover{transform:translateY(-3px);box-shadow:0 22px 40px -30px rgba(8,27,69,.5)}
+.zc:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.zc .zt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--c)}
+.zc b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;color:var(--navy);margin-top:6px;line-height:1}
+.zc .zv{font-size:13px;color:var(--ink);margin-top:4px}
+.zc .zd{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.45}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 0;overflow:hidden}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:left;font-weight:600;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fbfaf6}
+.tbl td{padding:11px 14px;border-bottom:1px solid #f0ede4;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.rw{cursor:pointer;transition:background .2s}
+.tbl tr.rw:hover{background:#f8f6ef}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .it b{display:block;font-weight:600;color:var(--ink);font-size:13.5px}
+.tbl .it small{color:var(--mut);font-size:11.5px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);vertical-align:middle}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--b);color:var(--c);white-space:nowrap}
+.btn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--blue);color:#fff}
+.btn.gold{border-color:var(--gold);color:#7a5d0a}
+.btn.gold:hover{background:var(--gold);color:#fff}
+.btn.solid{background:var(--blue);color:#fff}
+.more{display:block;margin:12px auto 0}
+.meter{position:relative;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--redbg) 0 33.3%,var(--ambbg) 33.3% 66.6%,var(--grnbg) 66.6% 100%);min-width:110px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--c)}
+.meter u{position:absolute;top:-3px;width:2px;height:14px;background:var(--navy);right:0;border-radius:2px}
+.meter.over{background:linear-gradient(90deg,var(--redbg) 0 25%,var(--ambbg) 25% 50%,var(--grnbg) 50% 75%,var(--purbg) 75% 100%)}
+.meter.over u{right:25%}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input,.tools select{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:#fff;color:var(--ink);outline:none}
+.tools input{flex:1;min-width:220px}
+.tools input:focus,.tools select:focus{border-color:var(--blue)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;color:var(--ink)}
+.pill.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.pill .dot{margin-right:6px;width:8px;height:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.case{background:linear-gradient(135deg,#fff 0,#fbf7ea 100%);border:1px solid #eadfba;border-radius:22px;padding:28px 30px}
+.case .big{display:flex;flex-wrap:wrap;gap:30px;align-items:flex-end;margin:18px 0 8px}
+.case .big div b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;color:var(--navy);line-height:1}
+.case .big div span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.case .big .up b{color:var(--red)}
+.formula{font-family:var(--serif);font-size:20px;color:var(--navy);background:#fff;border:1px dashed var(--gold);border-radius:14px;padding:14px 18px;margin:14px 0;line-height:1.5}
+.formula em{font-style:normal;color:var(--gold)}
+.quote{border-left:3px solid var(--gold);padding:4px 0 4px 16px;color:var(--ink);line-height:1.6;margin:16px 0}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bars .b{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:12.5px}
+.bars .t{height:12px;border-radius:999px;background:#f0ede4;position:relative;overflow:hidden}
+.bars .t i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.empty{padding:26px;text-align:center;color:var(--mut)}
+.scrim{position:fixed;inset:0;background:rgba(8,27,69,.35);opacity:0;pointer-events:none;transition:opacity .35s;z-index:30}
+.scrim.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;z-index:31;transform:translateX(102%);transition:transform .45s var(--ease);overflow:auto;visibility:hidden}
+.panel.on{transform:none;visibility:visible;box-shadow:-30px 0 60px -40px rgba(8,27,69,.6)}
+.panel .ph{position:sticky;top:0;background:linear-gradient(90deg,#0c2458,#134094);color:#fff;padding:20px 24px;z-index:2}
+.panel .ph h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:6px 0 2px;line-height:1.2}
+.panel .ph .x{position:absolute;right:16px;top:14px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+.panel .pb{padding:20px 24px 40px}
+.panel h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv div{background:var(--ivory);border-radius:12px;padding:10px 12px}
+.kv span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.kv b{font-size:17px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.set{display:grid;grid-template-columns:1fr 110px 110px;gap:8px;align-items:center;font-size:13px}
+.set .h{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.set input{font:inherit;width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 9px;text-align:right}
+.set input.chg{border-color:var(--gold);background:#fffaea}
+.note{font-size:12px;color:var(--mut);line-height:1.5}
+.ok{color:var(--grn)}.bad{color:var(--red)}
+.foot{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;line-height:1.6;display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
+.foot b{color:var(--ink)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.shown{opacity:1;transform:none}
+.hide{display:none!important}
+@media (max-width:900px){.zones{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.hstats{grid-template-columns:1fr 1fr}.hstats div:nth-child(3){padding-left:0;border-left:0}.foot{grid-template-columns:1fr}}
+@media (max-width:640px){.hero{padding:30px 0}.hero .in{padding:0 16px}.hero h1{font-size:34px}.hstats b{font-size:26px}main{padding:0 14px 60px}
+ .tbl .hm{display:none}.tbl td,.tbl th{padding:10px 9px}.sh h2{font-size:25px}.zc b{font-size:32px}.case{padding:20px}.bars .b{grid-template-columns:100px 1fr 70px}}
+</style>
+<link rel="stylesheet" href="css/precihole.css?v=1">
+</head>
+<body class="ph-page">
+<div class="top">
+  <a href="./"><span class="ph-chip"><img src="img/precihole-logo.png" alt="Precihole"></span>← Autopilot</a>
+  <div class="cos" id="cos"></div>
+  <span class="asof" id="asof"></span>
+</div>
+<div id="gate"><img class="ph-glogo" src="img/precihole-logo.png" alt="Precihole"><h2 style="margin-top:0">Inventory Management</h2><p id="gate-msg">Connecting…</p><div id="gbtn" hidden></div></div>
+<div id="app" hidden>
+  <div class="hero"><div class="in">
+    <div class="kick" id="hkick">IMS · Precihole</div>
+    <h1>Order what is used.<br><em>Hold what is needed.</em></h1>
+    <p class="lead" id="hlead"></p>
+    <div class="hstats" id="hstats"></div>
+    <div class="zbar" id="zbar"></div>
+    <div class="zkey" id="zkey"></div>
+  </div></div>
+<main>
+
+  <section class="rv">
+    <div class="sh"><div><div class="kick">01 · Zones</div><h2>Where every item stands.</h2><p>Stock as a share of each item's Max Level. Tap a zone to see its items.</p></div></div>
+    <div class="zones" id="zones"></div>
+  </section>
+
+  <section class="rv">
+    <div class="sh"><div><div class="kick">02 · This week</div><h2>The order list.</h2><p id="olead"></p></div><div><button class="btn gold" id="dlorder">Download for Excel</button></div></div>
+    <div class="card"><table class="tbl" id="otbl"></table></div>
+    <button class="btn more hide" id="omore">Show all</button>
+  </section>
+
+  <section class="rv">
+    <div class="two">
+      <div>
+        <div class="sh"><div><div class="kick">03 · Chase</div><h2>Suppliers to call.</h2><p>Open orders past their due date, for items already in red or yellow. Lines that are months late are often orders that should be closed in ERPNext.</p></div></div>
+        <div class="card"><table class="tbl" id="ctbl"></table></div>
+      </div>
+      <div>
+        <div class="sh"><div><div class="kick">04 · Hold</div><h2>Holding too much.</h2><p>Purple items: stock above Max. Do not order these; use them up.</p></div></div>
+        <div class="card"><table class="tbl" id="ptbl"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rv" id="whys">
+    <div class="sh"><div><div class="kick">05 · Why weekly</div><h2>Order every week, not every month.</h2></div></div>
+    <div class="case" id="case"></div>
+  </section>
+
+  <section class="rv" id="all">
+    <div class="sh"><div><div class="kick">06 · Every item</div><h2>The full IMS.</h2><p>Search, filter by zone or category, and open any item to see its sums, its open orders and its settings.</p></div><div><button class="btn" id="dlall">Download for Excel</button></div></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search item, code or supplier">
+      <select id="cat"><option value="">All categories</option></select>
+      <select id="sort"><option value="zone">Sort: zone</option><option value="value">Sort: stock value</option><option value="order">Sort: order value</option><option value="name">Sort: name</option></select>
+    </div>
+    <div class="pills" id="zp" style="margin-bottom:14px"></div>
+    <div class="card"><table class="tbl" id="atbl"></table></div>
+    <button class="btn more hide" id="amore">Show more</button>
+  </section>
+
+  <div class="foot">
+    <div><b>How the IMS works.</b> Max Level = average daily consumption × (lead time + order every) × safety factor. Red is stock below a third of Max, yellow below two thirds, green up to Max, purple above it. Reorder quantity = Max − (stock + in inspection + on order), rounded up to the MOQ. Order every is 7 days: as Rahul Jain sir teaches in the BMP course, how often we order adds straight onto the lead time, so ordering weekly keeps the Max small. <span id="fnote"></span></div>
+    <div><b>Where the numbers come from.</b> Stock, inspection, open purchase orders, rates and the last 90 days of use are read from ERPNext every evening (read only). ADC, lead time, safety factor and MOQ come from the IMS list; admins can change them on any item, and every change is logged below. <div id="flog" style="margin-top:10px"></div></div>
+  </div>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true"></aside>
+<script>
+(function(){
+"use strict";
+const API_URL = "https://script.google.com/macros/s/AKfycbwAqUEK_DWPKlGESLaeDCfuBu-rWDOSzWg-0MxuF7RO5C9p5KJG4wLiTA5hOkVZGkOZ/exec";
+const TK = "bmp-hub-token";
+const $ = (id) => document.getElementById(id);
+const co = (new URLSearchParams(location.search).get("co") || "PMT").toUpperCase();
+let idToken = null, transport = "fetch";
+let D = null, P = {}, LOG = [], CAN = false, ITEMS = [], S = { q: "", zone: "", cat: "", sort: "zone", oN: 25, aN: 60 };
+
+/* ---------- server ---------- */
+function jwtExp(t){ try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000; } catch (e) { return 0; } }
+async function fetchJson(opts, ms){
+  const ac = new AbortController(); const to = setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(API_URL, Object.assign({ signal: ac.signal, cache: "no-store" }, opts || {})); return await r.json(); }
+  finally { clearTimeout(to); }
+}
+function jsonp(params){
+  return new Promise((res, rej) => {
+    const cb = "__ims" + Math.random().toString(36).slice(2, 10), s = document.createElement("script");
+    const done = () => { clearTimeout(to); try { delete window[cb]; } catch (e) {} s.remove(); };
+    const to = setTimeout(() => { done(); rej(new Error("network")); }, 45000);
+    window[cb] = (j) => { done(); res(j); };
+    s.onerror = () => { done(); rej(new Error("network")); };
+    s.src = API_URL + "?" + new URLSearchParams(Object.assign({ cb }, params)).toString();
+    document.head.append(s);
+  });
+}
+async function api(action, payload, read){
+  const body = JSON.stringify(Object.assign({ action, idToken }, payload || {}));
+  let j = null;
+  if (transport === "fetch") { for (let i = 0; i < (read ? 2 : 1) && !j; i++) { try { j = await fetchJson({ method: "POST", body }, 60000); } catch (e) {} } if (!j && read) transport = "jsonp"; }
+  if (!j && read) j = await jsonp({ action, t: idToken, id: payload.company });
+  if (!j) { const e = new Error("unsure"); e.code = "unsure"; throw e; }
+  if (!j.ok) { const e = new Error(j.error); e.code = j.error; e.email = j.email; throw e; }
+  return j;
+}
+function gate(msg, btn){ $("gate").hidden = false; $("app").hidden = true; $("gate-msg").textContent = msg; $("gbtn").hidden = !btn; }
+
+/* ---------- numbers ---------- */
+const ZN = {
+  red: { t: "Red", c: "var(--red)", b: "var(--redbg)", d: "Below a third of Max. Order now and chase what is on order." },
+  yellow: { t: "Yellow", c: "var(--amb)", b: "var(--ambbg)", d: "Between a third and two thirds. Order to top up, keep watching." },
+  green: { t: "Green", c: "var(--grn)", b: "var(--grnbg)", d: "Healthy, up to Max. No order needed this week." },
+  purple: { t: "Purple", c: "var(--pur)", b: "var(--purbg)", d: "Above Max. Hold all orders and use the stock up." },
+  none: { t: "No Max", c: "var(--gry)", b: "var(--grybg)", d: "No daily use set yet, so the IMS cannot size it." }
+};
+const ZORDER = { red: 0, yellow: 1, green: 2, purple: 3, none: 4 };
+const fmtN = (v, d) => { if (v == null || !isFinite(v)) return "-"; const a = Math.abs(v); return v.toLocaleString("en-IN", { maximumFractionDigits: d == null ? (a >= 100 ? 0 : a >= 10 ? 1 : 2) : d }); };
+function rs(v){ if (!isFinite(v) || !v) return "₹0"; const a = Math.abs(v); if (a >= 1e7) return "₹" + (v / 1e7).toFixed(2) + " Cr"; if (a >= 1e5) return "₹" + (v / 1e5).toFixed(1) + " L"; if (a >= 1e3) return "₹" + (v / 1e3).toFixed(1) + " K"; return "₹" + Math.round(v); }
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+const remarkDays = (r) => /quarter/i.test(r) ? 90 : /month/i.test(r) ? 30 : null;
+
+function build(){
+  const C = D.cols;
+  ITEMS = D.rows.map((row) => {
+    const x = {}; C.forEach((k, i) => { x[k] = row[i]; });
+    const o = P[x.sku] || {};
+    x.list = { adc: x.adc, lead_time: x.lead_time, safety_factor: x.safety_factor, moq: x.moq, order_every: x.order_every };
+    ["adc", "lead_time", "safety_factor", "moq", "order_every"].forEach((f) => { if (o[f] != null) x[f] = o[f]; });
+    x.ovr = o; x.note = o.note || "";
+    x.max = x.adc * (x.lead_time + x.order_every) * x.safety_factor;
+    x.pct = x.max > 0 ? x.stock / x.max : null;
+    x.zone = x.max <= 0 ? "none" : x.pct < 1 / 3 ? "red" : x.pct < 2 / 3 ? "yellow" : x.pct <= 1 ? "green" : "purple";
+    x.avail = x.stock + x.qc + x.on_order;
+    let need = x.max - x.avail;
+    if (x.zone === "green" || x.zone === "purple" || x.zone === "none" || need <= 0) need = 0;
+    if (need > 0 && x.moq > 0) need = Math.ceil(need / x.moq) * x.moq;
+    if (need > 0 && /^(nos|no|pcs|set|pair|box)$/i.test(x.uom || "")) need = Math.ceil(need);
+    x.reorder = need; x.orderVal = need * x.rate; x.val = x.stock * x.rate;
+    x.excess = x.zone === "purple" ? (x.stock - x.max) * x.rate : 0;
+    x.erpAdc = x.use90 / 90;
+    x.chase = (x.zone === "red" || x.zone === "yellow") && x.late > 0;
+    x.adcFlag = x.adc > 0 && x.use90 > 0 && (x.erpAdc > 2 * x.adc || x.erpAdc < 0.5 * x.adc);
+    x.review = x.zone === "none" ? "Set ADC" : x.chase ? "Chase supplier" : x.reorder > 0 ? "Order now" : x.zone === "purple" ? (x.use90 <= 0 ? "Not moving" : "Hold") : (x.zone === "red" || x.zone === "yellow") ? "Wait for orders" : "OK";
+    x.hay = (x.sku + " " + x.name + " " + x.supplier + " " + x.category).toLowerCase();
+    return x;
+  });
+}
+const REV = { "Order now": ["var(--blue)", "#e6edfb"], "Chase supplier": ["var(--red)", "var(--redbg)"], "Hold": ["var(--pur)", "var(--purbg)"], "Not moving": ["#5b4a2a", "#efe9da"], "Wait for orders": ["var(--amb)", "var(--ambbg)"], "OK": ["var(--grn)", "var(--grnbg)"], "Set ADC": ["var(--gry)", "var(--grybg)"] };
+const tag = (t) => { const r = REV[t] || REV.OK; return '<span class="tag" style="--c:' + r[0] + ';--b:' + r[1] + '">' + esc(t) + "</span>"; };
+function meter(x){
+  if (!(x.max > 0)) return '<div class="meter" style="opacity:.4"></div>';
+  const over = x.pct > 1, w = over ? Math.min(100, x.pct / (4 / 3) * 100) : x.pct * 100;
+  return '<div class="meter' + (over ? " over" : "") + '" title="' + fmtN(x.pct * 100, 0) + '% of Max"><i style="width:' + Math.max(2, w).toFixed(1) + "%;--c:" + ZN[x.zone].c + '"></i><u></u></div>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  build();
+  const z = {}; Object.keys(ZN).forEach((k) => { z[k] = { n: 0, v: 0 }; });
+  ITEMS.forEach((x) => { z[x.zone].n++; z[x.zone].v += x.val; });
+  const tot = ITEMS.reduce((a, x) => a + x.val, 0);
+  const ord = ITEMS.filter((x) => x.reorder > 0), ordV = ord.reduce((a, x) => a + x.orderVal, 0);
+  const chase = ITEMS.filter((x) => x.chase);
+  const excess = ITEMS.reduce((a, x) => a + x.excess, 0);
+  const CO = co === "PMT" ? "Precihole Machine Tools" : "Precihole Sports";
+  $("hkick").textContent = "IMS · " + CO;
+  $("hlead").textContent = "The BCI Inventory Management System for " + CO + ", fed from ERPNext every evening. " + ITEMS.length + " items are tracked against a Max Level, ordered weekly, and coloured by how full they are.";
+  $("hstats").innerHTML = [[ITEMS.length, "Items tracked"], [rs(tot), "Stock in stores"], [rs(ordV), "To order this week · " + ord.length + " items"], [rs(excess), "Above Max (purple)"]].map((s) => "<div><b>" + s[0] + "</b><span>" + esc(s[1]) + "</span></div>").join("");
+  const all = ITEMS.length || 1;
+  $("zbar").innerHTML = ["red", "yellow", "green", "purple", "none"].map((k) => '<i style="width:0;background:' + ZN[k].c + '" data-w="' + (z[k].n / all * 100).toFixed(2) + '" title="' + ZN[k].t + ": " + z[k].n + '"></i>').join("");
+  requestAnimationFrame(() => setTimeout(() => $("zbar").querySelectorAll("i").forEach((i) => { i.style.width = i.dataset.w + "%"; }), 60));
+  $("zkey").innerHTML = ["red", "yellow", "green", "purple", "none"].filter((k) => z[k].n).map((k) => '<span style="--c:' + ZN[k].c + '">' + ZN[k].t + " " + z[k].n + " · " + rs(z[k].v) + "</span>").join("");
+
+  $("zones").innerHTML = ["red", "yellow", "green", "purple"].map((k) => '<div class="zc" data-z="' + k + '" style="--c:' + ZN[k].c + '"><div class="zt">' + ZN[k].t + "</div><b>" + z[k].n + '</b><div class="zv">' + rs(z[k].v) + ' of stock</div><div class="zd">' + ZN[k].d + "</div></div>").join("");
+  $("zones").querySelectorAll(".zc").forEach((el) => { el.onclick = () => { S.zone = el.dataset.z; S.aN = 60; drawAll(); $("all").scrollIntoView({ behavior: "smooth" }); }; });
+
+  $("olead").textContent = ord.length ? ord.length + " items need an order this week, worth " + rs(ordV) + " at ERPNext rates. Each quantity fills the item back up to Max after counting stock, inspection and what is already on order." : "Nothing needs an order this week.";
+  drawOrder();
+
+  const bySup = {};
+  chase.forEach((x) => { (D.po[x.sku] || []).filter((p) => p[3] && p[3] < today).forEach((p) => { const k = p[1] || x.supplier || "Supplier not set"; const s = bySup[k] = bySup[k] || { n: 0, items: new Set(), red: 0, old: p[3] }; s.n++; s.items.add(x.sku); if (x.zone === "red") s.red++; if (p[3] < s.old) s.old = p[3]; }); });
+  const sups = Object.entries(bySup).sort((a, b) => b[1].items.size - a[1].items.size || a[1].old.localeCompare(b[1].old)).slice(0, 12);
+  $("ctbl").innerHTML = sups.length ? "<tr><th>Supplier</th><th class='n'>Items</th><th class='n hm'>Late lines</th><th class='n'>Oldest due</th></tr>" + sups.map(([k, s]) => "<tr class='rw' data-sup='" + esc(k) + "'><td class='it'><b>" + esc(k) + "</b><small>" + (s.red ? s.red + " in red" : "in yellow") + "</small></td><td class='n'>" + s.items.size + "</td><td class='n hm'>" + s.n + "</td><td class='n bad'>" + days(s.old, today) + " days late</td></tr>").join("") : "<tr><td class='empty'>No late orders on red or yellow items.</td></tr>";
+  $("ctbl").querySelectorAll("tr[data-sup]").forEach((tr) => { tr.onclick = () => { S.q = tr.dataset.sup.toLowerCase(); $("q").value = tr.dataset.sup; S.zone = ""; drawAll(); $("all").scrollIntoView({ behavior: "smooth" }); }; });
+
+  const pur = ITEMS.filter((x) => x.excess > 0).sort((a, b) => b.excess - a.excess).slice(0, 10);
+  $("ptbl").innerHTML = pur.length ? "<tr><th>Item</th><th class='n'>× Max</th><th class='n'>Above Max</th></tr>" + pur.map((x) => "<tr class='rw' data-sku='" + esc(x.sku) + "'><td class='it'><b>" + esc(x.name || x.sku) + "</b><small>" + esc(x.sku) + (x.use90 <= 0 ? " · no use in 90 days" : "") + "</small></td><td class='n'>" + fmtN(x.pct, 1) + "×</td><td class='n'>" + rs(x.excess) + "</td></tr>").join("") : "<tr><td class='empty'>Nothing above Max.</td></tr>";
+
+  drawCase();
+  const cats = [...new Set(ITEMS.map((x) => x.category).filter(Boolean))].sort();
+  $("cat").innerHTML = '<option value="">All categories</option>' + cats.map((c) => '<option value="' + esc(c) + '"' + (c === S.cat ? " selected" : "") + ">" + esc(c) + "</option>").join("");
+  drawAll();
+  $("fnote").textContent = D.note || "";
+  $("flog").innerHTML = LOG.length ? LOG.slice(0, 8).map((l) => "<div>" + esc(new Date(l.at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })) + " · " + esc(l.sku) + " · " + esc(l.field.replace("_", " ")) + " " + esc(l.old || "list") + " → " + esc(l.val) + " · " + esc(l.by.split("@")[0]) + "</div>").join("") : "No setting has been changed yet.";
+  document.querySelectorAll("tr[data-sku]").forEach((tr) => { tr.onclick = () => openItem(tr.dataset.sku); });
+}
+
+function drawOrder(){
+  const ord = ITEMS.filter((x) => x.reorder > 0).sort((a, b) => ZORDER[a.zone] - ZORDER[b.zone] || b.orderVal - a.orderVal);
+  const show = ord.slice(0, S.oN);
+  $("otbl").innerHTML = ord.length ? "<tr><th></th><th>Item</th><th class='hm'>Supplier</th><th class='n hm'>Stock</th><th class='n hm'>On order</th><th class='n'>Order</th><th class='n'>Value</th></tr>" + show.map((x) => "<tr class='rw' data-sku='" + esc(x.sku) + "'><td><span class='dot' style='--c:" + ZN[x.zone].c + "'></span></td><td class='it'><b>" + esc(x.name || x.sku) + "</b><small>" + esc(x.sku) + "</small></td><td class='hm'>" + esc(x.supplier || "-") + "</td><td class='n hm'>" + fmtN(x.stock) + "</td><td class='n hm'>" + fmtN(x.on_order + x.qc) + "</td><td class='n'><b>" + fmtN(x.reorder) + "</b> <small>" + esc(x.uom) + "</small></td><td class='n'>" + rs(x.orderVal) + "</td></tr>").join("") : "<tr><td class='empty'>Nothing to order this week.</td></tr>";
+  $("omore").classList.toggle("hide", ord.length <= S.oN);
+  $("omore").onclick = () => { S.oN = 1e9; drawOrder(); bindRows($("otbl")); };
+  bindRows($("otbl"));
+}
+function bindRows(root){ root.querySelectorAll("tr[data-sku]").forEach((tr) => { tr.onclick = () => openItem(tr.dataset.sku); }); }
+
+function drawCase(){
+  const L = ITEMS.filter((x) => remarkDays(x.remark) || x.order_every > 7);
+  if (!L.length) { $("whys").classList.add("hide"); return; }
+  $("whys").classList.remove("hide");
+  let w = 0, r = 0, n = 0; const rows = [];
+  L.forEach((x) => {
+    const oe = remarkDays(x.remark) || x.order_every; if (!(x.rate > 0) || !(x.adc > 0)) return;
+    const mw = x.adc * (x.lead_time + 7) * x.safety_factor * x.rate, mr = x.adc * (x.lead_time + oe) * x.safety_factor * x.rate;
+    w += mw; r += mr; n++; rows.push([x, mr - mw, oe]);
+  });
+  rows.sort((a, b) => b[1] - a[1]);
+  const top = rows.slice(0, 8), mx = top.length ? top[0][1] : 1;
+  const nm = L.filter((x) => /month/i.test(x.remark)).length, nq = L.filter((x) => /quarter/i.test(x.remark)).length;
+  $("case").innerHTML =
+    "<p style='margin:0;line-height:1.6;max-width:760px'>Purchase ne " + (nm ? nm + " items ko <b>monthly</b>" : "") + (nm && nq ? " aur " : "") + (nq ? nq + " items ko <b>quarterly</b>" : "") + " order karne ka remark diya hai. IMS ka rule simple hai: jitna kam gap order ke beech, utna kam stock rakhna padta hai.</p>" +
+    "<div class='formula'>Max Level = ADC × (Lead time + <em>Order every</em>) × Safety factor</div>" +
+    "<div class='quote'>Rahul Jain sir (BMP): order frequency lead time mein add hoti hai. 30 din mein ek baar order karoge to 30 din ka extra stock rakhna padega. Goldratt bhi kehte hain: roz ya har hafte order karo, jo use hua utna hi.</div>" +
+    "<div class='big'><div><b>" + rs(w) + "</b><span>Max with weekly orders</span></div><div class='up'><b>" + rs(r) + "</b><span>Max with monthly / quarterly</span></div><div class='up'><b>+" + rs(r - w) + "</b><span>Extra stock at the peak · " + n + " items priced</span></div></div>" +
+    "<p class='note' style='margin:0 0 14px'>On an average day the extra stock is about half of the peak figure, roughly " + rs((r - w) / 2) + " of cash tied up for good. Weekly ordering does not mean more work: the IMS gives the quantity each week, and suppliers deliver smaller lots more often.</p>" +
+    "<div class='kick' style='color:var(--gold)'>Biggest gaps</div><div class='bars'>" + top.map(([x, d, oe]) => "<div class='b' data-sku='" + esc(x.sku) + "' style='cursor:pointer'><span title='" + esc(x.name) + "'>" + esc((x.name || x.sku).slice(0, 26)) + "</span><div class='t'><i style='width:" + (d / mx * 100).toFixed(1) + "%;background:linear-gradient(90deg,var(--gold2),var(--red))'></i></div><b style='text-align:right'>+" + rs(d) + "</b></div>").join("") + "</div>";
+  $("case").querySelectorAll("[data-sku]").forEach((el) => { el.onclick = () => openItem(el.dataset.sku); });
+}
+
+function filtered(){
+  let L = ITEMS.filter((x) => (!S.zone || x.zone === S.zone) && (!S.cat || x.category === S.cat) && (!S.q || x.hay.includes(S.q)));
+  const so = { zone: (a, b) => ZORDER[a.zone] - ZORDER[b.zone] || (a.pct || 0) - (b.pct || 0), value: (a, b) => b.val - a.val, order: (a, b) => b.orderVal - a.orderVal, name: (a, b) => String(a.name).localeCompare(String(b.name)) };
+  return L.sort(so[S.sort] || so.zone);
+}
+function drawAll(){
+  const cnt = {}; ITEMS.forEach((x) => { cnt[x.zone] = (cnt[x.zone] || 0) + 1; });
+  $("zp").innerHTML = '<button class="pill' + (!S.zone ? " on" : "") + '" data-z="">All ' + ITEMS.length + "</button>" + ["red", "yellow", "green", "purple", "none"].filter((k) => cnt[k]).map((k) => '<button class="pill' + (S.zone === k ? " on" : "") + '" data-z="' + k + '"><span class="dot" style="--c:' + ZN[k].c + '"></span>' + ZN[k].t + " " + cnt[k] + "</button>").join("");
+  $("zp").querySelectorAll(".pill").forEach((b) => { b.onclick = () => { S.zone = b.dataset.z; S.aN = 60; drawAll(); }; });
+  const L = filtered(), show = L.slice(0, S.aN);
+  $("atbl").innerHTML = L.length ? "<tr><th></th><th>Item</th><th class='hm'>Stock vs Max</th><th class='n hm'>Stock</th><th class='n hm'>Max</th><th class='n'>Order</th><th>Review</th></tr>" + show.map((x) => "<tr class='rw' data-sku='" + esc(x.sku) + "'><td><span class='dot' style='--c:" + ZN[x.zone].c + "'></span></td><td class='it'><b>" + esc(x.name || "(not in ERPNext)") + "</b><small>" + esc(x.sku) + (x.category ? " · " + esc(x.category) : "") + "</small></td><td class='hm'>" + meter(x) + "</td><td class='n hm'>" + fmtN(x.stock) + "</td><td class='n hm'>" + fmtN(x.max) + "</td><td class='n'>" + (x.reorder > 0 ? "<b>" + fmtN(x.reorder) + "</b>" : "-") + "</td><td>" + tag(x.review) + (x.adcFlag ? " <span class='tag' style='--c:#7a5d0a;--b:#fbf1d0'>Check ADC</span>" : "") + "</td></tr>").join("") : "<tr><td class='empty'>No item matches.</td></tr>";
+  $("amore").classList.toggle("hide", L.length <= S.aN);
+  $("amore").textContent = "Show more (" + (L.length - S.aN) + " left)";
+  $("amore").onclick = () => { S.aN += 120; drawAll(); };
+  bindRows($("atbl"));
+}
+
+/* ---------- item panel ---------- */
+const FIELDS = [["adc", "ADC (per day)"], ["lead_time", "Lead time (days)"], ["safety_factor", "Safety factor"], ["moq", "MOQ"], ["order_every", "Order every (days)"]];
+function openItem(sku){
+  const x = ITEMS.find((i) => i.sku === sku); if (!x) return;
+  const zn = ZN[x.zone], pos = D.po[sku] || [], hist = LOG.filter((l) => l.sku === sku);
+  const p = $("panel");
+  p.innerHTML = "<div class='ph'><button class='x' aria-label='Close'>×</button><div class='kick'>" + esc(x.sku) + " · " + esc(x.category || "") + "</div><h3>" + esc(x.name || x.sku) + "</h3><span class='tag' style='--c:#fff;--b:" + zn.c + "'>" + zn.t + (x.pct != null ? " · " + fmtN(x.pct * 100, 0) + "% of Max" : "") + "</span> " + tag(x.review) + "</div>" +
+    "<div class='pb'>" +
+    "<div class='kv'><div><span>Stock in stores</span><b>" + fmtN(x.stock) + " " + esc(x.uom) + "</b></div><div><span>Max Level</span><b>" + fmtN(x.max) + "</b></div><div><span>In inspection</span><b>" + fmtN(x.qc) + "</b></div><div><span>On order</span><b>" + fmtN(x.on_order) + (x.late ? " <small class='bad'>(" + fmtN(x.late) + " late)</small>" : "") + "</b></div><div><span>Order this week</span><b>" + (x.reorder > 0 ? fmtN(x.reorder) : "-") + "</b></div><div><span>Stock value</span><b>" + rs(x.val) + "</b></div></div>" +
+    "<h4>The sum</h4><div class='formula' style='font-size:16px'>" + fmtN(x.adc) + " × (" + fmtN(x.lead_time) + " + " + fmtN(x.order_every) + ") × " + fmtN(x.safety_factor) + " = <b>" + fmtN(x.max) + "</b></div>" +
+    "<p class='note'>Reorder = Max " + fmtN(x.max) + " − (stock " + fmtN(x.stock) + " + inspection " + fmtN(x.qc) + " + on order " + fmtN(x.on_order) + ")" + (x.moq > 0 ? ", rounded up to MOQ " + fmtN(x.moq) : "") + (x.zone === "green" || x.zone === "purple" ? ". Green and purple items are not ordered." : ".") + " Rate " + (x.rate > 0 ? "₹" + fmtN(x.rate, 2) : "not in ERPNext") + ".</p>" +
+    "<h4>ERPNext check</h4><p class='note'>Used in the last 90 days: <b>" + fmtN(x.use90) + "</b> (" + fmtN(x.erpAdc) + " a day) against an ADC of " + fmtN(x.adc) + "." + (x.adcFlag ? " <b class='bad'>That is far from the ADC; worth checking.</b>" : "") + (x.lt_measured != null ? " Lead time measured from purchase orders to receipts this year: <b>" + x.lt_measured + " days</b>." : "") + (x.supplier ? " Last supplier: " + esc(x.supplier) + "." : "") + (x.remark ? " Purchase remark: " + esc(x.remark) + "." : "") + "</p>" +
+    "<h4>Open orders</h4>" + (pos.length ? "<table class='tbl'><tr><th>PO</th><th class='hm'>Supplier</th><th class='n'>Due</th><th class='n'>Pending</th></tr>" + pos.map((o) => "<tr><td>" + esc(o[0]) + "</td><td class='hm'>" + esc(o[1]) + "</td><td class='n " + (o[3] && o[3] < today ? "bad" : "") + "'>" + esc(o[3] ? new Date(o[3]).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "2-digit" }) : "-") + "</td><td class='n'>" + fmtN(o[4]) + "</td></tr>").join("") + "</table>" : "<p class='note'>No open purchase order.</p>") +
+    "<h4>Settings</h4><div class='set'><span class='h'></span><span class='h' style='text-align:right'>IMS list</span><span class='h' style='text-align:right'>" + (CAN ? "Use" : "In use") + "</span>" +
+    FIELDS.map(([f, l]) => "<span>" + l + "</span><span style='text-align:right;color:var(--mut)'>" + fmtN(x.list[f], 3) + "</span>" + (CAN ? "<input data-f='" + f + "' inputmode='decimal' value='" + (x.ovr[f] != null ? x.ovr[f] : "") + "' placeholder='" + fmtN(x.list[f], 3) + "'>" : "<b style='text-align:right'>" + fmtN(x[f], 3) + "</b>")).join("") + "</div>" +
+    (CAN ? "<p class='note'>Leave a box empty to use the IMS list value. Changes apply on this page at once and are logged with your name.</p><textarea id='inote' rows='2' style='width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px' placeholder='Why (optional)'>" + esc(x.note) + "</textarea><div style='display:flex;gap:10px;align-items:center;margin-top:10px'><button class='btn solid' id='isave'>Save settings</button><span class='note' id='imsg'></span></div>" : "") +
+    (hist.length ? "<h4>Changes</h4>" + hist.map((l) => "<div class='note'>" + esc(new Date(l.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })) + " · " + esc(l.field.replace("_", " ")) + " " + esc(l.old || "list") + " → " + esc(l.val) + " · " + esc(l.by) + "</div>").join("") : "") +
+    "</div>";
+  p.querySelector(".x").onclick = closeItem;
+  p.querySelectorAll("input[data-f]").forEach((i) => { i.oninput = () => i.classList.toggle("chg", i.value !== String(x.ovr[i.dataset.f] != null ? x.ovr[i.dataset.f] : "")); });
+  if (CAN) $("isave").onclick = () => saveItem(x);
+  p.classList.add("on"); p.setAttribute("aria-hidden", "false"); $("scrim").classList.add("on"); p.scrollTop = 0;
+}
+function closeItem(){ $("panel").classList.remove("on"); $("panel").setAttribute("aria-hidden", "true"); $("scrim").classList.remove("on"); }
+$("scrim").onclick = closeItem;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeItem(); });
+
+async function saveItem(x){
+  const row = { sku: x.sku }; let any = false;
+  document.querySelectorAll("#panel input[data-f]").forEach((i) => {
+    const f = i.dataset.f, v = i.value.trim(), cur = x.ovr[f] != null ? String(x.ovr[f]) : "";
+    if (v === cur) return;
+    if (v === "") { row[f] = null; any = true; return; }
+    const n = +v; if (!isFinite(n) || n < 0) { $("imsg").textContent = "Check " + f.replace("_", " ") + "."; throw new Error("bad"); }
+    row[f] = n; any = true;
+  });
+  const note = $("inote").value.trim(); if (note !== (x.note || "")) { row.note = note || null; any = true; }
+  if (!any) { $("imsg").textContent = "Nothing changed."; return; }
+  $("isave").disabled = true; $("imsg").textContent = "Saving…";
+  try {
+    const j = await api("imsSet", { company: co, rows: [row] });
+    P = j.params || P; LOG = j.log || LOG;
+    render(); openItem(x.sku); $("imsg").textContent = "Saved.";
+  } catch (e) { $("imsg").textContent = e.code === "bad_value" ? "That value is outside the allowed range." : "Not saved (" + (e.code || e.message) + "). Try again."; $("isave").disabled = false; }
+}
+
+/* ---------- downloads ---------- */
+function download(name, rows){
+  const csv = rows.map((r) => r.map((v) => { const s = String(v == null ? "" : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const HEAD = ["Zone", "Item code", "Item", "Category", "UOM", "Supplier", "Stock", "In inspection", "On order", "Late on order", "ADC", "Lead time", "Order every", "Safety factor", "MOQ", "Max level", "Order qty", "Rate", "Order value", "Stock value", "Review"];
+const line = (x) => [ZN[x.zone].t, x.sku, x.name, x.category, x.uom, x.supplier, x.stock, x.qc, x.on_order, x.late, x.adc, x.lead_time, x.order_every, x.safety_factor, x.moq, Math.round(x.max * 100) / 100, x.reorder, x.rate, Math.round(x.orderVal), Math.round(x.val), x.review];
+$("dlorder").onclick = () => download("IMS order list " + co + " " + today + ".csv", [HEAD].concat(ITEMS.filter((x) => x.reorder > 0).sort((a, b) => ZORDER[a.zone] - ZORDER[b.zone] || b.orderVal - a.orderVal).map(line)));
+$("dlall").onclick = () => download("IMS " + co + " " + today + ".csv", [HEAD].concat(filtered().map(line)));
+$("q").oninput = (e) => { S.q = e.target.value.trim().toLowerCase(); S.aN = 60; drawAll(); };
+$("cat").onchange = (e) => { S.cat = e.target.value; S.aN = 60; drawAll(); };
+$("sort").onchange = (e) => { S.sort = e.target.value; drawAll(); };
+
+function reveal(){
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("shown"); io.unobserve(e.target); } }), { threshold: 0.08 });
+  document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+}
+
+/* ---------- start ---------- */
+async function start(){
+  gate("Loading the " + co + " IMS…", false);
+  let j;
+  try { j = await api("ims", { company: co }, true); }
+  catch (e) {
+    if (String(e.code).startsWith("auth:") && e.code !== "auth:no_company" && e.code !== "auth:no_access") { try { sessionStorage.removeItem(TK); } catch (x) {} idToken = null; gate("Sign in again.", true); try { google.accounts.id.prompt(); } catch (x) {} return; }
+    if (e.code === "not_allowed") { gate("Your Google account " + (e.email || "") + " isn't on the list. Ask Azhar to add it.", false); return; }
+    if (e.code === "auth:no_company") { gate("You don't have access to " + co + ". Ask Azhar if you need it.", false); return; }
+    if (e.code === "auth:no_access") { gate("The IMS has not been shared with you. Ask Azhar if you need it.", false); return; }
+    if (e.code === "no_ims") { gate("The " + co + " IMS has not been sent yet. It arrives with the evening refresh.", false); return; }
+    gate("The IMS did not load (" + (e.code || e.message) + "). Reload to try again.", false); return;
+  }
+  try { D = JSON.parse(j.data); } catch (e) { gate("The IMS data could not be read. Reload to try again.", false); return; }
+  P = j.params || {}; LOG = j.log || []; CAN = !!j.canEdit;
+  $("asof").textContent = "ERPNext numbers of " + (D.at ? new Date(String(D.at).replace(" ", "T")).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: String(D.at).length > 10 ? "short" : undefined }) : "tonight") + (CAN ? " · you can edit settings" : "");
+  $("gate").hidden = true; $("app").hidden = false;
+  render(); reveal();
+}
+function cosBar(){
+  const box = $("cos"); box.replaceChildren();
+  ["PMT", "PSPL"].forEach((c) => { const b = document.createElement("button"); b.textContent = c; if (c === co) b.className = "on"; b.onclick = () => { if (c !== co) location.search = "?co=" + c; }; box.append(b); });
+}
+(async function(){
+  if (co !== "PMT" && co !== "PSPL") { gate("Unknown company.", false); return; }
+  cosBar();
+  let t = null; try { t = sessionStorage.getItem(TK); } catch (e) {}
+  if (t && jwtExp(t) > Date.now() + 120000) { idToken = t; start(); return; }
+  let cfg = null;
+  try { for (let i = 0; i < 2 && !cfg; i++) { try { cfg = await fetchJson(null, 12000); } catch (e) {} } if (!cfg) { transport = "jsonp"; cfg = await jsonp({ action: "config" }); } }
+  catch (e) { gate("Couldn't reach the server. Reload to try again.", false); return; }
+  await new Promise((r) => { const i = setInterval(() => { if (window.google && google.accounts && google.accounts.id) { clearInterval(i); r(); } }, 100); });
+  google.accounts.id.initialize({ client_id: cfg.clientId, callback: (resp) => { idToken = resp.credential; try { sessionStorage.setItem(TK, idToken); } catch (e) {} start(); }, auto_select: true });
+  google.accounts.id.renderButton($("gbtn"), { theme: "filled_blue", size: "large", shape: "pill", text: "signin_with" });
+  gate("Sign in with the Google account Azhar added.", true);
+  google.accounts.id.prompt();
+})();
+/* test hook: a local mock can call window.__imsMock(data, params, log, canEdit) */
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__imsMock = (d, p, l, c) => { D = d; P = p || {}; LOG = l || []; CAN = !!c; $("gate").hidden = true; $("app").hidden = false; $("asof").textContent = "mock"; render(); reveal(); };
+})();
+</script>
+</body>
+</html>
