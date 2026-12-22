@@ -171,8 +171,9 @@ section{margin-top:46px}
   </section>
 
   <section class="rv" id="shortc">
-    <div class="sh"><div><div class="kick">03b · Close</div><h2>Orders to short-close in ERPNext.</h2><p id="sclead"></p></div><div><button class="btn" id="dlclose">Download for Excel</button></div></div>
+    <div class="sh"><div><div class="kick">03b · Close</div><h2>Orders to close or correct in ERPNext.</h2><p id="sclead"></p></div><div><button class="btn" id="dlclose">Download for Excel</button></div></div>
     <div class="card"><table class="tbl" id="sctbl"></table></div>
+    <button class="btn more hide" id="scmore">Show all</button>
   </section>
 
   <section class="rv" id="whys">
@@ -193,7 +194,7 @@ section{margin-top:46px}
   </section>
 
   <div class="foot">
-    <div><b>How the IMS works.</b> Max Level = average daily consumption × (lead time + order every) × safety factor. Red is stock below a third of Max, yellow below two thirds, green up to Max, purple above it. Reorder quantity = Max − (stock + in inspection + on order), rounded up to the MOQ. Order lines already 95% or more received are treated as done and not counted as on order. Order every is 7 days: as Rahul Jain sir teaches in the BMP course, how often we order adds straight onto the lead time, so ordering weekly keeps the Max small. <span id="fnote"></span></div>
+    <div><b>How the IMS works.</b> Max Level = average daily consumption × (lead time + order every) × safety factor. Red is stock below a third of Max, yellow below two thirds, green up to Max, purple above it. Reorder quantity = Max − (stock + in inspection + on order), rounded up to the MOQ. Stale order lines are not counted as on order: 95% or more received, billed but not received, PMT orders from before ERPNext (1 Apr 2026) with nothing received, PSPL orders from before April 2025, and lines more than a year past due. Order every is 7 days: as Rahul Jain sir teaches in the BMP course, how often we order adds straight onto the lead time, so ordering weekly keeps the Max small. <span id="fnote"></span></div>
     <div><b>Where the numbers come from.</b> Stock, inspection, open purchase orders, rates and the last 90 days of use are read from ERPNext every evening (read only). ADC, lead time, safety factor and MOQ come from the IMS list; admins can change them on any item, and every change is logged below. <div id="flog" style="margin-top:10px"></div></div>
   </div>
 </main>
@@ -324,9 +325,13 @@ function render(){
 
   const cl = D.close || [];
   $("shortc").classList.toggle("hide", !cl.length);
-  $("sclead").textContent = cl.length + " open order lines on IMS items are already 95% or more received" + (D.closeAll > cl.length ? " (" + D.closeAll + " across all items)" : "") + ". The IMS no longer counts their small balance as on order, so Purchase should short-close them in ERPNext.";
+  const WHY = { done: "95%+ received", billed: "Billed, not received", carried: "SAP carry-over", old: "PO before Apr 2025", year: "Over a year late" };
+  const by = D.closeBy || {};
+  $("sclead").innerHTML = esc(cl.length + " stale open order lines sit on IMS items" + (D.closeAll > cl.length ? " (" + D.closeAll + " across all items: " + Object.keys(WHY).filter((k) => by[k]).map((k) => WHY[k].toLowerCase() + " " + by[k]).join(", ") + ")" : "") + ". The IMS does not count them as on order. Purchase should short-close them, or link the missing receipts, in ERPNext.");
   const nm = {}; ITEMS.forEach((x) => { nm[x.sku] = x.name; });
-  $("sctbl").innerHTML = "<tr><th>Item</th><th>PO</th><th class='hm'>Supplier</th><th class='n'>Received</th><th class='n hm'>Billed</th></tr>" + cl.slice(0, 40).map((c) => "<tr class='rw' data-sku='" + esc(c[0]) + "'><td class='it'><b>" + esc(nm[c[0]] || c[0]) + "</b><small>" + esc(c[0]) + "</small></td><td>" + esc(c[1]) + "<br><small style='color:var(--mut)'>" + esc(c[3] || "") + "</small></td><td class='hm'>" + esc(c[2]) + "</td><td class='n'>" + fmtN(c[5]) + " / " + fmtN(c[4]) + " <small>(" + fmtN(c[4] > 0 ? c[5] / c[4] * 100 : 0, 0) + "%)</small></td><td class='n hm'>" + (c[6] == null ? "-" : fmtN(c[6], 0) + "%") + "</td></tr>").join("");
+  $("sctbl").innerHTML = "<tr><th>Item</th><th>PO</th><th class='hm'>Supplier</th><th>Why</th><th class='n'>Received</th><th class='n hm'>Billed</th></tr>" + cl.slice(0, S.cN || 40).map((c) => "<tr class='rw' data-sku='" + esc(c[0]) + "'><td class='it'><b>" + esc(nm[c[0]] || c[0]) + "</b><small>" + esc(c[0]) + "</small></td><td>" + esc(c[1]) + "<br><small style='color:var(--mut)'>" + esc(c[3] || "") + "</small></td><td class='hm'>" + esc(c[2]) + "</td><td><span class='tag' style='--c:#5b4a2a;--b:#efe9da'>" + esc(WHY[c[7]] || c[7] || "") + "</span></td><td class='n'>" + fmtN(c[5]) + " / " + fmtN(c[4]) + " <small>(" + fmtN(c[4] > 0 ? c[5] / c[4] * 100 : 0, 0) + "%)</small></td><td class='n hm'>" + (c[6] == null ? "-" : fmtN(c[6], 0) + "%") + "</td></tr>").join("");
+  $("scmore").classList.toggle("hide", cl.length <= (S.cN || 40));
+  $("scmore").onclick = () => { S.cN = 1e9; render(); };
   drawCase();
   const cats = [...new Set(ITEMS.map((x) => x.category).filter(Boolean))].sort();
   $("cat").innerHTML = '<option value="">All categories</option>' + cats.map((c) => '<option value="' + esc(c) + '"' + (c === S.cat ? " selected" : "") + ">" + esc(c) + "</option>").join("");
@@ -440,7 +445,7 @@ function download(name, rows){
 const HEAD = ["Zone", "Item code", "Item", "Category", "UOM", "Supplier", "Stock", "In inspection", "On order", "Late on order", "ADC", "Lead time", "Order every", "Safety factor", "MOQ", "Max level", "Order qty", "Rate", "Order value", "Stock value", "Review"];
 const line = (x) => [ZN[x.zone].t, x.sku, x.name, x.category, x.uom, x.supplier, x.stock, x.qc, x.on_order, x.late, x.adc, x.lead_time, x.order_every, x.safety_factor, x.moq, Math.round(x.max * 100) / 100, x.reorder, x.rate, Math.round(x.orderVal), Math.round(x.val), x.review];
 $("dlorder").onclick = () => download("IMS order list " + co + " " + today + ".csv", [HEAD].concat(ITEMS.filter((x) => x.reorder > 0).sort((a, b) => ZORDER[a.zone] - ZORDER[b.zone] || b.orderVal - a.orderVal).map(line)));
-$("dlclose").onclick = () => download("IMS short-close " + co + " " + today + ".csv", [["Item code", "Item", "PO", "Supplier", "PO date", "Ordered", "Received", "Billed %"]].concat((D.close || []).map((c) => [c[0], (ITEMS.find((x) => x.sku === c[0]) || {}).name || "", c[1], c[2], c[3], c[4], c[5], c[6]])));
+$("dlclose").onclick = () => download("IMS short-close " + co + " " + today + ".csv", [["Item code", "Item", "PO", "Supplier", "PO date", "Due", "Ordered", "Received", "Billed %", "Why"]].concat((D.close || []).map((c) => [c[0], (ITEMS.find((x) => x.sku === c[0]) || {}).name || "", c[1], c[2], c[3], c[8] || "", c[4], c[5], c[6], c[7]])));
 $("dlall").onclick = () => download("IMS " + co + " " + today + ".csv", [HEAD].concat(filtered().map(line)));
 $("q").oninput = (e) => { S.q = e.target.value.trim().toLowerCase(); S.aN = 60; drawAll(); };
 $("cat").onchange = (e) => { S.cat = e.target.value; S.aN = 60; drawAll(); };
