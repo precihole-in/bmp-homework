@@ -170,6 +170,11 @@ section{margin-top:46px}
     </div>
   </section>
 
+  <section class="rv" id="shortc">
+    <div class="sh"><div><div class="kick">03b · Close</div><h2>Orders to short-close in ERPNext.</h2><p id="sclead"></p></div><div><button class="btn" id="dlclose">Download for Excel</button></div></div>
+    <div class="card"><table class="tbl" id="sctbl"></table></div>
+  </section>
+
   <section class="rv" id="whys">
     <div class="sh"><div><div class="kick">05 · Why weekly</div><h2>Order every week, not every month.</h2></div></div>
     <div class="case" id="case"></div>
@@ -188,7 +193,7 @@ section{margin-top:46px}
   </section>
 
   <div class="foot">
-    <div><b>How the IMS works.</b> Max Level = average daily consumption × (lead time + order every) × safety factor. Red is stock below a third of Max, yellow below two thirds, green up to Max, purple above it. Reorder quantity = Max − (stock + in inspection + on order), rounded up to the MOQ. Order every is 7 days: as Rahul Jain sir teaches in the BMP course, how often we order adds straight onto the lead time, so ordering weekly keeps the Max small. <span id="fnote"></span></div>
+    <div><b>How the IMS works.</b> Max Level = average daily consumption × (lead time + order every) × safety factor. Red is stock below a third of Max, yellow below two thirds, green up to Max, purple above it. Reorder quantity = Max − (stock + in inspection + on order), rounded up to the MOQ. Order lines already 95% or more received are treated as done and not counted as on order. Order every is 7 days: as Rahul Jain sir teaches in the BMP course, how often we order adds straight onto the lead time, so ordering weekly keeps the Max small. <span id="fnote"></span></div>
     <div><b>Where the numbers come from.</b> Stock, inspection, open purchase orders, rates and the last 90 days of use are read from ERPNext every evening (read only). ADC, lead time, safety factor and MOQ come from the IMS list; admins can change them on any item, and every change is logged below. <div id="flog" style="margin-top:10px"></div></div>
   </div>
 </main>
@@ -317,6 +322,11 @@ function render(){
   const pur = ITEMS.filter((x) => x.excess > 0).sort((a, b) => b.excess - a.excess).slice(0, 10);
   $("ptbl").innerHTML = pur.length ? "<tr><th>Item</th><th class='n'>× Max</th><th class='n'>Above Max</th></tr>" + pur.map((x) => "<tr class='rw' data-sku='" + esc(x.sku) + "'><td class='it'><b>" + esc(x.name || x.sku) + "</b><small>" + esc(x.sku) + (x.use90 <= 0 ? " · no use in 90 days" : "") + "</small></td><td class='n'>" + fmtN(x.pct, 1) + "×</td><td class='n'>" + rs(x.excess) + "</td></tr>").join("") : "<tr><td class='empty'>Nothing above Max.</td></tr>";
 
+  const cl = D.close || [];
+  $("shortc").classList.toggle("hide", !cl.length);
+  $("sclead").textContent = cl.length + " open order lines on IMS items are already 95% or more received" + (D.closeAll > cl.length ? " (" + D.closeAll + " across all items)" : "") + ". The IMS no longer counts their small balance as on order, so Purchase should short-close them in ERPNext.";
+  const nm = {}; ITEMS.forEach((x) => { nm[x.sku] = x.name; });
+  $("sctbl").innerHTML = "<tr><th>Item</th><th>PO</th><th class='hm'>Supplier</th><th class='n'>Received</th><th class='n hm'>Billed</th></tr>" + cl.slice(0, 40).map((c) => "<tr class='rw' data-sku='" + esc(c[0]) + "'><td class='it'><b>" + esc(nm[c[0]] || c[0]) + "</b><small>" + esc(c[0]) + "</small></td><td>" + esc(c[1]) + "<br><small style='color:var(--mut)'>" + esc(c[3] || "") + "</small></td><td class='hm'>" + esc(c[2]) + "</td><td class='n'>" + fmtN(c[5]) + " / " + fmtN(c[4]) + " <small>(" + fmtN(c[4] > 0 ? c[5] / c[4] * 100 : 0, 0) + "%)</small></td><td class='n hm'>" + (c[6] == null ? "-" : fmtN(c[6], 0) + "%") + "</td></tr>").join("");
   drawCase();
   const cats = [...new Set(ITEMS.map((x) => x.category).filter(Boolean))].sort();
   $("cat").innerHTML = '<option value="">All categories</option>' + cats.map((c) => '<option value="' + esc(c) + '"' + (c === S.cat ? " selected" : "") + ">" + esc(c) + "</option>").join("");
@@ -430,6 +440,7 @@ function download(name, rows){
 const HEAD = ["Zone", "Item code", "Item", "Category", "UOM", "Supplier", "Stock", "In inspection", "On order", "Late on order", "ADC", "Lead time", "Order every", "Safety factor", "MOQ", "Max level", "Order qty", "Rate", "Order value", "Stock value", "Review"];
 const line = (x) => [ZN[x.zone].t, x.sku, x.name, x.category, x.uom, x.supplier, x.stock, x.qc, x.on_order, x.late, x.adc, x.lead_time, x.order_every, x.safety_factor, x.moq, Math.round(x.max * 100) / 100, x.reorder, x.rate, Math.round(x.orderVal), Math.round(x.val), x.review];
 $("dlorder").onclick = () => download("IMS order list " + co + " " + today + ".csv", [HEAD].concat(ITEMS.filter((x) => x.reorder > 0).sort((a, b) => ZORDER[a.zone] - ZORDER[b.zone] || b.orderVal - a.orderVal).map(line)));
+$("dlclose").onclick = () => download("IMS short-close " + co + " " + today + ".csv", [["Item code", "Item", "PO", "Supplier", "PO date", "Ordered", "Received", "Billed %"]].concat((D.close || []).map((c) => [c[0], (ITEMS.find((x) => x.sku === c[0]) || {}).name || "", c[1], c[2], c[3], c[4], c[5], c[6]])));
 $("dlall").onclick = () => download("IMS " + co + " " + today + ".csv", [HEAD].concat(filtered().map(line)));
 $("q").oninput = (e) => { S.q = e.target.value.trim().toLowerCase(); S.aN = 60; drawAll(); };
 $("cat").onchange = (e) => { S.cat = e.target.value; S.aN = 60; drawAll(); };
