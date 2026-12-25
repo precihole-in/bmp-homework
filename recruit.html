@@ -1060,8 +1060,9 @@ function mapSheet(tabs){
         else if (toISO(r[ci.req]) && (!seen[k].requestedOn || toISO(r[ci.req]) < seen[k].requestedOn)) { seen[k].requestedOn = seen[k].approvedOn = toISO(r[ci.req]); }
         const raw = norm(r[ci.st]).toUpperCase(), doj = toISO(r[ci.doj]) || "", tdoj = toISO(r[ci.tdoj]) || "", iv = toISO(r[ci.iv]) || "";
         let stage = iv ? "Interview" : "Screening";
-        if (/REJECT|NOT SELECT|UNFIT|NOT SUIT/.test(raw)) stage = "Rejected";
-        else if (/REFUSE|DROP|WITHDRAW|NOT JOIN|BACK ?OUT|DECLIN|NOT APPEAR|NOT CONDUCT/.test(raw)) stage = "Withdrawn";
+        const said = /REJECT\w* (THE )?OFFER|OFFER (IS |WAS )?(REJECT|DECLIN|REFUS)/.test(raw);
+        if (said || /REFUSE|DROP|WITHDRAW|NOT JOIN|BACK ?OUT|DECLIN|NOT APPEAR|NOT CONDUCT/.test(raw)) stage = "Withdrawn";
+        else if (/REJECT|NOT SELECT|UNFIT|NOT SUIT/.test(raw)) stage = "Rejected";
         else if (/HOLD/.test(raw)) stage = "On hold";
         else if (/JOINED/.test(raw) || (/SELECT|ACCEPT/.test(raw) && doj && doj <= todayISO())) stage = "Joined";
         else if (/ACCEPT/.test(raw) || (/SELECT/.test(raw) && (doj || tdoj))) stage = "Accepted";
@@ -1072,7 +1073,7 @@ function mapSheet(tabs){
         if (emp) { stage = "Joined"; }
         const last = toISO(r[ci.close]) || iv || toISO(r[ci.req]);
         const stale = !emp && ["Screening", "Interview", "Selected", "Offer", "Accepted"].includes(stage) && (!last || dayN(last, todayISO()) > 45) ? "Old sheet said " + (raw ? title(raw) : "no status") + (last ? ", last date " + fmtDY(last) : ", no date") + ". Check and move it on, or close it." : "";
-        out.cand.push({ id: hid(co + tab.name + name + des), name: title(name), reqId: seen[k].id, title: des, dept, collar: seen[k].collar, stage, source: srcName(r[ci.src]), sourceDetail: title(r[ci.src]) || "", interviewOn: iv, doj: emp ? emp.doj : doj || tdoj, joinedOn: stage === "Joined" ? (emp ? emp.doj : doj) : "", erpId: emp ? emp.id : "", reason: why, notes: [stale, norm(r[ci.why]), norm(r[ci.fb]), emp ? "Found in ERPNext as " + emp.id + ", joined " + fmtDY(emp.doj) : ""].filter(Boolean).join(" · "), stageOn: emp ? emp.doj : last || todayISO(), lastStage: /ACCEPT/.test(raw) ? "Accepted" : /SELECT/.test(raw) ? "Selected" : iv ? "Interview" : "Screening", offerOn: /ACCEPT/.test(raw) ? last : "", createdOn: toISO(r[ci.req]) || "", origin: "import" });
+        out.cand.push({ id: hid(co + tab.name + name + des), name: title(name), reqId: seen[k].id, title: des, dept, collar: seen[k].collar, stage, source: srcName(r[ci.src]), sourceDetail: title(r[ci.src]) || "", interviewOn: iv, doj: emp ? emp.doj : doj || tdoj, joinedOn: stage === "Joined" ? (emp ? emp.doj : doj) : "", erpId: emp ? emp.id : "", reason: why, notes: [stale, norm(r[ci.why]), norm(r[ci.fb]), emp ? "Found in ERPNext as " + emp.id + ", joined " + fmtDY(emp.doj) : ""].filter(Boolean).join(" · "), stageOn: emp ? emp.doj : last || todayISO(), lastStage: /ACCEPT/.test(raw) ? "Accepted" : /SELECT/.test(raw) ? "Selected" : iv ? "Interview" : "Screening", offerOn: /ACCEPT/.test(raw) || (stage === "Withdrawn" && /OFFER/.test(raw)) ? last : "", createdOn: toISO(r[ci.req]) || "", origin: "import" });
       });
       out.req.forEach((q) => {
         if (q.source !== "import" || q.filledPrev != null) return;
