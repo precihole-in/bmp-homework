@@ -1018,8 +1018,8 @@ function toISO(s){
   m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); if (m) return m[0];
   const t = Date.parse(s); return isNaN(t) ? "" : new Date(t + 5.5 * 36e5).toISOString().slice(0, 10);
 }
-const BLUE = /operator|helper|fitter|technician|welder|machinist|wireman|electrician|assembler|grinder|turner|painter|driver|loader|worker|trainee operator|setter|cnc|vmc|hmc|lathe|packer|labour/i;
-function collarOf(staff, des){ if (/team ?lease|blue|worker/i.test(staff || "")) return "Blue collar"; if (/staff|white/i.test(staff || "")) return /operator|helper|fitter|technician|welder/i.test(des) && !/data/i.test(des) ? "Blue collar" : "White collar"; return BLUE.test(des || "") && !/data|computer|office/i.test(des || "") ? "Blue collar" : "White collar"; }
+const BLUE = /operator|helper|fitter|technician|welder|machinist|wireman|electrician|assembler|grinder|turner|painter|driver|loader|worker|trainee operator|setter|cnc|vmc|hmc|lathe|packer|labour|office boy|peon|housekeep|sweeper|security guard|watchman/i;
+function collarOf(staff, des, tabName){ if (/blue/i.test(tabName || "")) return "Blue collar"; if (/white/i.test(tabName || "")) return "White collar"; if (/team ?lease|blue|worker/i.test(staff || "")) return "Blue collar"; if (/staff|white/i.test(staff || "")) return /operator|helper|fitter|technician|welder/i.test(des) && !/data/i.test(des) ? "Blue collar" : "White collar"; return BLUE.test(des || "") && !/data|computer|office (?!boy)/i.test(des || "") ? "Blue collar" : "White collar"; }
 function srcName(s){
   const t = norm(s).toUpperCase(); if (!t) return "";
   if (/INTERNAL|REFER/.test(t)) return "Internal referral";
@@ -1056,7 +1056,7 @@ function mapSheet(tabs){
         const des = title(r[ci.des]) || "Not given", dept = ci.dept >= 0 ? title(r[ci.dept]) : des;
         const type = /new/i.test(r[ci.type] || "") ? "New position" : /replac/i.test(r[ci.type] || "") ? "Replacement" : "";
         const k = key(des, dept);
-        if (!seen[k]) { seen[k] = { id: hid(co + k), title: des, dept, type, location: title(r[ci.loc]) || "", collar: collarOf(r[ci.staff], des), positions: 1, status: "Approved", requestedOn: toISO(r[ci.req]), approvedOn: toISO(r[ci.req]), raisedBy: "Imported", reason: "Imported from the old recruitment sheet (" + tab.name + ")", source: "import" }; out.req.push(seen[k]); }
+        if (!seen[k]) { seen[k] = { id: hid(co + k), title: des, dept, type, location: title(r[ci.loc]) || "", collar: collarOf(r[ci.staff], des, tab.name), positions: 1, status: "Approved", requestedOn: toISO(r[ci.req]), approvedOn: toISO(r[ci.req]), raisedBy: "Imported", reason: "Imported from the old recruitment sheet (" + tab.name + ")", source: "import" }; out.req.push(seen[k]); }
         else if (toISO(r[ci.req]) && (!seen[k].requestedOn || toISO(r[ci.req]) < seen[k].requestedOn)) { seen[k].requestedOn = seen[k].approvedOn = toISO(r[ci.req]); }
         const raw = norm(r[ci.st]).toUpperCase(), doj = toISO(r[ci.doj]) || "", tdoj = toISO(r[ci.tdoj]) || "", iv = toISO(r[ci.iv]) || "";
         let stage = iv ? "Interview" : "Screening";
